@@ -1657,20 +1657,11 @@ $('#info-next').addEventListener('click', ()=>{
 function finishQuiz(from, btn, wait){
   st.done=true; st.finishedAt=Date.now();
   if (!(BK.enabled && st.sid)){ save(); renderResult(); show('s-result'); return; }
-  /* 先送出作答，確認送到了再顯示結果；最多等 15 秒，還沒送到就先顯示結果，
-     結果頁最上方會提示「還沒送出」並提供「再送一次」（背景也會自動再試） */
+  /* 結果在瀏覽器就能算出，不必等伺服器：先顯示結果，作答資料在背景送出。
+     結果頁最上方會顯示送出狀態；送不出去時有「再送一次」，背景也會自動再試 */
   st.sync='sending'; save();
-  const label = btn.textContent; btn.disabled = true; if (from==='s-info') btn.textContent = t('info.sending');
-  wait.textContent = t('info.wait');
-  BK.queue(st);
-  const sid = st.sid, t0 = Date.now();
-  const timer = setInterval(()=>{
-    const fin = !st || st.sid!==sid || st.sync==='sent' || st.sync==='rejected';
-    if (!fin && Date.now()-t0 < 15000) return;
-    clearInterval(timer);
-    btn.disabled = false; btn.textContent = label; wait.textContent = '';
-    if (st && st.sid===sid && !$('#'+from).hidden){ renderResult(); show('s-result'); }
-  }, 200);
+  Promise.resolve(BK.queue(st)).catch(()=>{});
+  renderResult(); show('s-result');
 }
 /* 直覺題做完（或從首頁繼續作答）之後的下一步：開放個資頁就去填個人資料，否則直接送出、看結果 */
 function afterBlind(){
@@ -2076,12 +2067,13 @@ const SYNC_STATES = ['sending', 'sent', 'pending', 'rejected'];
 const syncText = () => (BK.enabled && st && st.sid && SYNC_STATES.includes(st.sync) && t('sync.'+st.sync)) || '';
 /* 結果頁最上方的提示：作答資料還沒送出時才出現，送出後改成「已送出」 */
 const syncBannerHTML = () => (BK.enabled && st && st.sid && !st.viewOnly && st.sync && st.sync!=='sent' && st.sync!=='rejected')
-  ? `<div class="warn sync-banner" id="sync-banner" role="status"><p id="sync-banner-t">${t('sync.banner')}</p><button type="button" class="btn" id="sync-retry">${t('sync.retry')}</button></div>` : '';
+  ? `<div class="warn sync-banner" id="sync-banner" role="status"><p id="sync-banner-t">${t(st.sync==='sending' ? 'sync.sending' : 'sync.banner')}</p><button type="button" class="btn" id="sync-retry">${t('sync.retry')}</button></div>` : '';
 function syncBanner(){
   const b = $('#sync-banner'); if (!b || !st) return;
   if (st.sync==='sent'){ b.classList.add('ok'); $('#sync-banner-t').textContent = t('sync.bannerSent'); $('#sync-retry').hidden = true; return; }
   if (st.sync==='rejected'){ b.hidden = true; return; }
   const sending = st.sync==='sending';
+  $('#sync-banner-t').textContent = t(sending ? 'sync.sending' : 'sync.banner');
   $('#sync-retry').disabled = sending; $('#sync-retry').textContent = sending ? t('sync.retrying') : t('sync.retry');
 }
 if (BK.onSync) BK.onSync((sid, state)=>{
