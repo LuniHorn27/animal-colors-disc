@@ -1395,6 +1395,7 @@ $('#agree').addEventListener('change', syncStart);
 function beginQuiz(){
   st = {sid:newSid(), cohort:COHORT, seq:drawSequence(), answers:{}, times:{}, idx:0, info:{}, blind:null, rating:null, done:false, startedAt:Date.now()};
   save(); show('s-quiz'); renderQuiz();
+  if (BK.enabled) BK.prepare();   // 一開始作答就在背景準備機器人驗證，最後送出時不用再等
 }
 const restartDialog = $('#restart-dialog');
 $('#start').addEventListener('click', ()=>{

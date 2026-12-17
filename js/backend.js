@@ -136,7 +136,15 @@
     try { window.turnstile.reset(turnstileWidget); } catch (e) {}
     return t;
   }
-  function prepare() { if (enabled && turnstileWidget === null) renderTurnstile().catch(() => {}); }
+  // 提早在背景準備：載入登入元件、準備機器人驗證，送出時就不用再等。重複呼叫只會做一次。
+  let preparing = null;
+  function prepare() {
+    if (!enabled) return;
+    init().catch(() => {});
+    if (turnstileWidget === null && !preparing) {
+      preparing = renderTurnstile().catch(() => {}).finally(() => { preparing = null; });
+    }
+  }
 
   /* ---------- 送出作答（待送出區） ---------- */
   // 作答完成時先放進待送出區（存在瀏覽器），成功送到伺服器才移除。
