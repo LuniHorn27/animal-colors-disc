@@ -197,6 +197,7 @@ window.DISC_LANG_EN = {
   "meta.date": "Completed on {date}",
   "dur.ms": "{m} min {s} s",
   "dur.s": "{s} s",
+  "res.analyzing": "Analysing your answers…",
   "sync.sending": "Sending your answers…",
   "sync.sent": "Your answers have been sent. Thank you for taking part.",
   "sync.pending": "Your answers haven't been sent yet (the connection may be unstable). Your result is not affected. They will be sent automatically when you refresh or next open this page.",

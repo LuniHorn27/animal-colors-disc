@@ -168,6 +168,16 @@ select{font:inherit;color:var(--ink);background-color:var(--surface);border:1px 
 .sync-banner p{flex:1 1 220px;margin:0}
 .sync-banner .btn{min-height:44px}
 .sync-banner.ok{background:var(--sunk);color:var(--ink)}
+/* 作答完的過場畫面：四色圓點輪流跳動約 1 秒，再顯示結果 */
+.analyzing{min-height:55vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px}
+.analyzing p{margin:0;font-family:var(--font-round);font-size:18px}
+.an-dots{display:flex;gap:12px}
+.an-dots i{width:16px;height:16px;border-radius:50%}
+@media (prefers-reduced-motion:no-preference){
+  .an-dots i{animation:an-hop 1s ease-in-out infinite}
+  .an-dots i:nth-child(2){animation-delay:.12s}.an-dots i:nth-child(3){animation-delay:.24s}.an-dots i:nth-child(4){animation-delay:.36s}
+}
+@keyframes an-hop{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-10px)}}
 .hero{display:flex;flex-direction:column;gap:8px;padding:8px 0 8px;container-type:inline-size}
 .hero .code{font-size:14px;color:var(--muted);letter-spacing:.04em}
 .hero h1 .tl{display:block;white-space:nowrap}
@@ -697,6 +707,11 @@ dialog .actions{margin-top:20px;justify-content:flex-end}
     <p class="small muted" id="blind-wait" role="status"></p>
   </section>
 
+  <section id="s-analyzing" class="analyzing" hidden>
+    <div class="an-dots" aria-hidden="true"><i style="background:var(--d)"></i><i style="background:var(--i)"></i><i style="background:var(--s)"></i><i style="background:var(--c)"></i></div>
+    <p role="status" data-i18n="res.analyzing">正在分析你的作答…</p>
+  </section>
+
   <section id="s-result" class="stack" hidden></section>
 
   <section id="s-history" class="stack hist-page" hidden>
@@ -969,6 +984,7 @@ const ZH = {code:'zh', htmlLang:'zh-Hant-TW', locale:'zh-TW', dateOpts:{year:'nu
   'sec.env':'適合的工作環境與方向', 'sec.jobs':'可能適合的方向（僅供參考）', 'sec.tips':'和其他動物相處的小提醒', 'sec.note':'關於這個結果',
   'disclaimer':'以上內容僅供自我了解參考，非能力評分。',
   'meta.n':'本次作答 {n} 題', 'meta.time':'作答時間 {d}', 'meta.date':'完成日期 {date}', 'dur.ms':'{m} 分 {s} 秒', 'dur.s':'{s} 秒',
+  'res.analyzing':'正在分析你的作答…',
   'sync.sending':'正在送出作答資料…', 'sync.sent':'作答資料已送出，謝謝你的參與。',
   'sync.pending':'作答資料還沒送出（網路可能不穩定）。結果不受影響；重新整理或下次打開這個網頁時會自動補送。',
   'sync.rejected':'作答資料無法送出，但結果不受影響。',
@@ -1330,7 +1346,7 @@ const COLLECT_PROFILE = !!(window.DISC_CONFIG && window.DISC_CONFIG.collectProfi
 
 function show(id){
   if (id==='s-info'){ if (BK.enabled) BK.prepare(); }
-  ['s-home','s-quiz','s-info','s-blind','s-result','s-history','s-none'].forEach(s=>$('#'+s).hidden = s!==id);
+  ['s-home','s-quiz','s-info','s-blind','s-analyzing','s-result','s-history','s-none'].forEach(s=>$('#'+s).hidden = s!==id);
   if (id!=='s-result') document.body.classList.remove('dock-on');
   $('#bar-qmode').hidden = id!=='s-quiz';
   $('#ptabs').hidden = !((id==='s-result' && $('#peer-card')) || id==='s-none');
@@ -1656,12 +1672,20 @@ $('#info-next').addEventListener('click', ()=>{
    btn／wait＝送出期間要鎖住的按鈕和顯示提示的位置 */
 function finishQuiz(from, btn, wait){
   st.done=true; st.finishedAt=Date.now();
-  if (!(BK.enabled && st.sid)){ save(); renderResult(); show('s-result'); return; }
-  /* 結果在瀏覽器就能算出，不必等伺服器：先顯示結果，作答資料在背景送出。
-     結果頁最上方會顯示送出狀態；送不出去時有「再送一次」，背景也會自動再試 */
-  st.sync='sending'; save();
-  Promise.resolve(BK.queue(st)).catch(()=>{});
-  renderResult(); show('s-result');
+  if (BK.enabled && st.sid){
+    /* 結果在瀏覽器就能算出，不必等伺服器：作答資料在背景送出。
+       結果頁最上方會顯示送出狀態；送不出去時有「再送一次」，背景也會自動再試 */
+    st.sync='sending'; save();
+    Promise.resolve(BK.queue(st)).catch(()=>{});
+  } else save();
+  showAnalyzing();
+}
+/* 過場畫面「正在分析你的作答…」停約 1 秒再顯示結果，讓人知道有在處理。
+   期間若使用者按返回離開了過場畫面，就不再切換到結果頁 */
+const ANALYZE_MS = 1000;
+function showAnalyzing(){
+  show('s-analyzing');
+  setTimeout(()=>{ if ($('#s-analyzing').hidden) return; renderResult(); show('s-result'); }, ANALYZE_MS);
 }
 /* 直覺題做完（或從首頁繼續作答）之後的下一步：開放個資頁就去填個人資料，否則直接送出、看結果 */
 function afterBlind(){

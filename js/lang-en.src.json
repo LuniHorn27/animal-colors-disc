@@ -600,6 +600,7 @@
  "ui.meta.date": "完成日期 {date}",
  "ui.dur.ms": "{m} 分 {s} 秒",
  "ui.dur.s": "{s} 秒",
+ "ui.res.analyzing": "正在分析你的作答…",
  "ui.sync.sending": "正在送出作答資料…",
  "ui.sync.sent": "作答資料已送出，謝謝你的參與。",
  "ui.sync.pending": "作答資料還沒送出（網路可能不穩定）。結果不受影響；重新整理或下次打開這個網頁時會自動補送。",
