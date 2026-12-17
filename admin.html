@@ -47,6 +47,9 @@ main>*{min-width:0}
 .login img{width:56px;height:56px}
 .head-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
 .head-row h2{margin-right:2px}
+.head-row:has(.x-btn){position:relative;padding-right:44px}
+.x-btn{position:absolute;top:-8px;right:-8px;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:var(--radius-ctrl);background:transparent;color:var(--muted);cursor:pointer}
+.x-btn:hover,.x-btn[aria-expanded="true"]{background:var(--sunk);color:var(--ink)}
 .badge{display:inline-block;padding:1px 10px;border-radius:999px;font-size:14px;font-weight:500;white-space:nowrap}
 .badge.open{background:var(--btn);color:var(--btn-ink)}
 .badge.closed{background:var(--sunk);color:var(--ink)}
@@ -95,6 +98,6 @@ textarea.input{resize:vertical;line-height:1.6}
 <noscript><p>這個頁面需要開啟 JavaScript。</p></noscript>
 <script src="js/config.js"></script>
 <script src="js/admin-export.js"></script>
-<script src="js/admin.js?v=20261218c"></script>
+<script src="js/admin.js?v=20261218d"></script>
 </body>
 </html>

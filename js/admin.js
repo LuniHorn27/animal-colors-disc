@@ -402,7 +402,9 @@
       h('div', { class: 'head-row' },
         h('h2', null, c.name),
         h('span', { class: 'badge ' + st }, STATE_TEXT[st]),
-        c.is_test ? h('span', { class: 'badge test' }, '測試') : null),
+        c.is_test ? h('span', { class: 'badge test' }, '測試') : null,
+        xBtn(c, u)),
+      u.panel === 'delete' ? deletePanel(c, u) : null,
       h('div', { class: 'tiles' }, tile(c.people, '使用人數'), tile(c.responses, '作答份數'), tile(c.today, '今天作答')),
       h('dl', { class: 'rows' },
         c.use_date ? [h('dt', null, '使用日期'), h('dd', null, c.use_date.replace(/-/g, '/'))] : null,
@@ -429,15 +431,13 @@
         btn(u.exporting ? '正在匯出…' : '匯出 Excel', () => exportOne(c), '', { fk: `export-${c.id}`, disabled: u.exporting }),
         panelBtn('deadline', '改期限', () => initDeadline(c)),
         panelBtn('info', '改班級資料', () => initInfo(c)),
-        panelBtn('regen', c.stats_expires_at ? '重新產生統計表連結' : '產生統計表連結'),
-        panelBtn('delete', '刪除班級')),
+        panelBtn('regen', c.stats_expires_at ? '重新產生統計表連結' : '產生統計表連結')),
       !c.stats_token ? h('p', { class: 'note' }, '要先有統計表連結，才能複製罐頭訊息。') : null,
       status(u.msg), status(u.err, 'err'),
       u.panel === 'qr' ? qrPanel(c, u) : null,
       u.panel === 'deadline' ? deadlinePanel(c, u) : null,
       u.panel === 'info' ? infoPanel(c, u) : null,
-      u.panel === 'regen' ? regenPanel(c, u) : null,
-      u.panel === 'delete' ? deletePanel(c, u) : null);
+      u.panel === 'regen' ? regenPanel(c, u) : null);
   }
 
   /* QR code */
@@ -587,6 +587,21 @@
     }
   }
 
+  /* 刪除班級：卡片右上角的叉叉，按了先跳確認 */
+  function xBtn(c, u) {
+    const b = h('button', {
+      type: 'button', class: 'x-btn', fk: `delete-${c.id}`,
+      'aria-label': `刪除班級「${c.name}」`, title: '刪除班級',
+      'aria-expanded': u.panel === 'delete' ? 'true' : 'false',
+      onclick: () => {
+        u.msg = ''; u.err = '';
+        u.panel = u.panel === 'delete' ? null : 'delete';
+        draw(u.panel ? `delete-go-${c.id}` : `delete-${c.id}`);
+      },
+    });
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+    return b;
+  }
   /* 刪除班級：連同該班所有作答，無法復原 */
   function deletePanel(c, u) {
     const n = Number(c.responses || 0);
