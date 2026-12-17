@@ -5,11 +5,11 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZZ2BHFW61R"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZZ2BHFW61R');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>測出你的動物本色｜DISC 行為風格測驗</title>
+<title>免費 DISC 行為風格測驗｜老虎、孔雀、無尾熊、貓頭鷹，測出你的動物本色</title>
 <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://lumineerlab.com/animal-colors-disc/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "測出你的動物本色｜DISC 行為風格測驗", "url": "https://lumineerlab.com/animal-colors-disc/", "description": "每個人身上都有老虎、孔雀、無尾熊、貓頭鷹四種動物，只是比例不同。46 題，約 5–10 分鐘，測出你的動物本色。", "inLanguage": ["zh-Hant-TW", "en"], "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "尋光引路實驗室 LumineerLab", "url": "https://lumineerlab.com/"}}</script>
-<meta name="description" content="每個人身上都有老虎、孔雀、無尾熊、貓頭鷹四種動物，只是比例不同。46 題，約 5–10 分鐘，測出你的動物本色。">
+<meta name="description" content="免費 DISC 測驗，46 題約 5–10 分鐘。每個人身上都有老虎、孔雀、無尾熊、貓頭鷹四種動物，只是比例不同。做完拿到個人報告：你的動物本色、四種傾向分布，以及溝通和職涯建議。">
 <!-- 連結預覽（LINE、Facebook 等）。之後換網域時，og:url、og:image、下方程式裡的 SITE_URL 要一起改，並重新產生 brand/qr-site.svg -->
 <meta property="og:url" content="https://lumineerlab.com/animal-colors-disc/">
 <meta property="og:type" content="website">
@@ -61,6 +61,7 @@ a.btn{text-decoration:none;color:var(--ink)}
 .types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:4px 0;container-type:inline-size}
 @container (max-width:540px){.type{flex-direction:column;gap:6px;padding:12px 4px;text-align:center}.type .tx{align-items:center}}
 .type{border-radius:12px;padding:12px 14px;background:var(--sunk)}
+a.type{color:inherit;text-decoration:none}a.type:hover{outline:1px solid var(--line)}
 .type{display:flex;align-items:center;gap:12px}
 .type .lt{font-family:var(--font-round);font-size:32px;font-weight:400;line-height:1;width:34px;text-align:center}
 .type b{font-size:16px}
@@ -589,10 +590,10 @@ dialog .actions{margin-top:20px;justify-content:flex-end}
       <svg class="flower" id="home-flower" viewBox="0 0 240 240" aria-hidden="true"></svg>
     </div>
     <div class="types">
-      <div class="type"><svg class="pat" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" fill="url(#pat-D)"/></svg><span class="tx"><b data-i18n-animal="D">老虎</b><small data-i18n="home.tcode.D">D 支配</small></span></div>
-      <div class="type"><svg class="pat" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" fill="url(#pat-I)"/></svg><span class="tx"><b data-i18n-animal="I">孔雀</b><small data-i18n="home.tcode.I">I 影響</small></span></div>
-      <div class="type"><svg class="pat" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" fill="url(#pat-S)"/></svg><span class="tx"><b data-i18n-animal="S">無尾熊</b><small data-i18n="home.tcode.S">S 穩定</small></span></div>
-      <div class="type"><svg class="pat" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" fill="url(#pat-C)"/></svg><span class="tx"><b data-i18n-animal="C">貓頭鷹</b><small data-i18n="home.tcode.C">C 分析</small></span></div>
+      <a class="type" data-type-link="tiger" href="disc-tiger.html"><svg class="pat" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" fill="url(#pat-D)"/></svg><span class="tx"><b data-i18n-animal="D">老虎</b><small data-i18n="home.tcode.D">D 支配</small></span></a>
+      <a class="type" data-type-link="peacock" href="disc-peacock.html"><svg class="pat" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" fill="url(#pat-I)"/></svg><span class="tx"><b data-i18n-animal="I">孔雀</b><small data-i18n="home.tcode.I">I 影響</small></span></a>
+      <a class="type" data-type-link="koala" href="disc-koala.html"><svg class="pat" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" fill="url(#pat-S)"/></svg><span class="tx"><b data-i18n-animal="S">無尾熊</b><small data-i18n="home.tcode.S">S 穩定</small></span></a>
+      <a class="type" data-type-link="owl" href="disc-owl.html"><svg class="pat" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" fill="url(#pat-C)"/></svg><span class="tx"><b data-i18n-animal="C">貓頭鷹</b><small data-i18n="home.tcode.C">C 分析</small></span></a>
     </div>
     <p data-i18n="home.p1">每個人身上都有這四種動物，只是比例不同；沒有哪一型比較好，每一型都有各自的優點和盲點。</p>
     <p data-i18n="home.p2">共 46 題，約 5–10 分鐘。請依直覺選擇最符合的模樣，而非希望成為的樣子。</p>
@@ -884,7 +885,7 @@ const BLIND = {
 const ZH = {code:'zh', htmlLang:'zh-Hant-TW', locale:'zh-TW', dateOpts:{year:'numeric', month:'2-digit', day:'2-digit'},
   lblSep:' ', labelSep:'：', labelMax:12, colon:'：', colonGap:'', listSep:'、', metaSep:'　',
   animal:ANIMAL, tname:TNAME, ui:{
-  'site.title':'測出你的動物本色｜DISC 行為風格測驗',
+  'site.title':'免費 DISC 行為風格測驗｜老虎、孔雀、無尾熊、貓頭鷹，測出你的動物本色',
   'site.desc':'每個人身上都有老虎、孔雀、無尾熊、貓頭鷹四種動物，只是比例不同。46 題，約 5–10 分鐘，測出你的動物本色。',
   'bar.brand':'測出你的\u200b動物本色', 'bar.nav':'網站導覽', 'bar.disc':'認識 DISC 行為風格測驗', 'bar.qmode':'全部列出', 'bar.theme':'深色模式', 'bar.share':'分享這個測驗給朋友',
   'menu.btn':'選單', 'menu.account':'帳號', 'menu.signin':'用 Google 登入', 'menu.signinSub':'換手機也看得到你的結果',
@@ -1313,6 +1314,7 @@ function applyStatic(){
   document.querySelectorAll('[data-i18n]').forEach(e=>{ e.textContent = t(e.dataset.i18n); });
   document.querySelectorAll('[data-i18n-animal]').forEach(e=>{ e.textContent = L.animal[e.dataset.i18nAnimal]; });
   document.querySelectorAll('[data-i18n-attr]').forEach(e=>e.dataset.i18nAttr.split(';').forEach(p=>{ const [a,k]=p.split(':'); e.setAttribute(a, t(k)); }));
+  document.querySelectorAll('[data-type-link]').forEach(a=>{ a.href = 'disc-' + a.dataset.typeLink + (L.code==='en' ? '-en' : '') + '.html'; });   // 首頁四隻動物連到各自的介紹文章
   const discLink = document.getElementById('menu-disc'); if (discLink) discLink.href = L.code==='en' ? 'disc-en.html' : 'disc.html';   // 選單的「認識 DISC」依語言連到中文或英文文章
   document.querySelectorAll('select option').forEach(o=>{ o.textContent = o.value==='' ? t('info.choose') : ((L.opts||{})[o.value] ?? o.value); });
 }
