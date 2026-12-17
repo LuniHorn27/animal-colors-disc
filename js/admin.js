@@ -262,7 +262,7 @@
       h('div', { class: 'btn-row' },
         btn('建立新班級', toggleCreate, 'primary', { fk: 'create-toggle', 'aria-expanded': S.create.open ? 'true' : 'false' }),
         S.classes.length ? btn(S.all.busy ? S.all.progress || '正在匯出…' : '匯出全部 Excel', exportAll, '', { fk: 'export-all', disabled: S.all.busy }) : null),
-      status(S.all.ok), status(S.all.err, 'err'),
+      status(S.all.ok), status(S.all.err, 'err'), status(S.listMsg),
       S.create.open ? createForm() : null,
       list.length ? list.map(classCard) : h('div', { class: 'card empty' }, h('p', null, '還沒有班級。按「建立新班級」開始。')),
     ];
@@ -429,13 +429,15 @@
         btn(u.exporting ? '正在匯出…' : '匯出 Excel', () => exportOne(c), '', { fk: `export-${c.id}`, disabled: u.exporting }),
         panelBtn('deadline', '改期限', () => initDeadline(c)),
         panelBtn('info', '改班級資料', () => initInfo(c)),
-        panelBtn('regen', c.stats_expires_at ? '重新產生統計表連結' : '產生統計表連結')),
+        panelBtn('regen', c.stats_expires_at ? '重新產生統計表連結' : '產生統計表連結'),
+        panelBtn('delete', '刪除班級')),
       !c.stats_token ? h('p', { class: 'note' }, '要先有統計表連結，才能複製罐頭訊息。') : null,
       status(u.msg), status(u.err, 'err'),
       u.panel === 'qr' ? qrPanel(c, u) : null,
       u.panel === 'deadline' ? deadlinePanel(c, u) : null,
       u.panel === 'info' ? infoPanel(c, u) : null,
-      u.panel === 'regen' ? regenPanel(c, u) : null);
+      u.panel === 'regen' ? regenPanel(c, u) : null,
+      u.panel === 'delete' ? deletePanel(c, u) : null);
   }
 
   /* QR code */
@@ -579,6 +581,32 @@
       u.panel = null; u.busy = false;
       u.msg = had ? '已產生新的統計表連結，舊連結已失效。' : '已產生統計表連結。';
       draw(`copy-stats-${c.id}`);
+    } catch (e) {
+      if (e.handled) return;
+      u.busy = false; u.err = errText(e); draw();
+    }
+  }
+
+  /* 刪除班級：連同該班所有作答，無法復原 */
+  function deletePanel(c, u) {
+    const n = Number(c.responses || 0);
+    return h('div', { class: 'panel' },
+      h('p', { class: 'warn' }, `確定刪除「${c.name}」？學生連結和統計表連結會馬上失效，`
+        + (n ? `這班的 ${n} 份作答（含名字和 Email）也會一起刪除，` : '')
+        + '刪了無法復原。'),
+      h('div', { class: 'btn-row' },
+        btn(u.busy ? '正在刪除…' : '確定刪除', () => removeClass(c), 'primary', { fk: `delete-go-${c.id}`, disabled: u.busy }),
+        btn('取消', () => { u.panel = null; draw(`delete-${c.id}`); }, 'quiet', { disabled: u.busy })));
+  }
+  async function removeClass(c) {
+    const u = uiOf(c.id);
+    u.busy = true; u.err = ''; u.msg = ''; draw();
+    try {
+      const r = await rpc('admin_delete_class', { p_class_id: c.id });
+      S.classes = S.classes.filter((x) => x.id !== c.id);
+      delete S.ui[c.id];
+      S.listMsg = `已刪除「${c.name}」` + (r && r.responses ? `和 ${r.responses} 份作答。` : '。');
+      draw('create-toggle');
     } catch (e) {
       if (e.handled) return;
       u.busy = false; u.err = errText(e); draw();
