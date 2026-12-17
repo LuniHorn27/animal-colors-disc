@@ -120,8 +120,10 @@
     return 'open';
   }
   const STATE_TEXT = { open: '開放中', closed: '已關閉', future: '尚未開放' };
-  const studentLink = (code) => `${location.origin}/?c=${encodeURIComponent(code)}`;
-  const statsLink = (token) => `${location.origin}/t#k=${token}`;
+  // 測驗放在子路徑（lumineerlab.com/animal-colors-disc/），連結要從後台所在的資料夾算，不能從網域根目錄算
+  const siteBase = () => new URL('./', location.href).href.split(/[?#]/)[0];
+  const studentLink = (code) => `${siteBase()}?c=${encodeURIComponent(code)}`;
+  const statsLink = (token) => `${siteBase()}t#k=${token}`;
 
   async function copyText(text) {
     try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
