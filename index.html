@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="zh-Hant-TW">
 <meta charset="utf-8">
+<script>window.DISC_PAGE={lang:"zh",base:""};</script>
+<script src="js/langs.js"></script>
 <!-- Google Analytics：G-ZZ2BHFW61R 是測驗的資源；G-75LKMDLJWP 是「尋光引路實驗室」資源（整個 lumineerlab.com）。後台、老師統計頁、轉址頁不放 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZZ2BHFW61R"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZZ2BHFW61R');gtag('config','G-75LKMDLJWP');</script>
@@ -36,7 +38,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-siz
 .site-footer{margin-top:auto;border-top:1px solid var(--line);padding:16px 8px calc(18px + env(safe-area-inset-bottom));text-align:center;color:var(--muted);font-size:13px;line-height:1.8;white-space:nowrap}
 .site-footer a{color:inherit;font-size:inherit;text-decoration:none;margin:0 4px}
 .site-footer a:hover{text-decoration:underline}
-@media (max-width:480px){.site-footer{font-size:12px;padding-inline:4px}.site-footer a{margin-inline:2px}}
+@media (max-width:480px){.site-footer{font-size:12px;padding-inline:4px;white-space:normal}.site-footer a{margin-inline:2px}}
 #s-home,#s-quiz,#s-info,#s-blind,#s-result,#s-history{max-width:800px;margin-inline:auto}
 .home-col{display:flex;flex-direction:column;gap:16px;padding-block:clamp(8px,3vh,32px)}
 .home-col h1{font-size:clamp(34px,5vw,52px);margin-bottom:4px}
@@ -108,7 +110,7 @@ details ul{margin:10px 0 0;padding-left:20px;font-size:14px;color:var(--muted)}
 .opt .k{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--sunk);font-size:14px;color:var(--muted);flex:none;font-variant-numeric:tabular-nums}
 .opt[aria-pressed="true"]{border-color:var(--btn);background:var(--selected)}
 .opt[aria-pressed="true"] .k{background:var(--btn);color:var(--btn-ink)}
-.nav{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}
 /* 單頁作答：44 題一路往下，每題五格橫排，每格下面都有文字（注意力題要靠文字找到對的格子） */
 .quiz-head{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:12px;margin-top:-12px}
 .quiz-head .progress{margin:8px 0 0}
@@ -119,7 +121,7 @@ details ul{margin:10px 0 0;padding-left:20px;font-size:14px;color:var(--muted)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .qhint{background:rgba(243,194,79,.2)}}
 .bar-top{align-items:flex-start}
 .qhint,.bar-top .meta>span{white-space:nowrap}
-:lang(en) .qhint{white-space:normal;letter-spacing:0}
+:is(:lang(en),:lang(es)) .qhint{white-space:normal;letter-spacing:0}
 #qpage,#qall{margin-top:20px}
 .quiz-head{padding-bottom:12px;border-bottom:1px solid var(--line)}
 .qlist{list-style:none;margin:8px 0 0;padding:0}
@@ -311,7 +313,6 @@ body.on-quiz .qi{scroll-margin-top:calc(125px + env(safe-area-inset-top,0px))}
 .bar-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:15px;font-weight:500;-webkit-tap-highlight-color:transparent}
 .bar-btn:hover{background:var(--sunk)}
 .bar-btn svg{width:20px;height:20px;flex:none}
-.bar-btn .lang-k{font-size:14px;font-weight:700;letter-spacing:.02em;line-height:1}
 .lang-loading .site-bar,.lang-loading #app{visibility:hidden}
 .bar-btn[aria-checked="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .bar-btn .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -434,11 +435,11 @@ body.on-quiz .qi{scroll-margin-top:calc(125px + env(safe-area-inset-top,0px))}
 @media (min-width:768px){.home-hero{grid-template-columns:minmax(0,1fr) 230px;gap:24px}.home-hero .flower{width:100%;order:0;justify-self:end}}
 .type .pat{width:34px;height:34px;flex:none;border-radius:50% 50% 50% 6px;display:block}
 /* 英文的類型名稱比較長（Conscientiousness）：820px 以下就上下排，手機一欄一個，長字可以換行；頂端列的站名字小一點 */
-:lang(en) .type small{font-size:12px;overflow-wrap:anywhere}
-@container (max-width:820px){:lang(en) .type{flex-direction:column;gap:6px;padding:12px 4px;text-align:center}:lang(en) .type .tx{align-items:center}}
-@media (max-width:520px){:lang(en) .types{grid-template-columns:1fr}:lang(en) .types .type{flex-direction:row;gap:12px;padding:12px 14px;text-align:left}:lang(en) .types .type .tx{align-items:flex-start}}
-:lang(en) .bar-brand{font-size:16px;line-height:1.2}
-@media (max-width:400px){:lang(en) .bar-brand{font-size:14px}}
+:is(:lang(en),:lang(es)) .type small{font-size:12px;overflow-wrap:anywhere}
+@container (max-width:820px){:is(:lang(en),:lang(es)) .type{flex-direction:column;gap:6px;padding:12px 4px;text-align:center}:is(:lang(en),:lang(es)) .type .tx{align-items:center}}
+@media (max-width:520px){:is(:lang(en),:lang(es)) .types{grid-template-columns:1fr}:is(:lang(en),:lang(es)) .types .type{flex-direction:row;gap:12px;padding:12px 14px;text-align:left}:is(:lang(en),:lang(es)) .types .type .tx{align-items:flex-start}}
+:is(:lang(en),:lang(es)) .bar-brand{font-size:16px;line-height:1.2}
+@media (max-width:400px){:is(:lang(en),:lang(es)) .bar-brand{font-size:14px}}
 .type .tx{display:flex;flex-direction:column;line-height:1.35}
 .type .tx small{font-size:13px;color:var(--muted);font-weight:400}
 .flower{display:block}
@@ -470,7 +471,7 @@ body.on-quiz .qi{scroll-margin-top:calc(125px + env(safe-area-inset-top,0px))}
 .donut-legend b{margin-left:auto;font-variant-numeric:tabular-nums}
 .donut-side .legend{grid-area:notes;margin-top:0}
 /* 英文的動物名比較長（I-Peacock）：窄螢幕時圓環和比例的欄寬放寬、字小一點 */
-@media (max-width:400px){:lang(en) .donut-side{grid-template-columns:minmax(100px,1fr) minmax(140px,1fr);column-gap:12px} :lang(en) .donut-legend{font-size:14px;gap:6px} :lang(en) .donut-legend li{gap:6px}}
+@media (max-width:400px){:is(:lang(en),:lang(es)) .donut-side{grid-template-columns:minmax(100px,1fr) minmax(140px,1fr);column-gap:12px} :is(:lang(en),:lang(es)) .donut-legend{font-size:14px;gap:6px} :is(:lang(en),:lang(es)) .donut-legend li{gap:6px}}
 @media (max-width:767.98px){.chart-svg .ax,.chart-svg .vl,.chart-svg .an{font-size:20px}}
 .pbars{display:flex;flex-direction:column;gap:14px;position:relative;padding-top:8px;padding-bottom:26px;margin-top:4px}
 .pbar{display:grid;grid-template-columns:100px minmax(0,1fr) 34px;gap:8px;align-items:center;font-size:15px}
@@ -567,7 +568,7 @@ dialog .actions{margin-top:20px;justify-content:flex-end}
 </style>
 <script>/* 舊網址（GitHub Pages、Cloudflare 舊網址）自動轉到正式網址，保留 ?c= 等參數 */if(location.hostname==='lunihorn27.github.io'||location.hostname==='animal-colors-disc.pages.dev')location.replace('https://lumineerlab.com/animal-colors-disc/'+location.search+location.hash);</script>
 <script>/* 深色模式：套用使用者上次的選擇，避免畫面先閃一下別的顏色 */try{const t=localStorage.getItem('disc-theme'); if(t==='dark'||t==='light') document.documentElement.dataset.theme=t;}catch(e){}</script>
-<script>/* 語言：選英文時先把畫面藏起來，等英文載入後再顯示，避免先閃一下中文（最多 3 秒） */(function(){var q=(new URLSearchParams(location.search).get('lang')||'').toLowerCase(),s=null;try{s=localStorage.getItem('disc-lang');}catch(e){}if(q==='en'||(q!=='zh'&&s==='en')){var h=document.documentElement;h.classList.add('lang-loading');setTimeout(function(){h.classList.remove('lang-loading');},3000);}})();</script>
+<script>/* 語言：不是中文時先把畫面藏起來，等字典載入後再顯示，避免先閃一下中文（最多 3 秒） */if(DiscLangs.current()!=='zh'){document.documentElement.classList.add('lang-loading');setTimeout(function(){document.documentElement.classList.remove('lang-loading');},3000);}</script>
 
 <svg id="pat-defs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
 <header class="site-bar">
@@ -575,7 +576,7 @@ dialog .actions{margin-top:20px;justify-content:flex-end}
     <a class="bar-brand" href="./"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M48.4 48.4L.4 48.4A48 48 0 0 1 48.4 .4Z" fill="var(--d)"/><path d="M51.6 48.4L51.6 7.1A41.3 41.3 0 0 1 92.9 48.4Z" fill="var(--i)"/><path d="M51.6 51.6L86.2 51.6A34.6 34.6 0 0 1 51.6 86.2Z" fill="var(--s)"/><path d="M48.4 51.6L48.4 90A38.4 38.4 0 0 1 10 51.6Z" fill="var(--c)"/></svg><span data-i18n="bar.brand">測出你的​動物本色</span></a>
     <nav class="bar-nav" aria-label="網站導覽" data-i18n-attr="aria-label:bar.nav"></nav>
     <div class="bar-actions">
-      <button type="button" class="bar-btn" id="bar-lang"><span class="lang-k" aria-hidden="true" data-i18n="bar.lang.short">EN</span><span class="lbl" data-i18n="bar.lang">切換成英文 English</span></button>
+      <button type="button" class="bar-btn" id="bar-lang"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span class="lbl" data-i18n="bar.lang">語言 Language</span></button>
       <button type="button" class="bar-btn" id="bar-qmode" role="switch" aria-checked="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4.5" cy="6" r="1.5" fill="currentColor"/><circle cx="4.5" cy="12" r="1.5" fill="currentColor"/><circle cx="4.5" cy="18" r="1.5" fill="currentColor"/></svg><span class="lbl" data-i18n="bar.qmode">全部列出</span></button>
       <button type="button" class="bar-btn bar-menu" id="bar-menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="lbl" data-i18n="menu.btn">選單</span></button>
     </div>
@@ -895,9 +896,9 @@ const BLIND = {
   C:'我重視正確和品質，做決定前會先蒐集資料。我做事有條理、注意細節，喜歡有明確標準的環境。'};
 
 /* I18N-BEGIN：畫面文字字典與語言共用函式（不碰畫面，測試程式會直接載入這一段）
-   ZH 是中文；英文在 js/lang-en.js（window.DISC_LANG_EN），結構相同，選英文時才載入。
+   ZH 是中文；其他語言在 js/lang-<代碼>.js（例如 window.DISC_LANG_EN），結構相同，選到時才載入。
    t(鍵, 變數) 取目前語言的文字，英文缺少的鍵會改用中文；{n} 這類大括號換成變數 */
-const ZH = {code:'zh', htmlLang:'zh-Hant-TW', locale:'zh-TW', dateOpts:{year:'numeric', month:'2-digit', day:'2-digit'},
+const ZH = {code:'zh', cjk:true, htmlLang:'zh-Hant-TW', locale:'zh-TW', dateOpts:{year:'numeric', month:'2-digit', day:'2-digit'},
   lblSep:' ', labelSep:'：', labelMax:12, colon:'：', colonGap:'', listSep:'、', metaSep:'　',
   animal:ANIMAL, tname:TNAME, ui:{
   'site.title':'DISC 行為風格測驗｜測出你的動物本色',
@@ -921,8 +922,8 @@ const ZH = {code:'zh', htmlLang:'zh-Hant-TW', locale:'zh-TW', dateOpts:{year:'nu
   'fb.email.q':'信箱', 'fb.email.hint':'想被回覆或是未來想收到其他心理測驗，歡迎留聯絡方式', 'fb.email.placeholder':'請輸入 Email（選填）',
   'fb.send':'送出', 'fb.sending':'正在送出…', 'fb.fail':'沒有送出去，請稍後再試一次。',
   'fb.thanks.h':'收到了，謝謝你寶貴的回饋！', 'fb.thanks.p':'我們將參考你的意見，持續優化測驗',
-  'bar.lang.short':'EN', 'bar.lang':'切換成英文 English',
-  'lang.fail':'English is unavailable right now. Showing Chinese.／英文版暫時無法使用，先顯示中文。',
+  'bar.lang':'語言 Language',
+  'lang.fail':'這個語言暫時無法使用，先顯示中文。／This language is unavailable right now. Showing Chinese.',
   'peer.title':'換個角度看自己', 'peer.new':'新', 'tab.nav':'結果切換', 'tab.mine':'我的結果', 'tab.others':'他人角度', 'tab.invited':'已邀請', 'tab.replies':'{n} 人回覆',
   'none.tPhone':'這支手機沒有你的測驗結果', 'none.tPc':'這台電腦沒有你的測驗結果',
   'none.b':'測驗結果只存在做測驗的那支手機或電腦裡。之前登入並保存過結果的話，登入後就能打開；也可以在這裡重新測驗。',
@@ -1066,7 +1067,7 @@ const scaleT = () => L.scale || SCALE;
 const A_OPEN='\u0001', A_CLOSE='\u0002';
 function markAnimals(raw){
   const names = TYPES.map(c=>L.animal[c]).join('|'), code = Object.fromEntries(TYPES.map(c=>[L.animal[c], c]));
-  if (L.code==='zh'){
+  if (L.cjk){
     let s = String(raw).replace(new RegExp(`([DISC]) (${names})`,'g'), '$2');
     s = s.replace(new RegExp(`(${names})`,'g'), m=>A_OPEN+code[m]+A_CLOSE);
     return s.replace(/([一-鿿A-Za-z0-9])\u0001/g, '$1 \u0001').replace(/\u0002([一-鿿A-Za-z0-9])/g, '\u0002 $1');
@@ -1078,12 +1079,6 @@ function markAnimals(raw){
 function addLang(st, lang){
   if (!st.langs) st.langs = Object.keys(st.answers||{}).length ? ['zh'] : [];
   if (!st.langs.includes(lang)) st.langs.push(lang);
-}
-/* 決定語言：網址的 ?lang=（zh 或 en，不分大小寫）→ 上次選的 → 中文 */
-function pickLang(search, stored){
-  const q = (new URLSearchParams(search).get('lang') || '').toLowerCase();
-  if (q==='zh' || q==='en') return q;
-  return stored==='en' ? 'en' : 'zh';
 }
 /* I18N-END */
 
@@ -1235,7 +1230,7 @@ const pct = m => Math.round((m-1)/4*100);
 function aiPrompt(r, opt){
   if (!r || r.kind==='none') return '';
   const rep = opt.rep[r.key]; if (!rep) return '';
-  const zh = L.code==='zh', co = L.colon + L.colonGap;
+  const zh = L.cjk, co = L.colon + L.colonGap;
   const para = a => [].concat(a).join(zh ? '' : ' ');
   const bullets = a => a.map(x => '- ' + x).join('\n');
   const result = [t('ai.r.type', {title:opt.title}), t('ai.r.line', {one:rep.one})];
@@ -1322,6 +1317,8 @@ function score(st){
 /* ===== 4. 畫面 ===== */
 const $ = s => document.querySelector(s);
 let LANG = 'zh';
+/* 回到測驗根目錄的路徑：根目錄是空字串，/en/ 這類語言網址是 '../' */
+const BASE = DiscLangs.base;
 /* 把目前語言套用到 HTML 裡的固定文字（data-i18n＝文字、data-i18n-attr＝屬性、選項＝顯示文字；送出的值不變） */
 function applyStatic(){
   document.documentElement.lang = L.htmlLang;
@@ -1330,8 +1327,9 @@ function applyStatic(){
   document.querySelectorAll('[data-i18n]').forEach(e=>{ e.textContent = t(e.dataset.i18n); });
   document.querySelectorAll('[data-i18n-animal]').forEach(e=>{ e.textContent = L.animal[e.dataset.i18nAnimal]; });
   document.querySelectorAll('[data-i18n-attr]').forEach(e=>e.dataset.i18nAttr.split(';').forEach(p=>{ const [a,k]=p.split(':'); e.setAttribute(a, t(k)); }));
-  document.querySelectorAll('[data-type-link]').forEach(a=>{ a.href = 'disc-' + a.dataset.typeLink + (L.code==='en' ? '-en' : '') + '.html'; });   // 首頁四隻動物連到各自的介紹文章
-  const discLink = document.getElementById('menu-disc'); if (discLink) discLink.href = L.code==='en' ? 'disc-en.html' : 'disc.html';   // 選單的「認識 DISC」依語言連到中文或英文文章
+  document.querySelectorAll('[data-type-link]').forEach(a=>{ a.href = BASE + DiscLangs.article(L.code, a.dataset.typeLink); });   // 首頁四隻動物連到各自的介紹文章
+  const discLink = document.getElementById('menu-disc'); if (discLink) discLink.href = BASE + DiscLangs.article(L.code, '');   // 選單的「認識 DISC」依語言連到對應的文章
+  document.querySelectorAll('a[href$="privacy.html"],a[href*="privacy.html?"]').forEach(a=>{ a.href = BASE + 'privacy.html' + (L.code==='zh' ? '' : '?lang=' + L.code); });
   document.querySelectorAll('select option').forEach(o=>{ o.textContent = o.value==='' ? t('info.choose') : ((L.opts||{})[o.value] ?? o.value); });
 }
 const STORE='disc-proto-v1';
@@ -1888,7 +1886,7 @@ $('#s-feedback').addEventListener('input', e=>{
 $('#s-feedback').addEventListener('submit', async e=>{
   e.preventDefault();
   if (fbSending || $('#fb-go').disabled || !e.target.reportValidity()) return;
-  const body = {sid:FB.sid, favs:[], helps:[], recommend:null, message:FB.msg.trim()||null, email:FB.email.trim()||null, lang:LANG==='en'?'en':'zh-TW'};
+  const body = {sid:FB.sid, favs:[], helps:[], recommend:null, message:FB.msg.trim()||null, email:FB.email.trim()||null, lang:DiscLangs.feedback(LANG)};
   fbSending = true; $('#fb-go').textContent = t('fb.sending'); fbSync();
   let ok = false;
   if (!(body.message || body.email)) ok = true;   // 只更新評分：已由 rate() 送出
@@ -2091,7 +2089,7 @@ function sectionBody(sec){
 }
 function sectionHTML(sec){ return `<div class="card sec"><h3>${akHTML(sec.title)}</h3>${sectionBody(sec)}</div>`; }
 /* 完成日期：中文照原本的寫法（例如 2026/10/17），英文寫成 17 Oct 2026 */
-const fmtDay = d => L.code==='zh' ? new Date(d).toLocaleDateString('zh-TW') : new Date(d).toLocaleDateString(L.locale, L.dateOpts);
+const fmtDay = d => L.cjk ? new Date(d).toLocaleDateString(L.locale || 'zh-TW') : new Date(d).toLocaleDateString(L.locale, L.dateOpts);
 function metaText(){ return [t('meta.n', {n:st.seq.length + BLIND_N}), t('meta.time', {d:fmtDur(sumTimes(st))}), t('meta.date', {date:fmtDay(st.finishedAt||Date.now())})]; }
 function footMeta(note){
   return `<div class="foot-meta">${note?`<p class="small muted">${note}</p>`:''}<p class="small muted" id="sync-note" role="status">${syncText()}</p><div class="meta">${metaText().map(m=>`<span>${m}</span>`).join('')}</div></div>`;
@@ -2139,7 +2137,7 @@ function renderResult(){
     const vals = {}; TYPES.forEach(t=>vals[t]=pct(r.mean[t]));
     const tentative = f.mostlyMid ? t('res.tentative') : '';
     /* 組合型、對角型：類型代號放在「你的動物本色」後面，例如「你的動物本色：DC 組合型」 */
-    html += `<div class="hero"><span class="eyebrow">${t('res.eyebrow')}${subLine(r)?`${L.code==='zh'?'：':': '}${subLine(r)}`:''}</span>
+    html += `<div class="hero"><span class="eyebrow">${t('res.eyebrow')}${subLine(r)?`${L.cjk?'：':': '}${subLine(r)}`:''}</span>
       <h1${titleLines(r)[0].length>1?' class="two-t"':''}>${titleHTML(r)}${tentative}</h1><p class="one">${akHTML(rep.one)}</p>`;
     if (r.kind==='single') html += `<p class="prom">${akHTML(promText(r))}<br>${akHTML(t('res.secondary', {lbl:LBL(r.secondary), sub:SUBT()[r.primary+r.secondary]}))}</p>`;
     html += `</div>`;
@@ -2259,7 +2257,7 @@ function setupShareDock(){
 let lastImage = null;
 /* 測驗網址：上線後若改用自訂網域，填在這裡（網域＋子路徑，前面不加 https://、後面不加斜線）；留空時自動用目前網站的網址，本機預覽時不顯示 */
 const SITE_URL = 'lumineerlab.com/animal-colors-disc';
-const siteHost = () => SITE_URL || (/^https?:$/.test(location.protocol) && !/^(localhost|127\.|\[::1\])/.test(location.hostname) ? location.host : '');
+const siteHost = () => (SITE_URL && (SITE_URL + '/' + DiscLangs.get(LANG).dir).replace(/\/$/, '')) || (/^https?:$/.test(location.protocol) && !/^(localhost|127\.|\[::1\])/.test(location.hostname) ? location.host : '');
 /* QR Code 圖檔：brand/qr-site.svg（換網域時要重新產生）。載入失敗就不放 QR Code */
 const loadImage = src => new Promise(res=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=()=>res(null); im.src=src; });
 /* 分享圖片：直式 1080×1920 卡片，適合傳給朋友或放限時動態。
@@ -2278,16 +2276,16 @@ const crownSrc = k => { const c=CROWN_C[k];
   <circle cx="9" cy="19.3" r=".95" fill="#fff" fill-opacity=".8"/><circle cx="14" cy="19.3" r="1.3" fill="${c.gem}"/><circle cx="19" cy="19.3" r=".95" fill="#fff" fill-opacity=".8"/>
   <circle cx="2.8" cy="6.8" r="1.9" fill="url(#g)" stroke="${c.edge}" stroke-width=".9"/><circle cx="14" cy="3.1" r="2.1" fill="url(#g)" stroke="${c.edge}" stroke-width=".9"/><circle cx="25.2" cy="6.8" r="1.9" fill="url(#g)" stroke="${c.edge}" stroke-width=".9"/></svg>`); };
 /* 卡片上的短句：取解說的第一句（中文到「。！？」為止，英文到句點為止） */
-const firstSentence = s => { s=String(s||''); const m = L.code==='zh' ? s.match(/^.*?[。！？]」?/) : s.match(/^.*?[.!?]["”]?(?=\s|$)/); return m ? m[0] : s; };
+const firstSentence = s => { s=String(s||''); const m = L.cjk ? s.match(/^.*?[。！？]」?/) : s.match(/^.*?[.!?]["”]?(?=\s|$)/); return m ? m[0] : s; };
 async function buildShareImage(r, reveal){
   try { await document.fonts.ready; } catch(e){}
   const W=1080, PAD=90, maxW=W-PAD*2, H=1920, BRAND=100, BAND=210;
   const P={bg:'#F1F2F4',card:'#FFFFFF',ink:'#1F2329',muted:'#5B6068',line:'#D7DADF',sunk:'#E3E5E8',night:'#04070b',warm:'#ffd88f',cream:'#ece4d2',star:'#dfe8ff',
     D:'#D66A14',I:'#11968A',S:'#5E9A47',C:'#6576DC',Dt:'#F7E1D0',It:'#CFEAE8',St:'#DFEBDA',Ct:'#E0E4F8'};
-  const SANS='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif', ROUND='"Huninn","Noto Sans TC",sans-serif';
+  const SANS=(LANG==='zh-hans' ? '"Noto Sans SC","PingFang SC","Microsoft YaHei",' : '')+'"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif', ROUND=(LANG==='zh-hans' ? '"Noto Sans SC","PingFang SC","Microsoft YaHei",' : '')+'"Huninn","Noto Sans TC",sans-serif';
   const rep=REP()[r.key];
   const host = siteHost();
-  const [lab, qr, gold, silver] = await Promise.all([loadImage('brand/lab-mark.svg'), host ? loadImage('brand/qr-site.svg') : null, loadImage(crownSrc('gold')), loadImage(crownSrc('silver'))]);
+  const [lab, qr, gold, silver] = await Promise.all([loadImage(BASE+'brand/lab-mark.svg'), host ? loadImage(BASE+(LANG==='zh' ? 'brand/qr-site.svg' : `brand/qr-site-${LANG}.svg`)) : null, loadImage(crownSrc('gold')), loadImage(crownSrc('silver'))]);
   const cv=document.createElement('canvas'); cv.width=W; cv.height=3200;
   const x=cv.getContext('2d'); x.textBaseline='alphabetic';
 
@@ -2295,7 +2293,7 @@ async function buildShareImage(r, reveal){
   // （英文以「單字加上後面的空格」為一個單位，避免單字被切成兩半）
   const units = (raw, bold=false) => { const out=[]; const s=markAnimals(raw); let i=0;
     while(i<s.length){ if(s[i]===A_OPEN){ const c=s[i+1]; out.push({s:LBL(c), chip:c, bold:true}); i+=3; }
-      else if (L.code!=='zh'){ let j=i; while(j<s.length && s[j]!==A_OPEN && s[j]!==' ') j++; while(j<s.length && s[j]===' ') j++; out.push({s:s.slice(i, Math.max(j, i+1)), bold}); i=Math.max(j, i+1); }
+      else if (!L.cjk){ let j=i; while(j<s.length && s[j]!==A_OPEN && s[j]!==' ') j++; while(j<s.length && s[j]===' ') j++; out.push({s:s.slice(i, Math.max(j, i+1)), bold}); i=Math.max(j, i+1); }
       else { out.push({s:s[i], bold}); i++; } }
     return out; };
   const fontOf = (u,size) => `${u.bold?700:400} ${size}px ${SANS}`;
@@ -2337,7 +2335,7 @@ async function buildShareImage(r, reveal){
   const stressRaw = firstSentence(Array.isArray(rep.stress) ? rep.stress[0] : rep.stress);
   const stressLead = t('img.stressLead');
   let stress = stressRaw.startsWith(stressLead) ? stressRaw.slice(stressLead.length) : stressRaw;
-  stress = L.code==='zh' ? stress.replace(/^你的?/, '') : stress.charAt(0).toUpperCase()+stress.slice(1);
+  stress = L.cjk ? stress.replace(/^你的?/, '') : stress.charAt(0).toUpperCase()+stress.slice(1);
   const boxes = [
     [t('img.blind'), rep.blind[0]],
     [t('img.stress'), stress],
@@ -2455,7 +2453,7 @@ async function buildShareImage(r, reveal){
   // 邀請條（細條）：貼在最下面，讓看到圖的朋友找得到測驗
   { const y=outH-BAND, tile=166; o.fillStyle=P.ink; o.fillRect(0, y, W, BAND); o.textBaseline='alphabetic';
     const avail = (qr ? W-PAD-tile-32 : W-PAD) - PAD;
-    const one = t('img.ask1') + (L.code==='zh' ? '' : ' ') + t('img.ask2');
+    const one = t('img.ask1') + (L.cjk ? '' : ' ') + t('img.ask2');
     let sz=38; o.font=`400 ${sz}px ${ROUND}`; while (o.measureText(one).width>avail && sz>28){ sz--; o.font=`400 ${sz}px ${ROUND}`; }
     const twoLines = o.measureText(one).width>avail;
     o.fillStyle='#FFFFFF';
@@ -2489,7 +2487,7 @@ function inAppNoteHTML(where){
   return `<div class="warn inapp"><p>${why}</p>${how}</div>`;
 }
 /* 分享測驗連結（不含個人結果）。頁首的「分享測驗」和結果頁的「邀請朋友測DISC」共用 */
-const testURL = () => SITE_URL ? `https://${SITE_URL}/` : location.origin + location.pathname;
+const testURL = () => SITE_URL ? `https://${SITE_URL}/${DiscLangs.get(LANG).dir}` : location.origin + location.pathname;
 let toastTimer = 0;
 function toast(t, long){ const el=$('#toast'); el.textContent=t; clearTimeout(toastTimer); if (t) toastTimer=setTimeout(()=>el.textContent='', long ? 12000 : 4000); }
 /* 深色模式開關：沒選過時跟著系統顯示；切換後記住 */
@@ -2547,7 +2545,7 @@ async function shareResult(r, where){
   const label = animalLine(r);
   const file = img.blob ? new File([img.blob], img.name, {type:'image/png'}) : null;
   if (file && navigator.canShare && navigator.canShare({files:[file]})){
-    const host = siteHost(), link = host ? t('share.link', {url:`${location.protocol}//${host}`}) : '';
+    const host = siteHost(), link = host ? t('share.link', {url:`${location.protocol}//${host}${LANG==='zh' ? '' : '/' + DiscLangs.get(LANG).dir}`}) : '';
     try { await navigator.share({files:[file], title:t('share.title'), text:t('share.text', {label})+link}); msg(''); return; }
     catch(e){ if (e && e.name==='AbortError'){ msg(''); return; } }
   }
@@ -2607,7 +2605,7 @@ function rememberPeerSelf(rid, r){
   try { const m = JSON.parse(localStorage.getItem('disc-peer-self-v1')) || {}; m[rid] = peerTypes(r).join(''); localStorage.setItem('disc-peer-self-v1', JSON.stringify(m)); } catch(e){}
 }
 /* 動物名稱（不含代號），例如「無尾熊＋貓頭鷹」 */
-const peerShort = r => titleParts(r).map(p=>p.t?(L.code==='zh'?ANIMAL[p.t]:LBL(p.t)):p.text).join('');
+const peerShort = r => titleParts(r).map(p=>p.t?(L.cjk?L.animal[p.t]:LBL(p.t)):p.text).join('');
 const peerTypes = r => r.kind==='single' ? [r.primary] : (r.kind==='combo'||r.kind==='diag') ? r.order.slice(0,2) : [];
 function peerBadgeHTML(r){
   const ts = peerTypes(r);
@@ -2621,8 +2619,8 @@ function peerBadgeHTML(r){
 }
 /* 他評「換個角度看自己」的入口：放在「想保留這次結果嗎？」下面，自己的結果處理好了再邀請別人評。
    要等作答送出、拿到這份作答的編號（disc-claims-v1）之後才能按 */
-/* 他評頁的連結：英文畫面帶 ?lang=en，朋友打開就是英文 */
-const peerHref = hash => 'peer.html' + (L.code==='en' ? '?lang=en' : '') + hash;
+/* 他評頁的連結：其他語言帶 ?lang=，打開就是同一種語言 */
+const peerHref = hash => BASE + 'peer.html' + (L.code==='zh' ? '' : '?lang=' + L.code) + hash;
 /* 邀請進度：'new' 還沒邀請、'invited' 已邀請但還沒有人回覆、數字＝回覆人數。
    上方「他人角度」分頁的小標籤和卡片標題旁的「新」都跟著這個狀態 */
 function setPeerState(state){
@@ -2673,7 +2671,7 @@ $('#ptab-peer').addEventListener('click', e=>{
 /* 從結果頁（或「沒有結果」頁）點到換個角度頁面：記下來，那邊點「我的結果」就用上一頁回來 */
 document.addEventListener('click', e=>{
   if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-  if (e.target.closest('#ptabs a[href^="peer.html"], #s-result a[href^="peer.html"], #s-none a[href^="peer.html"]')) markTab();
+  if (e.target.closest('#ptabs a[href*="peer.html"], #s-result a[href*="peer.html"], #s-none a[href*="peer.html"]')) markTab();
 });
 /* 從換個角度頁面點「我的結果」，這個瀏覽器卻沒有主測驗結果：說明結果存在做測驗的裝置，給三個出路 */
 function renderNone(){
@@ -2826,14 +2824,7 @@ if (saved && saved.done){ st=saved; renderResult(); show('s-result'); }
 else if (onTabEntry()) showNone();
 if (WANT_FB && BK.enabled) openFeedback(null);
 
-/* ===== 語言切換：英文在 js/lang-en.js，第一次切到英文時才載入（8 秒載不到就留在中文並提示） ===== */
-const loadEN = () => window.DISC_LANG_EN ? Promise.resolve(window.DISC_LANG_EN) : new Promise((res, rej)=>{
-  const sc = document.createElement('script'), tm = setTimeout(()=>rej(new Error('timeout')), 8000);
-  sc.src = 'js/lang-en.js';
-  sc.onload = ()=>{ clearTimeout(tm); window.DISC_LANG_EN ? res(window.DISC_LANG_EN) : rej(new Error('empty')); };
-  sc.onerror = ()=>{ clearTimeout(tm); rej(new Error('load')); };
-  document.head.appendChild(sc);
-});
+/* ===== 語言切換：字典在 js/lang-<代碼>.js，第一次用到時才載入（8 秒載不到就留在中文並提示） ===== */
 /* 換語言後重畫目前的畫面：作答中不重新抽題、不重設作答時間；打開中的確認視窗先關掉 */
 function rerender(){
   syncHomeButtons(); renderClassNote();
@@ -2851,19 +2842,31 @@ function rerender(){
 }
 async function setLang(code, {save=true}={}){
   let ok = true;
-  if (code==='en'){ try { useDict(await loadEN()); } catch(e){ ok = false; code = 'zh'; useDict(); } }
-  else useDict();
+  if (code==='zh') useDict();
+  else { try { useDict(await DiscLangs.load(code)); } catch(e){ ok = false; code = 'zh'; useDict(); } }
   LANG = code;
-  if (save && ok){ try{ localStorage.setItem('disc-lang', code); }catch(e){} }
+  DiscLangs.fonts(code);
+  if (save && ok) DiscLangs.save(code);
   applyStatic(); lastImage = null; rerender();
   document.documentElement.classList.remove('lang-loading');
   if (!ok) toast(ZH.ui['lang.fail'], true);
 }
-$('#bar-lang').addEventListener('click', ()=>setLang(LANG==='en' ? 'zh' : 'en'));
-{ let stored = null; try{ stored = localStorage.getItem('disc-lang'); }catch(e){}
-  const q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
-  if (pickLang(location.search, stored)==='en') setLang('en', {save: q==='en'});
-  else { if (q==='zh'){ try{ localStorage.setItem('disc-lang', 'zh'); }catch(e){} } document.documentElement.classList.remove('lang-loading'); }
+/* 語言選單：首頁和自己的結果頁直接換到該語言的網址（作答和結果存在瀏覽器裡，換網址不會不見）；
+   作答中、填資料、看歷次結果時留在原頁換文字，進度不受影響 */
+const canLeaveForLang = () => !$('#s-home').hidden || !$('#s-none').hidden || (onResult() && !(st && st.viewOnly));
+const langURL = code => { const u = new URL(DiscLangs.home(code), location.href), q = new URLSearchParams(location.search); q.delete('lang'); u.search = q.toString(); return u.href; };
+DiscLangs.menu($('#bar-lang'), {
+  current: ()=>LANG, href: langURL,
+  pick: code=>{
+    if (canLeaveForLang() && langURL(code).split(/[?#]/)[0] !== location.href.split(/[?#]/)[0]) return false;
+    // 留在原頁：網址補上 ?lang=，重新整理後還是同一種語言
+    try { const u = new URL(location.href); u.searchParams.set('lang', code); history.replaceState(history.state, '', u); } catch(e){}
+    setLang(code);
+  }
+});
+{ const code = DiscLangs.current(), q = new URLSearchParams(location.search).has('lang');
+  if (code !== 'zh') setLang(code, {save: q || DiscLangs.page !== 'zh'});
+  else { if (q) DiscLangs.save('zh'); document.documentElement.classList.remove('lang-loading'); }
 }
 /* 補送上次沒送出的作答（待送出區是空的就不會連線） */
 if (BK.enabled){

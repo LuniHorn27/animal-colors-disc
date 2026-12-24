@@ -1,7 +1,7 @@
 // 字典與語言共用函式的單元測試：node --test tests/
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { load } from './load.mjs';
+import { load, LANGS } from './load.mjs';
 
 test('t() 換變數、英文缺少的鍵改用中文、沒有的鍵回傳鍵名', () => {
   const x = load();
@@ -33,13 +33,27 @@ test('markAnimals：中文和改動前相同；英文認得單數的動物名，
   assert.equal(x.markAnimals('Work with D-Tiger and an Owl.'), 'Work with \u0001D\u0002 and an \u0001C\u0002.');
   assert.equal(x.markAnimals('Tigers and Bowl'), 'Tigers and Bowl');
 });
-test('pickLang：網址優先、不分大小寫、其他值不理會', () => {
-  const { pickLang } = load();
-  assert.equal(pickLang('?lang=EN', null), 'en');
-  assert.equal(pickLang('?lang=en-US', 'zh'), 'zh');
-  assert.equal(pickLang('?lang=fr', 'en'), 'en');
-  assert.equal(pickLang('?lang=zh', 'en'), 'zh');
-  assert.equal(pickLang('', null), 'zh');
+test('決定語言：網址優先、不分大小寫、再來是這一頁的語言和上次選的，不認識的值不理會', () => {
+  const { pick } = LANGS;
+  assert.equal(pick('?lang=EN', null), 'en');
+  assert.equal(pick('?lang=en-US', 'zh'), 'zh');
+  assert.equal(pick('?lang=fr', 'en'), 'en');
+  assert.equal(pick('?lang=zh', 'en'), 'zh');
+  assert.equal(pick('?lang=zh-Hans', null), 'zh-hans');
+  assert.equal(pick('', null), 'zh');
+  assert.equal(pick('', 'en', 'es'), 'es', '/es/ 網址要顯示西班牙文，不看上次選的');
+  assert.equal(pick('?lang=en', 'zh', 'es'), 'en');
+});
+test('送到伺服器的語言：後端升級前，新語言記成 mixed，才不會被退回', () => {
+  const { server } = LANGS;
+  assert.equal(server(['zh'], false), 'zh-TW');
+  assert.equal(server(['en'], false), 'en');
+  assert.equal(server(['es'], false), 'mixed');
+  assert.equal(server(['zh-hans'], false), 'mixed');
+  assert.equal(server(['zh', 'es'], true), 'mixed');
+  assert.equal(server(['es'], true), 'es');
+  assert.equal(server(['zh-hans'], true), 'zh-Hans');
+  assert.equal(server([], true), null);
 });
 test('addLang：上線前開始作答的人，之前的部分當作中文', () => {
   const { addLang } = load();

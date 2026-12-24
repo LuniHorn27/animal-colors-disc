@@ -1,34 +1,52 @@
 /* SEO 文章頁（disc*.html、disc*-en.html）頂欄右側的「語言」和「選單」按鈕。
    選單內容跟首頁選單一致，但「登入／我的歷次結果／心得回饋」要有測驗頁的資料才能用，文章頁沒有。
-   語言看 <html lang>；切換語言的目標網址取自頁面裡的 <link rel="alternate" hreflang>。 */
+   語言看 <html lang>；語言選單來自 js/langs.js（要先載入），會連到同一篇文章的其他語言。 */
 (function(){
   var bar = document.querySelector('.bar-in'); if (!bar) return;
-  var EN = document.documentElement.lang.indexOf('en') === 0;
-  var S = EN ? {
-    menu:'Menu', lang:'Switch to Chinese 中文', langK:'中', peer:'See yourself from a different angle', disc:'About DISC',
-    settings:'Settings', dark:'Dark mode', on:'On', off:'Off', share:'Share this test with friends',
-    shareTitle:"What's Your Inner Animal? | DISC Behavioral Style Test",
-    shareText:"What's Your Inner Animal? A DISC behavioral style test. In about 5–10 minutes, find out which animals you are!",
-    copied:'Copied. Paste it to send to friends.', copyThis:'Copy this link: ', peerUrl:'peer.html?lang=en', navLabel:'Menu'
-  } : {
-    menu:'選單', lang:'切換成英文 English', langK:'EN', peer:'換個角度看自己', disc:'認識 DISC 行為風格測驗',
-    settings:'設定', dark:'深色模式', on:'開', off:'關', share:'分享這個測驗給朋友',
-    shareTitle:'測出你的動物本色｜DISC 行為風格測驗',
-    shareText:'測出你的動物本色：DISC 行為風格測驗，約 5–10 分鐘，看看你是哪幾種動物！',
-    copied:'已複製，貼給朋友就可以了', copyThis:'請複製這個連結：', peerUrl:'peer.html', navLabel:'選單'
-  };
-  var altHref = '';
-  [].forEach.call(document.querySelectorAll('link[rel="alternate"][hreflang]'), function(l){
-    var h = (l.getAttribute('hreflang') || '').toLowerCase();
-    if ((EN && h.indexOf('zh') === 0) || (!EN && h.indexOf('en') === 0)) altHref = l.getAttribute('href');
-  });
-  var discHref = EN ? 'disc-en.html' : 'disc.html';
+  var DL = window.DiscLangs; if (!DL) return;   // 頁面要先載入 js/langs.js
+  // 這一頁的語言看 <html lang>（zh-Hant-TW、zh-Hans、en、es）
+  var page = document.documentElement.lang.toLowerCase();
+  var LANG = (DL.LIST.filter(function(l){ return page.indexOf(l.html.toLowerCase()) === 0; })[0] || DL.LIST[0]).code;
+  var S = {
+    zh: {
+      lab:'尋光引路實驗室 LumineerLab', menu:'選單', peer:'換個角度看自己', disc:'認識 DISC 行為風格測驗',
+      settings:'設定', dark:'深色模式', on:'開', off:'關', share:'分享這個測驗給朋友',
+      shareTitle:'測出你的動物本色｜DISC 行為風格測驗',
+      shareText:'測出你的動物本色：DISC 行為風格測驗，約 5–10 分鐘，看看你是哪幾種動物！',
+      copied:'已複製，貼給朋友就可以了', copyThis:'請複製這個連結：'
+    },
+    'zh-hans': {
+      lab:'寻光引路实验室 LumineerLab', menu:'菜单', peer:'换个角度看自己', disc:'认识 DISC 行为风格测试',
+      settings:'设置', dark:'深色模式', on:'开', off:'关', share:'把这个测试分享给朋友',
+      shareTitle:'测出你的动物本色｜DISC 行为风格测试',
+      shareText:'测出你的动物本色：DISC 行为风格测试，约 5–10 分钟，看看你是哪几种动物！',
+      copied:'已复制，粘贴给朋友就可以了', copyThis:'请复制这个链接：'
+    },
+    en: {
+      lab:'LumineerLab', menu:'Menu', peer:'See yourself from a different angle', disc:'About DISC',
+      settings:'Settings', dark:'Dark mode', on:'On', off:'Off', share:'Share this test with friends',
+      shareTitle:"What's Your Inner Animal? | DISC Behavioral Style Test",
+      shareText:"What's Your Inner Animal? A DISC behavioral style test. In about 5–10 minutes, find out which animals you are!",
+      copied:'Copied. Paste it to send to friends.', copyThis:'Copy this link: '
+    },
+    es: {
+      lab:'LumineerLab', menu:'Menú', peer:'Mírate desde otro ángulo', disc:'Qué es el test DISC',
+      settings:'Ajustes', dark:'Modo oscuro', on:'Sí', off:'No', share:'Compartir este test con amigos',
+      shareTitle:'¿Qué animal llevas dentro? | Test DISC de estilos de comportamiento',
+      shareText:'¿Qué animal llevas dentro? Un test DISC de estilos de comportamiento. En unos 5–10 minutos descubres qué animales eres.',
+      copied:'Copiado. Pégalo para enviarlo a tus amigos.', copyThis:'Copia este enlace: '
+    }
+  }[LANG];
+  S.navLabel = S.menu;
+  S.peerUrl = DL.base + 'peer.html' + (LANG === 'zh' ? '' : '?lang=' + LANG);
   var here = (location.pathname.replace(/^.*\//, '') || 'index').replace(/\.html$/, '') + '.html';
+  var type = (here.match(/-(tiger|peacock|koala|owl)/) || [])[1] || '';   // 這一頁介紹的動物；總覽頁是空字串
+  var discHref = DL.base + DL.article(LANG, '');
   var ico = function(d, extra){ return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"'+(extra||'')+'>'+d+'</svg>'; };
 
   var actions = document.createElement('div'); actions.className = 'bar-actions';
   actions.innerHTML =
-    (altHref ? '<a class="bar-btn" id="bar-lang" href="'+altHref+'" hreflang="'+(EN?'zh-Hant-TW':'en')+'" lang="'+(EN?'zh-Hant-TW':'en')+'"><span class="lang-k" aria-hidden="true">'+S.langK+'</span><span class="lbl">'+S.lang+'</span></a>' : '') +
+    '<button type="button" class="bar-btn" id="bar-lang">'+ico('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/>')+'<span class="lbl">'+(LANG === 'en' ? 'Language' : LANG === 'es' ? 'Idioma' : LANG === 'zh' ? '語言 Language' : '语言 Language')+'</span></button>'+
     '<button type="button" class="bar-btn" id="bar-menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu">'+
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="lbl">'+S.menu+'</span></button>';
   bar.appendChild(actions);
@@ -36,11 +54,11 @@
   var menu = document.createElement('dialog'); menu.id = 'menu'; menu.className = 'menu'; menu.setAttribute('aria-label', S.navLabel);
   menu.innerHTML = '<div class="menu-in" tabindex="-1"><div class="menu-grab" aria-hidden="true"></div>'+
     '<a class="menu-row" href="'+S.peerUrl+'">'+ico('<path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/>')+'<span>'+S.peer+'</span></a>'+
-    '<a class="menu-row" href="'+discHref+'"'+(here===discHref?' aria-current="page"':'')+'>'+ico('<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/>')+'<span>'+S.disc+'</span></a>'+
+    '<a class="menu-row" href="'+discHref+'"'+(!type?' aria-current="page"':'')+'>'+ico('<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/>')+'<span>'+S.disc+'</span></a>'+
     '<hr><h2 class="menu-sec">'+S.settings+'</h2>'+
     '<button type="button" class="menu-row" id="m-theme" role="switch" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor"/></svg><span>'+S.dark+'</span><span class="r" id="m-theme-v" aria-hidden="true"></span></button>'+
     '<button type="button" class="menu-row" id="m-share">'+ico('<path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8"/>')+'<span>'+S.share+'</span></button>'+
-    '<hr><a class="menu-row" href="/">'+ico('<circle cx="4.5" cy="17.5" r="3"/><circle cx="14.5" cy="17.5" r="3"/><path d="M4.5 17.5L8 12h4.5l2 5.5"/><path d="M8 12l1.8-3.4 3.2.8"/><circle cx="10.2" cy="5.6" r="1.2" fill="currentColor"/><path d="M18.6 8.4L23.4 5.2v8.4l-4.8-3.2z" fill="currentColor" fill-opacity=".26" stroke="none"/><path d="M13 9.4h2.6"/><path d="M15.6 8.1h2.4v2.6h-2.4z" stroke-width="1.2"/>', ' style="stroke-width:1.6"')+'<span>尋光引路實驗室 LumineerLab</span></a></div>';
+    '<hr><a class="menu-row" href="/">'+ico('<circle cx="4.5" cy="17.5" r="3"/><circle cx="14.5" cy="17.5" r="3"/><path d="M4.5 17.5L8 12h4.5l2 5.5"/><path d="M8 12l1.8-3.4 3.2.8"/><circle cx="10.2" cy="5.6" r="1.2" fill="currentColor"/><path d="M18.6 8.4L23.4 5.2v8.4l-4.8-3.2z" fill="currentColor" fill-opacity=".26" stroke="none"/><path d="M13 9.4h2.6"/><path d="M15.6 8.1h2.4v2.6h-2.4z" stroke-width="1.2"/>', ' style="stroke-width:1.6"')+'<span>'+S.lab+'</span></a></div>';
   document.body.appendChild(menu);
   var toastEl = document.createElement('p'); toastEl.className = 'toast'; toastEl.setAttribute('role', 'status'); toastEl.setAttribute('aria-live', 'polite');
   document.body.appendChild(toastEl);
@@ -66,7 +84,7 @@
   }
   $('#m-share').addEventListener('click', function(){
     menu.close();
-    var url = new URL('./', location.href).href + (EN ? '?lang=en' : '');
+    var url = new URL(DL.home(LANG), location.href).href;
     var data = {title:S.shareTitle, text:S.shareText, url:url};
     function fallback(){ copyText(data.text + '\n' + data.url).then(function(ok){ toast(ok ? S.copied : S.copyThis + data.url); }); }
     if (navigator.share) navigator.share(data).catch(function(e){ if (!(e && e.name === 'AbortError')) fallback(); });
@@ -80,6 +98,7 @@
     menu.showModal(); $('.menu-in').focus();
     btn.setAttribute('aria-expanded', 'true');
   });
+  DL.menu($('#bar-lang'), {current: function(){ return LANG; }, href: function(code){ return /^disc/.test(here) ? DL.base + DL.article(code, type) : DL.home(code); }});
   menu.addEventListener('close', function(){ btn.setAttribute('aria-expanded', 'false'); });
   menu.addEventListener('click', function(e){ if (e.target === menu) menu.close(); });
 })();

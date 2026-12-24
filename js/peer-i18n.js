@@ -1,6 +1,6 @@
 /* =====================================================================
    他評頁（peer.html）的文字字典與語言判斷（Node 測試也會載入）
-   中文是原文；英文放在 js/peer-lang-en.js，句子的中文原文備份在 js/peer-lang-en.src.json。
+   中文是原文；其他語言放在 js/peer-lang-<代碼>.js，句子的中文原文備份在 js/peer-lang-en.src.json。
    改了這裡的中文，英文要在同一個 commit 一起改（tests/peer-parity.test.mjs 會檢查）。
    {變數} 會被代入；有 HTML 標籤的句子，代入的名字要先跳脫。
    ===================================================================== */
@@ -16,7 +16,6 @@
     'doc.title': '換個角度看自己｜動物本色',
     'brand': '測出你的\u200b動物本色',
     'theme': '深色模式',
-    'bar.lang.short': 'EN',
     'menu.btn': '選單',
     'menu.account': '帳號',
     'menu.signin': '用 Google 登入',
@@ -36,8 +35,8 @@
     'menu.feedbackSub': '好的、不好的都歡迎回饋',
     'menu.homeSub': '測出你的動物本色｜DISC 行為風格測驗',
     'menu.disc': '認識 DISC 行為風格測驗',
-    'bar.lang': '切換成英文 English',
-    'lang.fail': 'English is unavailable right now. Showing Chinese.／英文版暫時無法使用，先顯示中文。',
+    'bar.lang': '語言 Language',
+    'lang.fail': '這個語言暫時無法使用，先顯示中文。／This language is unavailable right now. Showing Chinese.',
     'copied': '已複製',
     'copyFail': '無法自動複製，請長按連結自行複製',
     'loginFail': '無法開始登入',
@@ -235,16 +234,9 @@
     tname: { D: '支配', I: '影響', S: '穩定', C: '分析' },
   };
 
-  // 決定語言：網址的 ?lang=（zh 或 en，不分大小寫）→ 上次選的 → 中文
-  function pickLang(search, stored) {
-    const q = (new URLSearchParams(search).get('lang') || '').toLowerCase();
-    if (q === 'zh' || q === 'en') return q;
-    return stored === 'en' ? 'en' : 'zh';
-  }
-
-  // 用目前語言取字。英文沒有的句子退回中文（並提醒）；單數（n===1）有 ".one" 版本就用它
-  function makeT(lang, EN) {
-    const D = lang === 'en' && EN ? EN : ZH;
+  // 用目前語言取字。字典沒有的句子退回中文（並提醒）；單數（n===1）有 ".one" 版本就用它
+  function makeT(lang, dict) {
+    const D = lang !== 'zh' && dict ? dict : ZH;
     const t = (key, vars) => {
       vars = vars || {};
       let s = vars.n === 1 && D.ui[key + '.one'] != null ? D.ui[key + '.one'] : D.ui[key];
@@ -255,7 +247,9 @@
     const pick = (name, k) => (D[name] && D[name][k] != null) ? D[name][k] : ZH[name][k];
     return {
       t,
-      lang: D === ZH ? 'zh' : 'en',
+      lang: D === ZH ? 'zh' : lang,
+      htmlLang: D === ZH ? 'zh-Hant-TW' : D.htmlLang || lang,
+      dict: D === ZH ? null : D,
       animal: (c) => pick('animal', c),
       tname: (c) => pick('tname', c),
       rel: (r) => (D.rel && D.rel[r] != null) ? D.rel[r] : r,
@@ -265,7 +259,7 @@
     };
   }
 
-  const api = { MAIN_ITEM_COUNT, ZH, pickLang, makeT };
+  const api = { MAIN_ITEM_COUNT, ZH, makeT };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else window.PeerI18n = api;
 })();

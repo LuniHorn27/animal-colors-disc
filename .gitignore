@@ -19,9 +19,14 @@
 !/admin.html
 !/peer.html
 !/peer-en.html
+!/peer-zh-hans.html
+!/peer-es.html
+!/zh-hans/
+!/es/
 !/_headers
 !/t.html
 !/build.sh
+!/build-langs.mjs
 !/home/
 !/brand/
 !/js/

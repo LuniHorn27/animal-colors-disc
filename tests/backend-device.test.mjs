@@ -3,6 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { LANGS } from './load.mjs';
 
 const code = fs.readFileSync(new URL('../js/backend.js', import.meta.url), 'utf8');
 const SEQ = ['D01'];
@@ -14,7 +15,7 @@ function load() {
     setItem: (k, v) => data.set(k, String(v)),
     removeItem: (k) => data.delete(k),
   };
-  const window = { DISC_CONFIG: { supabaseUrl: 'https://x.test', supabaseAnonKey: 'k', turnstileSiteKey: 's' }, addEventListener() {} };
+  const window = { DiscLangs: LANGS, DISC_CONFIG: { supabaseUrl: 'https://x.test', supabaseAnonKey: 'k', turnstileSiteKey: 's' }, addEventListener() {} };
   // 不會完成的載入：作答停在待送出區，不會往外送
   const element = { addEventListener() {}, setAttribute() {}, style: {} };
   const document = { createElement: () => element, head: { appendChild() {} }, body: { appendChild() {} }, querySelector: () => null, getElementById: () => null, addEventListener() {} };

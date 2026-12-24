@@ -46,7 +46,7 @@ test('他評：介面文字變數一致、英文沒有中文字', () => {
     const e = EN.ui[k];
     if (e === undefined) { bad.push(`${k}：沒有英文`); continue; }
     if (PH(z) !== PH(e) && !k.endsWith('.one')) bad.push(`${k}：變數不一致 ${PH(z)} / ${PH(e)}`);
-    if (CJK.test(e) && !['bar.lang', 'lang.fail', 'bar.lang.short'].includes(k)) bad.push(`${k}：英文裡有中文字`);
+    if (CJK.test(e) && !['bar.lang', 'lang.fail'].includes(k)) bad.push(`${k}：英文裡有中文字`);
   }
   for (const k of Object.keys(EN.ui)) if (!(k in I.ZH.ui) && !k.endsWith('.one')) bad.push(`${k}：中文沒有這個鍵`);
   assert.deepEqual(bad, []);
@@ -74,13 +74,6 @@ test('他評：HTML 裡的固定文字和中文字典一致', () => {
   const bad = [];
   for (const m of peerHtml.matchAll(/data-i18n="([\w.]+)"[^>]*>([^<]*)</g)) if (I.ZH.ui[m[1]] !== m[2]) bad.push(`${m[1]}：HTML「${m[2]}」／字典「${I.ZH.ui[m[1]]}」`);
   assert.deepEqual(bad, []);
-});
-
-test('他評：pickLang 網址優先、再來是上次選的', () => {
-  assert.equal(I.pickLang('?lang=en', 'zh'), 'en');
-  assert.equal(I.pickLang('?lang=ZH', 'en'), 'zh');
-  assert.equal(I.pickLang('', 'en'), 'en');
-  assert.equal(I.pickLang('', null), 'zh');
 });
 
 test('他評：peer.html 的程式碼裡沒有殘留的中文畫面文字', () => {

@@ -39,3 +39,6 @@
   --btn:#F2F2F2; --btn-ink:#0F0F0F; --selected:#2A2A2A; --warn-bg:#3A2D12; --warn-ink:#F0CF8F; --err:#FF9A8F;
   --d:#E8822E; --i:#1FB3A5; --s:#78B45E; --c:#8293EC;
   color-scheme:dark}
+/* 簡體中文：粉圓體沒有完整的簡體字，標題改用思源黑體粗體，避免同一行混到兩種字型 */
+:root:lang(zh-Hans){--font-round:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;--font-sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+:root:lang(zh-Hans) :is(h1,h2,h3){font-weight:700}

@@ -31,7 +31,7 @@ test('介面文字：變數一致、標籤數量一致、英文沒有中文字',
     // 英文標題只寫動物（D-Tiger），不放類型名稱，所以 res.tfull 少一個變數是刻意的
     if (PH(z) !== PH(e) && k !== 'res.tfull') bad.push(`${k}：變數不一致 ${PH(z)} / ${PH(e)}`);
     if ((z.match(/<b>/g) || []).length !== (e.match(/<b>/g) || []).length) bad.push(`${k}：粗體標籤數量不一致`);
-    if (CJK.test(e) && !['bar.lang', 'lang.fail', 'bar.lang.short'].includes(k)) bad.push(`${k}：英文裡有中文字`);
+    if (CJK.test(e) && !['bar.lang', 'lang.fail'].includes(k)) bad.push(`${k}：英文裡有中文字`);
   }
   assert.deepEqual(bad, []);
 });

@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant-TW">
 <meta charset="utf-8">
+<script src="js/langs.js"></script>
 <!-- Google Analytics：G-ZZ2BHFW61R 是測驗的資源；G-75LKMDLJWP 是「尋光引路實驗室」資源（整個 lumineerlab.com）。後台、老師統計頁、轉址頁不放 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZZ2BHFW61R"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZZ2BHFW61R');gtag('config','G-75LKMDLJWP');</script>
@@ -228,11 +229,13 @@ html:has(#ptabs:not([hidden])){scroll-padding-top:56px}
 .type b{font-size:16px}
 .type .tx small{font-size:14px;color:var(--muted);font-weight:400}
 /* 英文的類型名稱比較長（Conscientiousness）：寬度 820px 以下就改成花紋在上、文字在下；手機（520px 以下）放不下一行四個，改回橫排、一欄一個（同 index.html） */
-:lang(en) .type small{font-size:12px;overflow-wrap:anywhere}
-@container (max-width:820px){:lang(en) .type{flex-direction:column;gap:6px;padding:12px 4px;text-align:center}:lang(en) .type .tx{align-items:center}}
-@media (max-width:520px){:lang(en) .types{grid-template-columns:1fr}:lang(en) .types .type{flex-direction:row;gap:12px;padding:12px 14px;text-align:left}:lang(en) .types .type .tx{align-items:flex-start}}
+:is(:lang(en),:lang(es)) .type small{font-size:12px;overflow-wrap:anywhere}
+@container (max-width:820px){:is(:lang(en),:lang(es)) .type{flex-direction:column;gap:6px;padding:12px 4px;text-align:center}:is(:lang(en),:lang(es)) .type .tx{align-items:center}}
+@media (max-width:520px){:is(:lang(en),:lang(es)) .types{grid-template-columns:1fr}:is(:lang(en),:lang(es)) .types .type{flex-direction:row;gap:12px;padding:12px 14px;text-align:left}:is(:lang(en),:lang(es)) .types .type .tx{align-items:flex-start}}
 .chips.rel{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+:is(:lang(en),:lang(es)) .chips.rel{display:flex;flex-wrap:wrap}   /* 英文、西班牙文的字比較長，五等分放不下 */
 .chips.rel .chip{padding:0}
+:is(:lang(en),:lang(es)) .chips.rel .chip{padding:0 14px}
 /* 結果標題（同 index.html 結果頁：組合型的類型代號放在上面那行，雙動物標題維持一行、字級跟著內容欄寬度縮放；一句話用粉圓字） */
 .hero{display:flex;flex-direction:column;gap:6px;container-type:inline-size}
 .hero .eyebrow{font-size:15px;color:var(--muted)}
@@ -240,7 +243,7 @@ html:has(#ptabs:not([hidden])){scroll-padding-top:56px}
 .hero h1 .tl{display:block;white-space:nowrap}
 .hero h1.two-t{font-size:min(40px,5cqi)}
 /* 英文的兩個類型名稱比較長，縮小一點才放得進同一行 */
-:lang(en) .hero h1.two-t{font-size:min(36px,4.6cqi)}
+:is(:lang(en),:lang(es)) .hero h1.two-t{font-size:min(36px,4.6cqi)}
 .hero .one{font-family:var(--font-round);font-synthesis:none;font-size:clamp(18px,4.2cqi,21px);line-height:1.6;color:var(--main,var(--ink))}
 /* 對照結果頁的兩行對照：左邊灰色小標「你的角度／他人角度」，右邊自評用自己本色的代表色（變色龍用黑字）、他人眼中用大家眼中的主色 */
 .hero .vs{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:baseline}
@@ -307,18 +310,17 @@ html:has(#ptabs:not([hidden])){scroll-padding-top:56px}
 /* 作答中要離開時的確認（同 index.html 的「要回到首頁嗎？」） */
 .leave{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px,calc(100% - 32px));z-index:70;display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:14px;background:var(--warn-bg);color:var(--warn-ink);box-shadow:0 10px 30px rgba(0,0,0,.25)}
 svg text{font-family:var(--font-sans)}
-.bar-btn .lang-k{font-size:14px;font-weight:700;letter-spacing:.02em;line-height:1}
 .lang-loading .site-bar,.lang-loading #app{visibility:hidden}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script>try{const t=localStorage.getItem('disc-theme'); if(t==='dark'||t==='light') document.documentElement.dataset.theme=t;}catch(e){}</script>
-<script>/* 語言：選英文時先把畫面藏起來，等英文載入後再顯示，避免先閃一下中文（最多 3 秒） */(function(){var q=(new URLSearchParams(location.search).get('lang')||'').toLowerCase(),s=null;try{s=localStorage.getItem('disc-lang');}catch(e){}if(q==='en'||(q!=='zh'&&s==='en')){var h=document.documentElement;h.classList.add('lang-loading');setTimeout(function(){h.classList.remove('lang-loading');},3000);}})();</script>
+<script>/* 語言：不是中文時先把畫面藏起來，等字典載入後再顯示，避免先閃一下中文（最多 3 秒） */if(DiscLangs.current()!=='zh'){document.documentElement.classList.add('lang-loading');setTimeout(function(){document.documentElement.classList.remove('lang-loading');},3000);}</script>
 
 <header class="site-bar">
   <div class="bar-in">
     <a class="bar-brand" href="./"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M48.4 48.4L.4 48.4A48 48 0 0 1 48.4 .4Z" fill="var(--d)"/><path d="M51.6 48.4L51.6 7.1A41.3 41.3 0 0 1 92.9 48.4Z" fill="var(--i)"/><path d="M51.6 51.6L86.2 51.6A34.6 34.6 0 0 1 51.6 86.2Z" fill="var(--s)"/><path d="M48.4 51.6L48.4 90A38.4 38.4 0 0 1 10 51.6Z" fill="var(--c)"/></svg><span data-i18n="brand">測出你的​動物本色</span></a>
     <div class="bar-actions">
-      <button type="button" class="bar-btn" id="bar-lang"><span class="lang-k" aria-hidden="true" data-i18n="bar.lang.short">EN</span><span class="lbl" data-i18n="bar.lang">切換成英文 English</span></button>
+      <button type="button" class="bar-btn" id="bar-lang"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span class="lbl" data-i18n="bar.lang">語言 Language</span></button>
       <button type="button" class="bar-btn bar-menu" id="bar-menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="lbl" data-i18n="menu.btn">選單</span></button>
     </div>
   </div>
@@ -362,7 +364,7 @@ svg text{font-family:var(--font-sans)}
 <script src="js/peer-i18n.js"></script>
 <script src="js/peer-bank.js"></script>
 <script src="js/peer-report.js"></script>
-<script>/* 選英文時同步載入英文字典（要在下面的主程式前載完） */(function(){var s=null;try{s=localStorage.getItem('disc-lang');}catch(e){}if(PeerI18n.pickLang(location.search,s)==='en')document.write('<script src="js/peer-lang-en.js"><\/script>');})();</script>
+<script>/* 不是中文時同步載入字典（要在下面的主程式前載完） */if(DiscLangs.current()!=='zh')document.write('<script src="js/peer-lang-'+DiscLangs.current()+'.js"><\/script>');</script>
 <script src="js/peer-backend.js"></script>
 <script>
 'use strict';
@@ -371,25 +373,24 @@ const TYPES = B.TYPES;
 const COLOR = { D: 'var(--d)', I: 'var(--i)', S: 'var(--s)', C: 'var(--c)' };
 
 /* ---------- 語言：網址 ?lang= → 上次選的（disc-lang，和主測驗共用）→ 中文 ---------- */
-const storedLang = () => { try { return localStorage.getItem('disc-lang'); } catch (e) { return null; } };
-let X = PeerI18n.makeT(PeerI18n.pickLang(location.search, storedLang()), window.PEER_LANG_EN);
+let X = PeerI18n.makeT(DiscLangs.current(), window[DiscLangs.varName(DiscLangs.current(), true)]);
 const T = (key, vars) => X.t(key, vars);
 let ANIMAL, TNAME;
 function useLang() {
-  R.use(X.lang === 'en' ? window.PEER_LANG_EN.report : null);
+  R.use(X.dict ? X.dict.report : null);
   ANIMAL = Object.fromEntries(TYPES.map((c) => [c, X.animal(c)]));
   TNAME = Object.fromEntries(TYPES.map((c) => [c, X.tname(c)]));
 }
 useLang();
 const wordOf = (w) => X.word(w, B.WORDS);
-const featureOf = (c) => X.lang === 'en' ? window.PEER_LANG_EN.report.FEATURE[c] : B.FEATURE[c];
+const featureOf = (c) => X.dict ? X.dict.report.FEATURE[c] : B.FEATURE[c];
 // 靜態文字（標題列）：換語言時一起換
 function applyStatic() {
-  document.documentElement.lang = X.lang === 'en' ? 'en' : 'zh-Hant-TW';
+  document.documentElement.lang = X.htmlLang; DiscLangs.fonts(X.lang);
   document.title = T('doc.title');
   document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = T(el.dataset.i18n); });
   $('#ptabs').setAttribute('aria-label', T('tab.nav'));
-  $('#m-disc').href = X.lang === 'en' ? 'disc-en.html' : 'disc.html';
+  $('#m-disc').href = DiscLangs.article(X.lang, '');
   menu.setAttribute('aria-label', T('menu.btn'));
   syncTheme();
 }
@@ -521,33 +522,28 @@ $('#m-share').addEventListener('click', async () => {
 });
 
 /* ---------- 語言切換（同主測驗：disc-lang 共用，?lang= 優先） ---------- */
-const loadEN = () => window.PEER_LANG_EN ? Promise.resolve(window.PEER_LANG_EN) : new Promise((res, rej) => {
-  const sc = document.createElement('script'), tm = setTimeout(() => rej(new Error('timeout')), 8000);
-  sc.src = 'js/peer-lang-en.js';
-  sc.onload = () => { clearTimeout(tm); window.PEER_LANG_EN ? res(window.PEER_LANG_EN) : rej(new Error('empty')); };
-  sc.onerror = () => { clearTimeout(tm); rej(new Error('load')); };
-  document.head.appendChild(sc);
-});
-function syncLangBtn() {
-  const b = $('#bar-lang'); b.querySelector('.lang-k').textContent = T('bar.lang.short'); b.querySelector('.lbl').textContent = T('bar.lang');
-}
 async function setLang(code, { save = true } = {}) {
   let ok = true, pack = null;
-  if (code === 'en') { try { pack = await loadEN(); } catch (e) { ok = false; code = 'zh'; } }
+  if (code !== 'zh') { try { pack = await DiscLangs.load(code, true); } catch (e) { ok = false; code = 'zh'; } }
   X = PeerI18n.makeT(code, pack);
   useLang();
-  if (save && ok) { try { localStorage.setItem('disc-lang', code); } catch (e) {} }
+  if (save && ok) DiscLangs.save(code);
   // 網址上的 ?lang= 跟著改（重新整理、複製網址都維持同一語言）
   try { const u = new URL(location.href); if (u.searchParams.has('lang')) { u.searchParams.set('lang', code); history.replaceState(history.state, '', u); } } catch (e) {}
-  applyStatic(); syncLangBtn();
+  applyStatic();
   document.documentElement.classList.remove('lang-loading');
   $('#toast').textContent = '';
   if (quizActive && relang) relang(); else render();
   if (!ok) toast(PeerI18n.ZH.ui['lang.fail']);
 }
-$('#bar-lang').addEventListener('click', () => setLang(X.lang === 'en' ? 'zh' : 'en'));
-if (X.lang === 'en') { const q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase(); applyStatic(); syncLangBtn(); if (q === 'en') { try { localStorage.setItem('disc-lang', 'en'); } catch (e) {} } document.documentElement.classList.remove('lang-loading'); }
-else { if ((new URLSearchParams(location.search).get('lang') || '').toLowerCase() === 'zh') { try { localStorage.setItem('disc-lang', 'zh'); } catch (e) {} } document.documentElement.classList.remove('lang-loading'); }
+DiscLangs.menu($('#bar-lang'), {
+  current: () => X.lang,
+  href: (code) => '?lang=' + code + location.hash,
+  pick: (code) => { setLang(code); },
+});
+if (X.lang !== 'zh') applyStatic();
+if (new URLSearchParams(location.search).has('lang') && X.lang === DiscLangs.current()) DiscLangs.save(X.lang);
+document.documentElement.classList.remove('lang-loading');
 
 /* ---------- 作答中要離開時先確認（C2） ---------- */
 let quizActive = false;
@@ -588,8 +584,8 @@ const view = (html, keepScroll = false) => { app.innerHTML = html; if (!keepScro
 let renderId = 0;
 class Stale extends Error {}
 const still = (my) => { if (my !== renderId) throw new Stale(); };
-// 英文畫面產生的連結走 peer-en.html（英文的連結預覽），它會把人轉到 peer.html?lang=en，朋友打開就是英文
-const pageUrl = (hash) => X.lang === 'en' ? new URL('peer-en.html', location.href).href.split(/[?#]/)[0] + hash : location.origin + location.pathname + hash;
+// 其他語言產生的連結走 peer-<代碼>.html（那個語言的連結預覽），它會把人轉到 peer.html?lang=<代碼>，朋友打開就是同一種語言
+const pageUrl = (hash) => X.lang !== 'zh' ? new URL(`peer-${X.lang}.html`, location.href).href.split(/[?#]/)[0] + hash : location.origin + location.pathname + hash;
 const keyOf = (r) => (!r || !r.key || r.kind === 'none' || r.kind === 'chameleon') ? 'CH' : r.key;
 
 function toast(msg) {
@@ -793,7 +789,7 @@ async function renderRate(code, my) {
       <p style="font-weight:500" id="rel-l">${T('rs.relQ', { nm })}</p>
       <div class="chips rel" role="group" aria-labelledby="rel-l">${B.RELATIONS.map((r) => `<button type="button" class="chip" aria-pressed="false" data-rel="${r}">${esc(X.rel(r))}</button>`).join('')}</div>
       <label class="f" id="rel-other" hidden>${T('rs.relOtherQ')}
-        <input class="input" id="rnote" maxlength="${X.lang === 'en' ? 20 : 10}" placeholder="${T('rs.relOtherPh')}">
+        <input class="input" id="rnote" maxlength="${DiscLangs.get(X.lang).cjk ? 10 : 20}" placeholder="${T('rs.relOtherPh')}">
       </label>
     </div>
     <div class="card stack" style="gap:8px">
@@ -922,7 +918,7 @@ function runQuiz(code, nick, relation, name, relationNote, d = null) {
     btn.disabled = true; btn.textContent = T('q.sending');
     $('#q-prev').disabled = true;
     seq.forEach((it) => { const k = B.itemKey(it.i); times[k] = Math.min(600000, Math.round(times[k] || 0)); });
-    const out = await P.submitRating({ sid, code, relation, relationNote, name, seq, picks, times, lang: langs.size > 1 ? 'mixed' : X.lang === 'en' ? 'en' : 'zh-TW' });
+    const out = await P.submitRating({ sid, code, relation, relationNote, name, seq, picks, times, lang: DiscLangs.server([...langs]) });
     if (out.ok) { track('peer_complete'); quizActive = false; guardLeft = !!(history.state && history.state[QUIZ_GUARD]); P.clearDraft(code); return renderRaterResult(code, nick, out, false); }
     const msg = T('q.e.' + (['closed', 'not_found', 'network'].includes(out.error) ? out.error : 'invalid'));
     const e = $('#q-err'); e.textContent = msg; e.hidden = false;

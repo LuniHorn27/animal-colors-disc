@@ -202,7 +202,7 @@
     tsWidget = window.turnstile.render(tsBox(), {
       sitekey: CFG.turnstileSiteKey,
       appearance: 'interaction-only',
-      language: 'zh-tw',
+      language: { 'zh-Hant-TW': 'zh-tw', 'zh-Hans': 'zh-cn', en: 'en', es: 'es' }[document.documentElement.lang] || 'auto',
       callback: (t) => { tsToken = t; },
       'expired-callback': () => { tsToken = null; },
       'error-callback': () => { tsToken = null; },
