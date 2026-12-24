@@ -36,12 +36,17 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-siz
 .site-footer{margin-top:auto;border-top:1px solid var(--line);padding:16px 8px calc(18px + env(safe-area-inset-bottom));text-align:center;color:var(--muted);font-size:13px;line-height:1.8;white-space:nowrap}
 .site-footer a{color:inherit;font-size:inherit;text-decoration:none;margin:0 4px}
 .site-footer a:hover{text-decoration:underline}
-@media (max-width:480px){.site-footer{font-size:12px;padding-inline:4px}.site-footer a{margin-inline:2px}}
+@media (max-width:480px){.site-footer{font-size:12px;padding-inline:4px;white-space:normal}.site-footer a{margin-inline:2px}}
 #s-home,#s-quiz,#s-info,#s-blind,#s-result,#s-history{max-width:800px;margin-inline:auto}
 .home-col{display:flex;flex-direction:column;gap:16px;padding-block:clamp(8px,3vh,32px)}
 .home-col h1{font-size:clamp(34px,5vw,52px);margin-bottom:4px}
 .home-col .types{margin:8px 0}
 .site-footer .lab-link{display:inline-flex;align-items:center;gap:6px}
+/* 頁尾連結的可點範圍上下各加大，版面高度不變 */
+.site-footer a{padding-block:11px}
+.site-footer .lab-link{margin-block:-11px}
+/* 手機：實驗室連結自己一行，不會撐出左右捲動；它前面的分隔線不顯示 */
+@media (max-width:480px){.site-footer a{white-space:nowrap}.site-footer .lab-link{display:flex;justify-content:center;width:max-content;max-width:100%;margin:0 auto -11px}.site-footer span:has(+.lab-link){display:none}}
 .site-footer .lab-mark{width:16px;height:16px;flex:none}
 .start-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:16px}
 h1,h2,h3{font-family:var(--font-round);font-weight:400;font-synthesis:none;line-height:1.35;text-wrap:balance;margin:0}
@@ -104,6 +109,14 @@ details ul{margin:10px 0 0;padding-left:20px;font-size:14px;color:var(--muted)}
   #s-quiz .q{font-size:clamp(26px,2.6vw,32px)}
   .opts .opt{min-height:128px;padding:26px 8px 18px}
   .opts{gap:14px}
+}
+/* 手機橫放（畫面很矮）：題目和選項縮小間距，五個選項一次看得到 */
+@media (max-height:480px) and (orientation:landscape){
+  body.on-quiz .wrap{padding-top:16px}
+  #qpage{margin-top:12px}
+  .q{min-height:0;margin-bottom:14px}
+  .opts .opt{min-height:92px;padding-block:12px 10px;gap:6px}
+  .nav{margin-top:12px}
 }
 .opt .k{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--sunk);font-size:14px;color:var(--muted);flex:none;font-variant-numeric:tabular-nums}
 .opt[aria-pressed="true"]{border-color:var(--btn);background:var(--selected)}
@@ -432,6 +445,18 @@ body.on-quiz .qi{scroll-margin-top:calc(125px + env(safe-area-inset-top,0px))}
 .home-hero{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:center}
 .home-hero .flower{width:min(220px,62vw);justify-self:start;order:-1}
 @media (min-width:768px){.home-hero{grid-template-columns:minmax(0,1fr) 230px;gap:24px}.home-hero .flower{width:100%;order:0;justify-self:end}}
+/* 手機首頁：花縮小放在標題右邊，「開始作答」往上移到說明文字前面（移到後面的兩段沒有連結，鍵盤順序不變） */
+@media (max-width:767.98px){
+  #app:has(#s-home:not([hidden])){padding-top:12px}
+  .home-col{padding-top:0;gap:14px}
+  .home-hero{grid-template-columns:minmax(0,1fr) clamp(92px,28vw,132px);gap:8px 12px}
+  .home-hero>.stack{display:contents}
+  .home-hero h1{margin:0}
+  .home-hero .flower{width:100%;order:0}
+  .home-hero p{grid-column:1/-1;order:1}
+  .home-col .types{margin:0}
+  .home-col>[data-i18n$=".p1"],.home-col>[data-i18n$=".p3"]{order:1}
+}
 .type .pat{width:34px;height:34px;flex:none;border-radius:50% 50% 50% 6px;display:block}
 /* 英文的類型名稱比較長（Conscientiousness）：820px 以下就上下排，手機一欄一個，長字可以換行；頂端列的站名字小一點 */
 :lang(en) .type small{font-size:12px;overflow-wrap:anywhere}
@@ -527,6 +552,8 @@ dialog .actions{margin-top:20px;justify-content:flex-end}
 .hist-row{display:flex;align-items:stretch;gap:8px}
 .hist-row .opt{flex:1 1 auto;min-width:0}
 .hist-row .hist-del{flex:none}
+.btn.link{min-width:44px}
+#ai-preview summary{padding-block:10px}
 .hist .confirm{margin-top:8px}
 /* 他評「換個角度看自己」：歷次結果每一筆下面的入口 */
 .hist-peer{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-size:15px;font-weight:700;color:var(--ink);text-underline-offset:3px}
@@ -560,8 +587,12 @@ dialog .actions{margin-top:20px;justify-content:flex-end}
 #peer-card .actions{margin-top:24px}
 #peer-card .actions + .small{margin-top:10px}
 /* 結果標題下的小字連結：捲到「換個角度看自己」卡片 */
-.peer-teaser{align-self:flex-start;font-size:15px;color:var(--ink);text-underline-offset:4px;text-decoration-color:var(--faint);min-height:32px;display:inline-flex;align-items:center}
+.peer-teaser{align-self:flex-start;font-size:15px;color:var(--ink);text-underline-offset:4px;text-decoration-color:var(--faint);min-height:44px;margin-block:-6px;display:inline-flex;align-items:center}
 .view-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+/* 最窄的手機（320px）：四種動物的名稱不拆成兩行 */
+@media (max-width:359px){.types{gap:6px}:lang(zh) .type{padding-inline:2px}:lang(zh) .type b{font-size:15px;white-space:nowrap}:lang(zh) .type .tx small{font-size:12px;white-space:nowrap}}
+/* 最窄的手機（320px）：圓和比例左右放不下，改成上下排 */
+@media (max-width:359px){:root .donut-side{grid-template-columns:minmax(0,1fr);grid-template-areas:"pie" "legend" "notes"}.donut-legend{align-self:stretch}}
 @media (hover:none){.kbd-hint{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
