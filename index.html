@@ -1346,6 +1346,11 @@ const BK = window.DiscBackend || {enabled:false};
 /* 「個人資料」頁開關（js/config.js 的 collectProfile）。關閉時直覺題做完直接送出作答、看結果，不收名字、Email 等個資 */
 const COLLECT_PROFILE = !!(window.DISC_CONFIG && window.DISC_CONFIG.collectProfile);
 
+/* 送一筆成效事件到 Google Analytics（頁面最上方已載入）。只送「做了什麼」，不送作答、結果、名字、Email；
+   事件清單寫在 privacy.html 的「網站使用統計」。GA 被擋住時什麼都不做 */
+function track(name, params){ try{ if (typeof gtag==='function') gtag('event', name, params || {}); }catch(e){} }
+const quizMode = s => (s && s.cohort) ? 'class' : 'personal';
+
 function show(id){
   if (id==='s-info'){ if (BK.enabled) BK.prepare(); }
   ['s-home','s-quiz','s-info','s-blind','s-analyzing','s-result','s-history','s-none'].forEach(s=>$('#'+s).hidden = s!==id);
@@ -1413,6 +1418,7 @@ $('#agree').addEventListener('change', syncStart);
 function beginQuiz(){
   st = {sid:newSid(), cohort:COHORT, seq:drawSequence(), answers:{}, times:{}, idx:0, info:{}, blind:null, rating:null, done:false, startedAt:Date.now()};
   save(); show('s-quiz'); renderQuiz();
+  track('quiz_start', {quiz_mode:quizMode(st)});
   if (BK.enabled) BK.prepare();   // 一開始作答就在背景準備機器人驗證，最後送出時不用再等
 }
 const restartDialog = $('#restart-dialog');
@@ -1674,6 +1680,7 @@ $('#info-next').addEventListener('click', ()=>{
    btn／wait＝送出期間要鎖住的按鈕和顯示提示的位置 */
 function finishQuiz(from, btn, wait){
   st.done=true; st.finishedAt=Date.now();
+  track('quiz_complete', {quiz_mode:quizMode(st)});
   if (BK.enabled && st.sid){
     /* 結果在瀏覽器就能算出，不必等伺服器：作答資料在背景送出。
        結果頁最上方會顯示送出狀態；送不出去時有「再送一次」，背景也會自動再試 */
@@ -1888,6 +1895,7 @@ $('#s-feedback').addEventListener('submit', async e=>{
   else try { ok = await BK.sendFeedback(body); } catch(err){}
   fbSending = false;
   if (!ok){ $('#fb-go').textContent = t('fb.send'); fbSync(); return toast(t('fb.fail'), true); }
+  track('feedback_submit');
   FB.done = true; renderFeedback();
 });
 $('#m-feedback').addEventListener('click', ()=>{ menu.close(); leaveThen(openFeedback); });
@@ -2501,6 +2509,7 @@ async function inviteFriends(){
   return shareTest(t('test.inviteText'), m=>{ $('#invite-msg').textContent = m; });
 }
 async function shareTest(text, out){
+  track('share', {content_type:'test'});
   const data = {title:t('test.shareTitle'), text, url:testURL()};
   if (navigator.share){
     try { await navigator.share(data); out(''); return; }
@@ -2519,6 +2528,7 @@ const aiTextFor = r => aiPrompt(r, {rep:REP(), sub:SUBT(), title:titleLines(r).f
 /* 點 AI 按鈕：必須先開新分頁（任何 await 之前，才不會被瀏覽器擋），再複製文字；複製失敗就自動展開全文讓使用者手動複製 */
 async function aiOpen(site, text, btn){
   if (btn){ btn.classList.remove('pressed'); void btn.offsetWidth; btn.classList.add('pressed'); }
+  track('ai_open', {method:site || 'copy'});
   if (site) window.open(aiUrl(AI_SITES[site], text), '_blank', 'noopener');
   const ok = await copyText(text);
   const m = document.querySelector('.share-msg[data-msg="ai"]'), d = $('#ai-preview');
@@ -2530,6 +2540,7 @@ async function aiOpen(site, text, btn){
   if (!ok && d) d.open = true;
 }
 async function shareResult(r, where){
+  track('share', {content_type:'result_image'});
   const msg = s => { const m=document.querySelector(`.share-msg[data-msg="${where}"]`); if (m) m.textContent=s; };
   msg(t('share.making'));
   const img = lastImage || await buildShareImage(r, false);

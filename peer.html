@@ -689,6 +689,7 @@ async function renderInvite(my, from = null) {
         go.disabled = false; go.textContent = T('inv.go');
         return;
       }
+      track('peer_invite_create');
       renderLinks(P.loadOwner());
     } catch (err) {
       $('#inv-err').textContent = T('inv.errFail');
@@ -704,17 +705,21 @@ function bindLogin() {
 
 /* ---------- 傳出邀請連結：手機用系統分享選單，另外放「用 LINE 傳送」；不支援分享的瀏覽器，主按鈕改成複製 ---------- */
 const ICON_SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+/* 送一筆成效事件到 Google Analytics：只送「做了什麼」，不送暱稱、邀請碼、作答或結果 */
+const track = (name, params) => { try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {} };
 const shareText = (nick) => T('lk.shareText', { nick });
 const lineUrl = (nick, url) => 'https://line.me/R/share?text=' + encodeURIComponent(shareText(nick) + '\n' + url);
 function shareBtnsHTML(nick, url, { copy = true, line = true, copyLabel = T('lk.copyInvite') } = {}) {
   return (navigator.share ? `<button class="btn primary block" data-act="share">${ICON_SHARE}${T('lk.share')}</button>` : `<button class="btn primary block" data-act="copy">${copyLabel}</button>`)
-    + (line ? `<a class="btn block" href="${esc(lineUrl(nick, url))}" target="_blank" rel="noopener">${T('lk.line')}</a>` : '')
+    + (line ? `<button class="btn block" data-act="line">${T('lk.line')}</button>` : '')
     + (copy && navigator.share ? `<button class="btn block" data-act="copy">${copyLabel}</button>` : '');
 }
 function bindShare(root, nick, url) {
-  root.querySelectorAll('[data-act="share"]').forEach((b) => b.addEventListener('click', () =>
-    navigator.share({ title: T('title'), text: shareText(nick), url }).catch(() => {})));
-  root.querySelectorAll('[data-act="copy"]').forEach((b) => b.addEventListener('click', () => copy(url)));
+  const on = (act, fn) => root.querySelectorAll(`[data-act="${act}"]`).forEach((b) => b.addEventListener('click', () => { track('share', { content_type: 'peer_invite', method: act }); fn(); }));
+  on('share', () => navigator.share({ title: T('title'), text: shareText(nick), url }).catch(() => {}));
+  on('copy', () => copy(url));
+  // 不用 <a href>：Google Analytics 會自動記錄外連網址，而這個網址裡有暱稱和邀請碼
+  on('line', () => window.open(lineUrl(nick, url), '_blank', 'noopener'));
 }
 
 function renderLinks(own) {
@@ -918,7 +923,7 @@ function runQuiz(code, nick, relation, name, relationNote, d = null) {
     $('#q-prev').disabled = true;
     seq.forEach((it) => { const k = B.itemKey(it.i); times[k] = Math.min(600000, Math.round(times[k] || 0)); });
     const out = await P.submitRating({ sid, code, relation, relationNote, name, seq, picks, times, lang: langs.size > 1 ? 'mixed' : X.lang === 'en' ? 'en' : 'zh-TW' });
-    if (out.ok) { quizActive = false; guardLeft = !!(history.state && history.state[QUIZ_GUARD]); P.clearDraft(code); return renderRaterResult(code, nick, out, false); }
+    if (out.ok) { track('peer_complete'); quizActive = false; guardLeft = !!(history.state && history.state[QUIZ_GUARD]); P.clearDraft(code); return renderRaterResult(code, nick, out, false); }
     const msg = T('q.e.' + (['closed', 'not_found', 'network'].includes(out.error) ? out.error : 'invalid'));
     const e = $('#q-err'); e.textContent = msg; e.hidden = false;
     if (out.error === 'network') { btn.disabled = false; btn.textContent = T('q.again'); }
