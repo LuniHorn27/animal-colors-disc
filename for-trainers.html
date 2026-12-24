@@ -117,7 +117,15 @@ img{display:block;max-width:100%;height:auto}
 .take .tx{padding:30px 28px 26px}
 .take p{margin-top:8px}
 .phone{width:min(78%,290px);height:380px;margin:auto auto 0;overflow:hidden;border:8px solid #10181E;border-bottom:0;border-radius:34px 34px 0 0;background:#F1F2F4}
-@media (min-width:860px){.take{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.chat{display:flex;flex-direction:column;align-items:flex-end;padding:20px 16px;color:#1F2329}
+.gist{display:block;padding:20px 14px 8px;color:#3B7328}
+.chat b{align-self:flex-start;color:#4655B8}
+.gist,.chat b{font-family:var(--round);font-size:21px;line-height:1.4}
+.chat small{align-self:flex-start;margin:2px 0 4px;font-size:14px;color:#5B6068}
+.take .chat p{margin-top:10px;padding:10px 15px;border-radius:18px 18px 4px 18px;background:#4C5BC0;color:#fff;font-size:16px;font-weight:500;line-height:1.55}
+.ais{align-self:stretch;display:flex;gap:6px;margin-top:auto}
+.ais i{flex:1;padding:7px 0;border-radius:10px;background:#1F2329;color:#fff;font-style:normal;font-weight:700;font-size:13px;text-align:center}
+@media (min-width:1140px){.take{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* 備課資料 */
 .prep{background:var(--t-d)}
@@ -263,8 +271,8 @@ img{display:block;max-width:100%;height:auto}
   <h2><span class="keep">學員帶走的，</span><span class="keep">不只是一個動物名稱</span></h2>
   <div class="take">
     <article style="--c:var(--t-d)"><div class="tx"><h3>看懂自己的報告</h3><p>四種傾向的比例、優勢、可能的盲點，還有溝通和職涯的參考建議。</p></div><div class="phone"><img src="brand/trainers-report.webp" width="780" height="1560" loading="lazy" alt="個人報告畫面：D 老虎（支配型）和四種動物的占比"></div></article>
-    <article style="--c:var(--t-s)"><div class="tx"><h3>看見別人眼中的自己</h3><p>朋友或同事花 2–3 分鐘回覆，系統整理出和自評的落差，附上可以問對方的問題。</p></div><div class="phone"><img src="brand/trainers-peer.webp" width="780" height="1560" loading="lazy" alt="他人角度畫面：自評是 D 老虎，大家眼中是 S 無尾熊（虛構資料）"></div></article>
-    <article style="--c:var(--t-c)"><div class="tx"><h3>下課後繼續聊</h3><p>把結果帶去問 ChatGPT、Claude 或 Gemini，聊聊工作和人際，不會帶上名字。</p></div><div class="phone"><img src="brand/trainers-ai.webp" width="780" height="1100" loading="lazy" alt="用 AI 深入探索結果的畫面，可以選 ChatGPT、Claude 或 Gemini"></div></article>
+    <article style="--c:var(--t-s)"><div class="tx"><h3>看見別人眼中的自己</h3><p>朋友或同事花 2–3 分鐘回覆，系統整理出和自評的落差，附上可以問對方的問題。</p></div><div class="phone"><b class="gist">大家眼中，你是無尾熊</b><img src="brand/trainers-peer.webp" width="660" height="1000" loading="lazy" alt="他人角度畫面：自評是 D 老虎，大家眼中是 S 無尾熊，並說明自己可能沒注意到的一面（虛構資料）"></div></article>
+    <article style="--c:var(--t-c)"><div class="tx"><h3>下課後繼續聊</h3><p>把結果帶去問 ChatGPT、Claude 或 Gemini，聊聊工作和人際，不會帶上名字。</p></div><div class="phone chat"><b>帶著結果去問 AI</b><small>可以這樣問</small><p>我做決定很快，組員常常跟不上，怎麼辦？</p><p>主管很重視細節，我該怎麼跟他報告？</p><p>哪種工作環境適合我？</p><span class="ais"><i>ChatGPT</i><i>Claude</i><i>Gemini</i></span></div></article>
   </div>
 </div></section>
 
