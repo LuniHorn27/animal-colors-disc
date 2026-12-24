@@ -439,8 +439,8 @@ function heroTitle(res, code = false) {
   return `<span class="tl">${ts.map((c) => `<span style="color:${COLOR[c]}">${T(code ? 'title.code' : 'title.one', { t: c, animal: ANIMAL[c], type: TNAME[c] })}</span>`).join(T('join.title'))}</span>`;
 }
 const heroH1 = (res, code = false) => `<h1${typesOf(res).length > 1 ? ' class="two-t"' : ''}>${heroTitle(res, code)}</h1>`;
-// 組合型、對角型的類型代號接在上面那行後面，例如「：DI 組合型」
-const heroCode = (res) => { const ts = typesOf(res); return ts.length > 1 ? T(res && res.kind === 'diag' ? 'code.diag' : 'code.blend', { ab: ts.join('') }) : ''; };
+// 組合型、對角型的類型代號接在上面那行後面，例如「：DI 組合型」。寫法固定，不隨分數高低對調，D 和 C 一律寫 DC
+const heroCode = (res) => { const ts = typesOf(res); return ts.length > 1 ? T(res && res.kind === 'diag' ? 'code.diag' : 'code.blend', { ab: keyOf(res) === 'CD' ? 'DC' : keyOf(res) }) : ''; };
 // 對照結果頁提到動物時一律寫成「代號-動物」，例如 S-無尾熊（code 為 true 時）
 const codeName = (t) => `${t}-${ANIMAL[t]}`;
 const ak = (t, code = false) => `<span class="ak ak-${t}">${code ? codeName(t) : ANIMAL[t]}</span>`;

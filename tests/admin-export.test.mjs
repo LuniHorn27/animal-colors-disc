@@ -86,6 +86,7 @@ test('檔名用台灣日期', () => {
 test('類型文字：變色龍的 key 是 CH，無法判定沒有 key', () => {
   assert.equal(api.typeLabel('single', 'D'), 'D 老虎');
   assert.equal(api.typeLabel('combo', 'IS'), 'I 孔雀＋S 無尾熊');
+  assert.equal(api.typeLabel('combo', 'CD'), 'D 老虎＋C 貓頭鷹');
   assert.equal(api.typeLabel('chameleon', 'CH'), '變色龍');
   assert.equal(api.typeLabel('none', null), '無法判定');
   assert.equal(api.typeLabel(null, null), '');

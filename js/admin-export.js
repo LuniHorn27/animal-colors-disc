@@ -24,6 +24,7 @@
     if (kind === 'none') return '無法判定';
     if (!k) return '';
     if (kind === 'single') return A[k];
+    if (k === 'CD') k = 'DC';   // 資料存 CD，一律寫成老虎＋貓頭鷹
     return A[k[0]] + '＋' + A[k[1]];
   }
   function kindName(kind, k) {
