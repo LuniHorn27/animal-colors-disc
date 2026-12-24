@@ -115,12 +115,12 @@ test('情境題：總表公式不讀舊題欄位，答案另外放一張工作�
   assert.equal(s['4:13'].value.formula, 'ROUND((AVERAGE(I4:L4)-1)*25,0)');
   assert.equal(s['4:14'].value.formula, 'ROUND((I4-1)*25,0)');
   assert.equal(s['4:20'].value, 0);
-  assert.equal(s['4:21'].value.formula, 'IF(R4<100,"是","否")');
+  assert.equal(s['4:21'].value.formula, 'IF(R4<75,"是","否")');
   assert.equal(wb.sheets.每題答案.cells['3:3']?.value ?? null, null);
   assert.equal(a['2:1'].value, 2);
   assert.equal(a['2:3'].value, 'D');
   assert.match(a['1:3'].value, /^L01 四個朋友/);
-  assert.equal(a['2:36'].value, 'L01:SDCI');
+  assert.equal(a['2:37'].value, 'L01:SDCI');
   assert.equal(notes.length, 4);
 });
 test('只有舊題的班級，匯出內容和以前一樣，沒有多一張工作表', () => {

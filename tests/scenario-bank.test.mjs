@@ -10,7 +10,7 @@ function attempt(r, lean) {
   const q = B.makeQuiz(r), answers = {}, times = {};
   for (const id of q.seq) {
     const o = B.TYPES.slice().sort((a, b) => ((lean?.[b] || 0) + r() * 3) - ((lean?.[a] || 0) + r() * 3));
-    answers[id] = id === 'Q03' && r() < 0.9 ? 'D' : o[0];
+    answers[id] = id in B.ATTN && r() < 0.9 ? B.ATTN[id].ans : o[0];
     times[id] = Math.floor(r() * 9000);
   }
   return { ...q, answers, times };
@@ -29,36 +29,43 @@ test('題庫：從字面猜不出是哪一型（長度接近、開頭的字不�
     const n = items.filter((x) => x[t].startsWith(w)).length; assert.ok(n <= 8, `${t} 有 ${n} 題用「${w}」開頭`);
   }
 });
-test('出題：全部 32 題＋確認題，同一主題兩題隔開，順序隨機', () => {
-  const r = rnd(7), first = new Set();
+test('出題：23 題＋兩題確認題，16 個主題都有，同一主題兩題隔開', () => {
+  const r = rnd(7), first = new Set(), used = {};
   for (let i = 0; i < 2000; i++) {
     const { seq, orders } = B.makeQuiz(r);
-    assert.deepEqual(seq.slice().sort(), [...Object.keys(B.ITEMS), 'Q03'].sort());
+    const ids = seq.filter((id) => id in B.ITEMS);
+    assert.equal(seq.length, 25); assert.equal(new Set(seq).size, 25);
+    assert.equal(ids.length, 23); assert.equal(new Set(ids.map((id) => id.slice(1))).size, 16);
+    const a = [seq.indexOf('Q03'), seq.indexOf('Q04')].sort((x, y) => x - y);
+    assert.ok(a[0] >= 5 && a[0] <= 9 && a[1] - a[0] >= 6 && a[1] <= 20, String(a));
+    ids.forEach((id) => { used[id] = (used[id] || 0) + 1; });
     for (const id of seq) {
-      if (id[0] === 'L') assert.ok(Math.abs(seq.indexOf(id) - seq.indexOf('W' + id.slice(1))) >= 8);
+      if (id[0] === 'L' && seq.includes('W' + id.slice(1))) assert.ok(Math.abs(seq.indexOf(id) - seq.indexOf('W' + id.slice(1))) >= 8);
       assert.equal([...orders[id]].sort().join(''), 'CDIS');
     }
     first.add(seq[0]);
   }
   assert.equal(first.size, 32);
+  // 每題被抽到的機會相同：23/32
+  for (const id in B.ITEMS) assert.ok(Math.abs(used[id] / 2000 - 23 / 32) < 0.05, `${id} ${used[id]}`);
 });
 test('計分：分數就是選了這一型做法的比例，平均固定 25', () => {
   const st = attempt(rnd(1)), pct = (m) => (m - 1) / 4 * 100;
   const s = B.score(st);
   assert.ok(Math.abs(B.TYPES.reduce((a, t) => a + pct(s.mean[t]), 0) - 100) < 1e-9);
   assert.equal(pct(s.avg), 25);
-  Object.keys(B.ITEMS).forEach((id, i) => { st.answers[id] = i < 24 ? 'D' : 'S'; });
+  st.seq.filter((id) => id in B.ITEMS).forEach((id, i) => { st.answers[id] = i < 17 ? 'D' : 'S'; });
   const d = B.score(st);
-  assert.deepEqual(d.mean, { D: 4, I: 1, S: 2, C: 1 });
+  assert.deepEqual(d.mean, { D: 1 + 68 / 23, I: 1, S: 1 + 24 / 23, C: 1 });
   assert.equal(d.key, 'D'); assert.equal(d.level, 'high');
 });
 test('判定：五種情況；同分時先選到的排前面', () => {
   const k = (D, I, S, C) => { const c = B.classify({ D, I, S, C }); return [c.kind, c.key, c.level]; };
-  assert.deepEqual(k(10, 8, 7, 7), ['chameleon', 'CH', null]);
-  assert.deepEqual(k(14, 8, 5, 5), ['single', 'D', 'mid']);
-  assert.deepEqual(k(13, 10, 5, 4), ['combo', 'DI', null]);
-  assert.deepEqual(k(13, 4, 11, 4), ['diag', 'DS', null]);
-  assert.deepEqual(k(11, 8, 9, 4), ['single', 'D', 'low']);
+  assert.deepEqual(k(7, 6, 6, 4), ['chameleon', 'CH', null]);
+  assert.deepEqual(k(10, 5, 4, 4), ['single', 'D', 'mid']);
+  assert.deepEqual(k(9, 7, 4, 3), ['combo', 'DI', null]);
+  assert.deepEqual(k(9, 3, 8, 3), ['diag', 'DS', null]);
+  assert.deepEqual(k(8, 6, 7, 2), ['single', 'D', 'low']);
   assert.equal(B.classify({ D: 12, I: 12, S: 4, C: 4 }, B.seenOrder(['a', 'b'], { a: 'I', b: 'D' })).primary, 'I');
 });
 test('同一個位置連選 8 題會標記；沒有順序資料就不判斷', () => {

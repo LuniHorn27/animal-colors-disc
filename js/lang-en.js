@@ -24,7 +24,7 @@ window.DISC_LANG_EN = {
  },
  "ui": {
   "site.title": "What's Your Inner Animal? | DISC Behavioral Style Test",
-  "site.desc": "Everyone has a Tiger, a Peacock, a Koala, and an Owl inside, just in different amounts. 35 questions, about 5–10 minutes, to find your inner animal.",
+  "site.desc": "Everyone has a Tiger, a Peacock, a Koala, and an Owl inside, just in different amounts. 27 questions, about 5–10 minutes, to find your inner animal.",
   "bar.brand": "What's Your Inner Animal?",
   "bar.nav": "Site navigation",
   "bar.disc": "About the DISC Behavioral Style Assessment",
@@ -75,7 +75,7 @@ window.DISC_LANG_EN = {
   "home.tcode.S": "S Steadiness",
   "home.tcode.C": "C Conscientiousness",
   "home.p1": "Everyone has all four animals inside, just in different amounts. No type is better than another; each has its own strengths and blind spots.",
-  "home.p2": "35 questions, about 5–10 minutes. Each one is a small everyday situation. Go with your instinct and choose what you would usually do, not what you think you should do.",
+  "home.p2": "27 questions, about 5–10 minutes. Each one is a small everyday situation. Go with your instinct and choose what you would usually do, not what you think you should do.",
   "home.p3": "When you finish, you'll get a free personal report, including your inner animal, charts of your four tendencies, and suggestions for communication and careers.",
   "home.note": "Note: The result is for reference only and is not a score of your abilities. Your answers will be saved to help improve the test and the system, and will not be used for any other purpose. ",
   "home.see": "See our ",
@@ -710,6 +710,13 @@ window.DISC_LANG_EN = {
    "I": "Yellow",
    "S": "Red",
    "C": "Green"
+  },
+  "Q04": {
+   "stem": "This is also a check question. Please choose \"Wednesday.\"",
+   "D": "Monday",
+   "I": "Friday",
+   "S": "Wednesday",
+   "C": "Saturday"
   }
  },
  "pairs": {

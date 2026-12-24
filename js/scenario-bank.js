@@ -3,8 +3,8 @@
    題目組成、計分、判定必須和 backend/functions/submit/index.ts 一致，
    tests/scenario-bank.test.mjs 會比對兩邊。
 
-   每題一個情境、四種做法（各對應 D、I、S、C），選最像自己的一個。每個人都做全部 32 題，
-   再加 1 題確認題；題目和做法的順序每個人都不同。答案存成一個字母，例如 'D'。
+   每題一個情境、四種做法（各對應 D、I、S、C），選最像自己的一個。題庫 32 題，每人隨機做 23 題，
+   再加 2 題確認題；題目和做法的順序每個人都不同。答案存成一個字母，例如 'D'。
    題號 L 是生活情境、W 是工作情境，只用來整理題目，不分開計分，畫面上也不顯示。
    ===================================================================== */
 (function () {
@@ -12,12 +12,12 @@
 
   const BANK_VERSION = 's1.0';
   const TYPES = ['D', 'I', 'S', 'C'];
-  const N_SCORED = 32;
+  const N_SCORED = 23;
   // 判定門檻，單位是題數（第一名比第二名多選幾題）。暫定：tools/scenario_threshold_sim.py 的模擬，
   // 要等真人試做資料用 scenario_calibrate.py 校正
-  const GATE = 5;
-  const HIGH = 10;
-  const FAST_MS = 100000;          // 33 題不到 100 秒（每題約 3 秒）讀不完情境
+  const GATE = 4;
+  const HIGH = 8;
+  const FAST_MS = 75000;           // 25 題不到 75 秒（每題約 3 秒）讀不完情境
   const LONG_RUN = 8;              // 連續 8 題都選同一個位置
 
   const ITEMS = {
@@ -121,6 +121,8 @@
   const ATTN = {
     Q03: { stem: '這一題是確認題：請選「藍色」。',
       D: '藍色', I: '黃色', S: '紅色', C: '綠色', ans: 'D' },
+    Q04: { stem: '這一題也是確認題：請選「星期三」。',
+      D: '星期一', I: '星期五', S: '星期三', C: '星期六', ans: 'S' },
   };
 
   const ADJ = { DI: 'DI', ID: 'DI', IS: 'IS', SI: 'IS', SC: 'SC', CS: 'SC', CD: 'CD', DC: 'CD' };
@@ -139,14 +141,17 @@
     return a;
   }
 
-  // 出題順序：每個主題兩題，隨機一題在前半、一題在後半，至少隔 8 題；確認題放在中間。
+  // 出題：16 個主題各抽一題，再從前 8 個主題補 7 題另一種情境，共 23 題；同主題的兩題至少隔 8 題。
+  // 兩題確認題一題在前段、一題在後段。
   // orders：每題四個做法的顯示順序，例如 { L01: 'SDCI' }，送出時一起存，用來檢查有沒有人偏好某個位置
   function makeQuiz(rng = Math.random) {
     const themes = shuffle(Array.from({ length: 16 }, (_, i) => String(i + 1).padStart(2, '0')), rng);
     const front = themes.map((t) => (rng() < 0.5 ? 'L' : 'W') + t);
-    const back = front.map((id) => (id[0] === 'L' ? 'W' : 'L') + id.slice(1));
-    const seq = [...front, ...shuffle(back.slice(0, 8), rng), ...shuffle(back.slice(8), rng)];
-    seq.splice(14 + Math.floor(rng() * 6), 0, 'Q03');
+    const back = front.slice(0, 8).map((id) => (id[0] === 'L' ? 'W' : 'L') + id.slice(1));
+    const seq = [...front, ...shuffle(back, rng).slice(0, N_SCORED - 16)];
+    const [q1, q2] = shuffle(Object.keys(ATTN), rng);
+    seq.splice(15 + Math.floor(rng() * 5), 0, q2);
+    seq.splice(5 + Math.floor(rng() * 5), 0, q1);
     const orders = Object.fromEntries(seq.map((id) => [id, shuffle(TYPES, rng).join('')]));
     return { seq, orders };
   }

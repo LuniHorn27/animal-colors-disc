@@ -8,7 +8,7 @@
   'use strict';
 
   // 主測驗的題數（index.html 的 ITEMS）；tests/peer-parity.test.mjs 會核對兩邊一樣
-  const MAIN_ITEM_COUNT = 35;
+  const MAIN_ITEM_COUNT = 27;
 
   const ui = {
     /* ---- 共用 ---- */
