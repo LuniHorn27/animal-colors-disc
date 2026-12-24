@@ -3,6 +3,7 @@
    規則和本機 匯出/產生匯出檔.py 相同，改這裡也要一起改那邊。 */
 (function (root) {
   'use strict';
+  const SB = (typeof module !== 'undefined' && module.exports) ? require('./scenario-bank.js') : root.ScenarioBank;
   const A = { D: 'D 老虎', I: 'I 孔雀', S: 'S 無尾熊', C: 'C 貓頭鷹' };
   const ADJ = new Set(['DI', 'IS', 'SC', 'CD']);
   const FIRST = 3;
@@ -53,10 +54,14 @@
     return { date: `${g('year')}-${g('month')}-${g('day')}`, time: `${g('hour')}:${g('minute')}` };
   }
 
+  // 情境題（2026-12 起）：答案是一個字母。看答案的題號分辨，同一班可能新舊題都有
+  const isScenario = (r) => Object.keys(r.answers || {}).some((id) => /^[LW]\d\d$/.test(id));
+
   function rowValues(r, idx, bank) {
+    const sce = isScenario(r);
     const row = FIRST + idx, ex = row - 1;
     const rg = (p) => `'每題答案'!${QCOL[p + '01']}${ex}:${QCOL[p + '16']}${ex}`;
-    const sc = (col) => ({ formula: `ROUND((ROUND(${col}${row}*10,0)-10)*2.5,0)` });
+    const sc = (col) => ({ formula: sce ? `ROUND((${col}${row}-1)*25,0)` : `ROUND((ROUND(${col}${row}*10,0)-10)*2.5,0)` });
     const main = r.kind === 'chameleon' ? '變色龍' : (r.kind === 'none' ? '無法判定' : A[r.primary]);
     const pairs = Object.keys(bank.pair).sort().map((R) => {
       const o = bank.pair[R], a = `'每題答案'!${QCOL[R]}${ex}`, b = `'每題答案'!${QCOL[o]}${ex}`;
@@ -66,14 +71,41 @@
       idx + 1, r.name, r.email, r.age || '未填', r.gender || '未填',
       kindName(r.kind, r.key), typeLabel(r.kind, r.key), main,
       r.d, r.i, r.s, r.c,
-      { formula: `ROUND(((AVERAGE(${rg('D')})+AVERAGE(${rg('I')})+AVERAGE(${rg('S')})+AVERAGE(${rg('C')}))/4-1)*25,0)` },
+      { formula: sce ? `ROUND((AVERAGE(I${row}:L${row})-1)*25,0)` : `ROUND(((AVERAGE(${rg('D')})+AVERAGE(${rg('I')})+AVERAGE(${rg('S')})+AVERAGE(${rg('C')}))/4-1)*25,0)` },
       sc('I'), sc('J'), sc('K'), sc('L'),
-      roundSeconds(r.ms), r.attn, { formula: pairs },
-      { formula: `IF(R${row}<88,"是","否")` },
+      roundSeconds(r.ms), r.attn, sce ? 0 : { formula: pairs },
+      { formula: `IF(R${row}<${sce ? SB.FAST_MS / 1000 : 88},"是","否")` },
       { formula: `IF((S${row}>0)+(T${row}>0)+(U${row}="是")>=2,"不太可靠",IF((S${row}>0)+(T${row}>0)+(U${row}="是")=1,"需留意","可靠"))` },
       A[r.blind], A[r.blind2], r.rating, r.is_test ? '是' : '否', r.t, r.no,
       '', r.peer_invited ? '是' : '否', r.peer_replies, r.google ? '是' : '否',
     ];
+  }
+
+  /* 情境題的答案放在另一張工作表：舊題一格一個分數，情境題一格是一個字母，放在一起會看不懂 */
+  const SC_IDS = [...Object.keys(SB.ITEMS), ...Object.keys(SB.ATTN)];
+  const SC_NOTES = [
+    ['情境題', `2026-12 起的新題目（題庫 ${SB.BANK_VERSION}）。每人都做 ${SB.N_SCORED} 題情境題，加 1 題確認題，每題從四個做法中選一個最像自己的。同一班可能同時有新題和舊題的作答。`],
+    ['情境題的分數', `分數是選了這一型做法的比例，四型加起來約 100，所以「平均分數」都是 25，沒有比較的意義，也不要拿來和舊題的分數比。判定門檻是第一名比第二名多選 ${SB.GATE} 題，目前是用模擬訂的暫定值。`],
+    ['情境題的檢查', `作答少於 ${SB.FAST_MS / 1000} 秒算太快；確認題 Q03 要選藍色（D）；情境題沒有矛盾題，所以一律是 0。`],
+    ['情境題答案', '每格是選了哪一型的做法（D、I、S、C），表頭有每題的四個做法。「顯示順序」是每題四個做法由上到下的順序，用來檢查大家會不會偏好某個位置。'],
+  ];
+  function fillScenario(wb, rows) {
+    const own = rows.filter(isScenario);
+    if (!own.length) return;
+    const ws = wb.addWorksheet('情境題答案', { views: [{ state: 'frozen', xSplit: 2, ySplit: 1 }] });
+    const text = (id) => { const q = SB.ITEMS[id] || SB.ATTN[id]; return `${id} ${q.stem}\n${SB.TYPES.map((t) => `${t}：${q[t]}`).join('\n')}`; };
+    const head = ['流水號', '名字', ...SC_IDS.map(text), '顯示順序'];
+    head.forEach((h, i) => { ws.getRow(1).getCell(i + 1).value = h; });
+    own.forEach((r, idx) => {
+      const order = r.orders ? Object.entries(r.orders).map(([id, o]) => `${id}:${o}`).join(' ') : '';
+      [r.no, r.name, ...SC_IDS.map((id) => (SB.isPick(r.answers[id]) ? r.answers[id] : null)), order]
+        .forEach((v, i) => { ws.getRow(2 + idx).getCell(i + 1).value = v; });
+    });
+    if (ws.columns) {
+      ws.columns.forEach((c, i) => { c.width = i < 2 ? 10 : i < head.length - 1 ? 34 : 30; });
+      ws.getRow(1).height = 110;
+      ws.getRow(1).eachCell((c) => { c.font = { bold: true }; c.alignment = { wrapText: true, vertical: 'top' }; });
+    }
   }
 
   function classNotes(data, now) {
@@ -138,6 +170,11 @@
       const k = row.getCell(1).value;
       if (notes[k] !== undefined) row.getCell(2).value = notes[k];
     });
+    fillScenario(wb, rows);
+    if (rows.some(isScenario)) {
+      const note = wb.getWorksheet('說明');
+      SC_NOTES.forEach((n) => { const x = note.addRow(n); x.eachCell((c) => { c.alignment = { wrapText: true, vertical: 'top' }; }); });
+    }
     wb.calcProperties = Object.assign({}, wb.calcProperties, { fullCalcOnLoad: true });
     return wb;
   }

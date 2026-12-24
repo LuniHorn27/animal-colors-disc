@@ -67,7 +67,8 @@ test('他評：英文不用 rate／review／evaluate／judge／he／she', () => 
 });
 
 test('他評：主測驗題數和 CTA 文字一致', () => {
-  assert.equal(I.MAIN_ITEM_COUNT, load().ITEMS.length === 64 ? 46 : load().ITEMS.length);
+  const SB = createRequire(import.meta.url)('../js/scenario-bank.js');
+  assert.equal(I.MAIN_ITEM_COUNT, SB.makeQuiz().seq.length + 2);
 });
 
 test('他評：HTML 裡的固定文字和中文字典一致', () => {

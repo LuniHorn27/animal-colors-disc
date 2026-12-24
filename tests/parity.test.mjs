@@ -1,8 +1,11 @@
 // 中英文對照測試：英文缺句子、變數不一致、中文改了英文沒改，都會失敗
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
 import { load, html } from './load.mjs';
 const x = load();
+const SB = createRequire(import.meta.url)('../js/scenario-bank.js');
+const SC = { ...SB.ITEMS, ...SB.ATTN }, SC_F = ['stem', ...SB.TYPES];
 const PH = s => [...String(s).matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort().join(',');
 const CJK = /[一-鿿]/;
 function* flat(o, p) { if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) yield* flat(v, p ? `${p}.${k}` : k); else yield [p, o]; }
@@ -11,6 +14,7 @@ const zhNow = {
   ...Object.fromEntries(x.ITEMS.map(i => ['items.' + i.id, i.text])), ...Object.fromEntries(x.PAIRS.map(i => ['pairs.' + i.id, i.text])),
   ...Object.fromEntries(x.ATTN.map(i => ['attn.' + i.id, i.text])), ...Object.fromEntries(x.SCALE.map((v, i) => ['scale.' + i, v])),
   ...Object.fromEntries(Object.entries(x.BLIND).flatMap(([k, v]) => v.split('。').filter(Boolean).map((s, i) => [`blind.${k}.${i}`, s + '。']))),
+  ...Object.fromEntries(Object.entries(SC).flatMap(([id, q]) => SC_F.map(f => [`sc.${id}.${f}`, q[f]]))),
   ...Object.fromEntries(flat(x.R_V3, 'R')), ...Object.fromEntries(flat(x.SUB_V3, 'SUB')),
 };
 test('中文有沒有改過：每一句中文都要有英文，而且翻譯時的中文和現在一樣', () => {
@@ -39,6 +43,8 @@ test('題目、選項、直覺題、解說：結構和中文一樣', () => {
   assert.equal(Object.keys(x.EN.items).length, 64);
   assert.deepEqual(Object.keys(x.EN.pairs).sort(), ['R01', 'R02', 'R03', 'R04']);
   assert.deepEqual(Object.keys(x.EN.attn).sort(), ['Q01', 'Q02']);
+  assert.deepEqual(Object.keys(x.EN.sc).sort(), Object.keys(SC).sort());
+  for (const [id, q] of Object.entries(x.EN.sc)) for (const f of SC_F) assert.ok(q[f] && !CJK.test(q[f]), `sc.${id}.${f} 沒有英文或有中文字`);
   assert.equal(x.EN.scale.length, 5); assert.equal(x.EN.scaleL.length, 5);
   for (const t of 'DISC') assert.equal(x.EN.blind[t].filter(Boolean).length, 2);
   assert.deepEqual(Object.keys(x.EN.R).sort(), Object.keys(x.R_V3).sort());

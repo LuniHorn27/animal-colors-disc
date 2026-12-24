@@ -24,7 +24,7 @@ window.DISC_LANG_EN = {
  },
  "ui": {
   "site.title": "What's Your Inner Animal? | DISC Behavioral Style Test",
-  "site.desc": "Everyone has a Tiger, a Peacock, a Koala, and an Owl inside, just in different amounts. 46 questions, about 5–10 minutes, to find your inner animal.",
+  "site.desc": "Everyone has a Tiger, a Peacock, a Koala, and an Owl inside, just in different amounts. 35 questions, about 5–10 minutes, to find your inner animal.",
   "bar.brand": "What's Your Inner Animal?",
   "bar.nav": "Site navigation",
   "bar.disc": "About the DISC Behavioral Style Assessment",
@@ -75,7 +75,7 @@ window.DISC_LANG_EN = {
   "home.tcode.S": "S Steadiness",
   "home.tcode.C": "C Conscientiousness",
   "home.p1": "Everyone has all four animals inside, just in different amounts. No type is better than another; each has its own strengths and blind spots.",
-  "home.p2": "46 questions, about 5–10 minutes. Go with your instinct and choose what fits you best, not how you wish you were.",
+  "home.p2": "35 questions, about 5–10 minutes. Each one is a small everyday situation. Go with your instinct and choose what you would usually do, not what you think you should do.",
   "home.p3": "When you finish, you'll get a free personal report, including your inner animal, charts of your four tendencies, and suggestions for communication and careers.",
   "home.note": "Note: The result is for reference only and is not a score of your abilities. Your answers will be saved to help improve the test and the system, and will not be used for any other purpose. ",
   "home.see": "See our ",
@@ -108,6 +108,9 @@ window.DISC_LANG_EN = {
   "quiz.qn": "Question {n}",
   "quiz.miss": "Not answered",
   "quiz.err": "{n} questions haven't been answered yet. We've taken you to question {q}.",
+  "sc.hint": "Choose what you'd really do",
+  "sc.kbd": "You can also answer with number keys 1–4",
+  "sc.aria": "Choose what is most like you",
   "quiz.err.one": "1 question hasn't been answered yet. We've taken you to question {q}.",
   "blind.h": "Go with your instinct: pick the description that sounds most like you",
   "info.h": "About you",
@@ -152,6 +155,7 @@ window.DISC_LANG_EN = {
   "vs.cham": "Your four scores are all very close. No animal stands out or is shown much less, so you can switch between styles depending on the situation.",
   "vs.dash": "The dashed line is the average of your four animals ({avg}). It's used to compare which are higher or lower.",
   "vs.habit": "Whether your average is high or low doesn't reflect ability, or good or bad. It depends on how you tend to answer (for example, if you often choose \"Very true of me,\" your average will be higher).",
+  "vs.fixed": "Each score is the share of times you chose that animal's way of acting. The four add up to about 100, so everyone's average is 25. The scores show how the four animals are balanced in you, not ability, or good or bad.",
   "vs.above": "<b>Above average</b>: {list}. Closer to your behavioral style; shown naturally, without effort.",
   "vs.equal": "<b>At average</b>: {list}. Shown now and then, but not your main style.",
   "vs.below": "<b>Below average</b>: {list}. Styles you show less often. It's not that you can't; it just takes more effort.",
@@ -207,7 +211,7 @@ window.DISC_LANG_EN = {
   "sync.retry": "Send again",
   "sync.retrying": "Sending…",
   "warn.mid": "You chose \"Neutral\" for most questions, so this result is less reliable. For a more accurate result, you can take the test again and try to choose \"Somewhat true of me\" or \"Somewhat untrue of me.\"",
-  "warn.fast": "You answered quite quickly this time, or chose the same answer many times in a row, so the result may not be accurate.",
+  "warn.fast": "You answered quite quickly this time, or chose the same answer or position many times in a row, so the result may not be accurate.",
   "again": "Start over",
   "again.confirm": "Starting over will erase this result, and it can't be undone. We suggest saving a result image first.",
   "again.keep": "Keep my result",
@@ -474,6 +478,239 @@ window.DISC_LANG_EN = {
   "C14": "When I speak, I pay close attention to using precise words.",
   "C15": "Before I act, I first assess the possible risks.",
   "C16": "When things are uncertain, I prefer to be cautious."
+ },
+ "sc": {
+  "L01": {
+   "stem": "You and three friends plan to go out this weekend. After three days of messages, there's still no place chosen.",
+   "D": "Pick a place and ask, \"How about here?\"",
+   "I": "Post some great photos and talk everyone into it",
+   "S": "Ask the ones who haven't said anything where they'd like to go",
+   "C": "Look up travel time, cost, and weather, and list the options"
+  },
+  "L02": {
+   "stem": "You're out to dinner with friends. After forty minutes your dish finally arrives, but it's the wrong one, and everyone else has started eating.",
+   "D": "Call the waiter over and ask for the dish you ordered",
+   "I": "Joke about it with your friends, then mention it to the waiter with a smile",
+   "S": "Eat it anyway, since it's fine and you don't want to keep people waiting",
+   "C": "Check the order slip first to see where the mistake happened"
+  },
+  "L03": {
+   "stem": "It's pouring on the morning of your day trip, and the original plan won't work.",
+   "D": "Switch to an indoor place right away and get everyone moving",
+   "I": "Say rain can be fun too, and cheer everyone up",
+   "S": "Ask whether people still feel like going, then decide together",
+   "C": "Check when the rain will stop and rework the schedule"
+  },
+  "L04": {
+   "stem": "A good friend suddenly says they want to quit their job and open a café. They ask what you think.",
+   "D": "Tell them plainly whether you think it will work",
+   "I": "Get excited with them and start thinking up café names",
+   "S": "Let them talk, and ask if work has been wearing them out",
+   "C": "Ask if they've worked out the money, the rent, and the customers"
+  },
+  "L05": {
+   "stem": "Your family doesn't agree with a decision you made, and it comes up again at dinner.",
+   "D": "Say you've already decided and it isn't up for debate",
+   "I": "Keep it light and try to get them to like the idea",
+   "S": "Listen to what worries them without rushing to argue",
+   "C": "Explain the reasons you considered, one by one"
+  },
+  "L06": {
+   "stem": "You're at an event for the first time. You arrive, and nobody tells you what to do.",
+   "D": "Find the organizer, get an answer, and get started",
+   "I": "Start chatting with the people next to you and make friends fast",
+   "S": "Follow what others are doing and ease into it",
+   "C": "Read the signs and the schedule first"
+  },
+  "L07": {
+   "stem": "You bought a cabinet you have to put together yourself. You open the box and find a lot of parts.",
+   "D": "Glance at the picture and start building, and sort out problems later",
+   "I": "Get someone to build it with you, because it's more fun together",
+   "S": "Pick an unhurried afternoon and take your time",
+   "C": "Count the parts first, then follow the manual step by step"
+  },
+  "L08": {
+   "stem": "A friend who has just been through a breakup calls you at night.",
+   "D": "Help them plan what to do next so they have something to focus on",
+   "I": "Take them out and find a way to make them laugh",
+   "S": "Listen quietly for as long as they want to talk",
+   "C": "Go through what happened with them to see where it went wrong"
+  },
+  "L09": {
+   "stem": "You got the time wrong and left a friend waiting at a restaurant for half an hour.",
+   "D": "Say a quick sorry, offer to pay, and get the food ordered",
+   "I": "Make a big, funny show of apologizing until they laugh",
+   "S": "Ask if the wait was tiring, and look after their mood all evening",
+   "C": "Explain how you mixed it up, and set a reminder next time"
+  },
+  "L10": {
+   "stem": "A friend asks you to help them move this weekend, but you already have plans.",
+   "D": "Tell them this weekend won't work and suggest another day",
+   "I": "Rally people in the group chat to go and help",
+   "S": "Find a way to move your own plans so you can help",
+   "C": "Ask how much there is and how long it will take, then see if it fits"
+  },
+  "L11": {
+   "stem": "It's a family member's turn to wash the dishes, but they've been sitting there for two days.",
+   "D": "Tell them to wash the dishes now",
+   "I": "Remind them with a joke",
+   "S": "Wash them yourself, since it's not worth a bad mood",
+   "C": "Suggest a chore chart that says who does what"
+  },
+  "L12": {
+   "stem": "A friend tells you that something you said last time made them uncomfortable.",
+   "D": "Ask which words it was and clear it up on the spot",
+   "I": "Quickly say you didn't mean it that way, and cheer them up",
+   "S": "Apologize, and be more careful when you talk to them",
+   "C": "Think back over what you said and work out why it hurt"
+  },
+  "L13": {
+   "stem": "Your phone is broken, and you need a new one.",
+   "D": "Go to a shop, buy one you like, and be done that day",
+   "I": "Ask friends which phone they use and decide as you chat",
+   "S": "Buy one much like your old one, because it feels familiar",
+   "C": "Compare specs and prices before deciding"
+  },
+  "L14": {
+   "stem": "You arrive at a popular restaurant, and there are forty groups ahead of you.",
+   "D": "Skip the wait and go somewhere else",
+   "I": "Chat and take photos with friends, since waiting can be fun too",
+   "S": "If your friends want to eat there, wait with them",
+   "C": "Work out how long it will take, then decide if it's worth it"
+  },
+  "L15": {
+   "stem": "Your plans got canceled, and now you have a whole free Saturday.",
+   "D": "Finish something you've been wanting to get done, all in one go",
+   "I": "Find people to go out with right away",
+   "S": "Stay home and rest at your usual pace",
+   "C": "Tidy your room and go through your to-do list"
+  },
+  "L16": {
+   "stem": "You want to convince your family to spend the holidays somewhere different this year.",
+   "D": "Say what you want and ask everyone to decide this week",
+   "I": "Describe how fun it is there until they can't wait to go",
+   "S": "Ask each person what matters to them and talk it over slowly",
+   "C": "Plan the trip and the costs first, then show everyone"
+  },
+  "W01": {
+   "stem": "Your team has been in a meeting for an hour, and you still haven't agreed on how to do it.",
+   "D": "Say, \"Let's go with this and fix problems as they come\"",
+   "I": "Tell a vivid story to get everyone interested again",
+   "S": "Invite the people who haven't spoken to share their thoughts",
+   "C": "Write down the pros and cons of each option and compare them"
+  },
+  "W02": {
+   "stem": "A coworker's file has a few wrong numbers, and you need it this afternoon.",
+   "D": "Call them and ask for a corrected file within the hour",
+   "I": "Send a light message, joking a little as you ask for changes",
+   "S": "Quietly fix it yourself, and mention it to them another time",
+   "C": "Mark each mistake and ask them to check it"
+  },
+  "W03": {
+   "stem": "Something is due tomorrow morning, and you only find out this evening that the direction has changed.",
+   "D": "Decide on the spot what stays and what goes, and get to work",
+   "I": "Talk it through with a teammate and spark some new ideas",
+   "S": "Ask if tonight works for the others, then adjust who does what",
+   "C": "Get the new requirements clear, and list what has to change"
+  },
+  "W04": {
+   "stem": "A coworker suggests a new way of doing things that nobody has tried, and asks what you think.",
+   "D": "If it seems okay, say, \"Let's try it this week\"",
+   "I": "Get more and more excited, and think of ways to win others over",
+   "S": "Thank them for bringing it up, and ask what help they need",
+   "C": "Ask if it's been done before and what could go wrong"
+  },
+  "W05": {
+   "stem": "In a meeting, someone openly disagrees with your proposal.",
+   "D": "Respond right there and make your position clear",
+   "I": "Use an example to lift the mood and win support",
+   "S": "Hear out their concerns and look for a way that suits both sides",
+   "C": "Bring out the data and answer their points one at a time"
+  },
+  "W06": {
+   "stem": "It's your first day in a new team. Your manager is in a meeting, and nobody has shown you around yet.",
+   "D": "Find something to do and get going",
+   "I": "Go around saying hello and meet the people nearby",
+   "S": "Watch how others work, without getting in their way",
+   "C": "Read through the documents and rules you were given"
+  },
+  "W07": {
+   "stem": "Your company has a new system, and everyone has to use it from next week.",
+   "D": "Open it and learn by using it",
+   "I": "Try it with a coworker and share the fun features you find",
+   "S": "Match it to the way you used to work, and switch over bit by bit",
+   "C": "Read the instructions first and write down the steps"
+  },
+  "W08": {
+   "stem": "A coworker has just been scolded by the manager and comes back to their desk looking down.",
+   "D": "Tell them the key is fixing it, and help them do it now",
+   "I": "Crack a few jokes and take them out for a drink",
+   "S": "Message them to ask if they're okay, so they know someone's there",
+   "C": "Help them see what went wrong and how to avoid it next time"
+  },
+  "W09": {
+   "stem": "You realize the file you just sent to a client was an old version.",
+   "D": "Resend the right one at once with a one-line explanation",
+   "I": "Call the client and explain it in a relaxed way",
+   "S": "Let the coworkers on this project know, so it doesn't trip them up",
+   "C": "Check how the two versions differ, then write to explain"
+  },
+  "W10": {
+   "stem": "You're rushing to finish something when a coworker comes over and asks for help.",
+   "D": "Say you're busy now and will talk after you finish",
+   "I": "Chat for a moment and help them think of someone to ask",
+   "S": "Stop what you're doing and take a look for them",
+   "C": "Ask what it is and how urgent, then fit it into your order of work"
+  },
+  "W11": {
+   "stem": "One person in your group still hasn't handed in their part.",
+   "D": "Talk to them and set a final deadline",
+   "I": "Have a chat and cheer them on so they feel like starting",
+   "S": "Ask if they're stuck, and take on some of it if needed",
+   "C": "List the progress and deadlines where everyone can see them"
+  },
+  "W12": {
+   "stem": "Your manager says the report you handed in \"could be better.\"",
+   "D": "Ask what they most want changed, fix it, and hand it in",
+   "I": "Talk with them a bit more and share your new ideas",
+   "S": "Say okay, and work through the changes they want",
+   "C": "Ask them to explain the standard, then check each point again"
+  },
+  "W13": {
+   "stem": "You need to choose a supplier for your company.",
+   "D": "Pick the one that best fits the schedule and sign soon",
+   "I": "Meet them for a chat to see if you get along",
+   "S": "Go first to one you've worked with before and trust",
+   "C": "List your criteria, score each one, and pick the highest"
+  },
+  "W14": {
+   "stem": "Another department promised you some information, but two days have passed and it still hasn't come.",
+   "D": "Call to chase it and get an exact time",
+   "I": "Walk over for a chat and bring it up along the way",
+   "S": "Wait one more day, since they're probably busy too",
+   "C": "Look up the agreed date and write to ask, with the record attached"
+  },
+  "W15": {
+   "stem": "You've finished today's work early, and there are two hours left in the day.",
+   "D": "Start on the next important task",
+   "I": "Chat with coworkers about recent ideas",
+   "S": "See if anyone is overloaded, and lend a hand",
+   "C": "Go back over today's work and put your files in order"
+  },
+  "W16": {
+   "stem": "You have a new idea, and you want your manager to say yes.",
+   "D": "Lead with the conclusion and benefits, and ask for a decision now",
+   "I": "Tell a lively story so they get excited too",
+   "S": "Talk with coworkers in private first and get their support",
+   "C": "Prepare the numbers and possible risks before you present it"
+  },
+  "Q03": {
+   "stem": "This is a check question. Please choose \"Blue.\"",
+   "D": "Blue",
+   "I": "Yellow",
+   "S": "Red",
+   "C": "Green"
+  }
  },
  "pairs": {
   "R01": "When I speak, I usually lead up to my main point gently instead of saying it right away.",
