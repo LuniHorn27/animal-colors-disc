@@ -41,4 +41,7 @@
   color-scheme:dark}
 /* 簡體中文：粉圓體沒有完整的簡體字，標題改用思源黑體粗體，避免同一行混到兩種字型 */
 :root:lang(zh-Hans){--font-round:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;--font-sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
-:root:lang(zh-Hans) :is(h1,h2,h3){font-weight:700}
+:root:lang(ja){--font-round:"Noto Sans JP","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;--font-sans:"Noto Sans JP","Hiragino Sans","Yu Gothic",Meiryo,system-ui,sans-serif}
+:root:lang(th){--font-round:"Noto Sans Thai","Thonburi","Leelawadee UI",sans-serif;--font-sans:"Noto Sans Thai","Thonburi","Leelawadee UI",system-ui,sans-serif}
+:root:is(:lang(zh-Hans),:lang(ja),:lang(th)) :is(h1,h2,h3){font-weight:700}
+:root:lang(ja) :is(h1,h2,h3,button,a){word-break:auto-phrase}  /* 日文在詞和詞之間換行（不支援的瀏覽器照一般方式換行） */

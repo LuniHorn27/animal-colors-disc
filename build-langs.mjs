@@ -78,7 +78,8 @@ export function homePage(src, code) {
   s = s.replace(/(href|src)="disc(-tiger|-peacock|-koala|-owl)?\.html"/g, (m, a, x) => `${a}="../${L.article(code, (x || '').slice(1))}"`);
   s = s.replace(/href="privacy\.html"/g, `href="../privacy.html?lang=${code}"`).replace(/href="peer\.html"/g, `href="../peer.html?lang=${code}"`);
   s = s.replace(/(href|src)="(brand|js)\//g, '$1="../$2/');
-  if (code === 'zh-hans') s = s.replace('family=Huninn&family=Noto+Sans+TC:', 'family=Noto+Sans+SC:');
+  const font = { 'zh-hans': 'SC', ja: 'JP', th: 'Thai' }[code];
+  if (font) s = s.replace('family=Huninn&family=Noto+Sans+TC:', `family=Noto+Sans+${font}:`);
   return withAlternates(s, homeURL);
 }
 

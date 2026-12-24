@@ -117,7 +117,7 @@
     turnstileWidget = window.turnstile.render(el, {
       sitekey: CFG.turnstileSiteKey,
       appearance: 'interaction-only',          // 通常完全看不到，必要時才請使用者點一下
-      language: { 'zh-Hant-TW': 'zh-tw', 'zh-Hans': 'zh-cn', en: 'en', es: 'es' }[document.documentElement.lang] || 'auto',
+      language: { 'zh-Hant-TW': 'zh-tw', 'zh-Hans': 'zh-cn', en: 'en', es: 'es', ja: 'ja', id: 'id', ms: 'ms', fil: 'tl', th: 'th' }[document.documentElement.lang] || 'auto',
       callback: (t) => { turnstileToken = t; },
       'expired-callback': () => { turnstileToken = null; },
       'error-callback': () => { turnstileToken = null; },

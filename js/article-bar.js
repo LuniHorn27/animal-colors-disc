@@ -35,8 +35,44 @@
       shareTitle:'¿Qué animal llevas dentro? | Test DISC de estilos de comportamiento',
       shareText:'¿Qué animal llevas dentro? Un test DISC de estilos de comportamiento. En unos 5–10 minutos descubres qué animales eres.',
       copied:'Copiado. Pégalo para enviarlo a tus amigos.', copyThis:'Copia este enlace: '
+    },
+    ja: {
+      lab:'LumineerLab', menu:"メニュー", peer:"別の角度から自分を見る", disc:"DISC診断とは",
+      settings:"設定", dark:"ダークモード", on:"オン", off:"オフ", share:"この診断を友だちにシェア",
+      shareTitle:"あなたの中の動物は？｜DISC行動スタイル診断",
+      shareText:"あなたの中の動物は？ DISC行動スタイル診断。約5〜10分で、自分がどの動物かわかります！",
+      copied:"コピーしました。友だちに貼り付けて送ってください。", copyThis:"このリンクをコピーしてください："
+    },
+    id: {
+      lab:'LumineerLab', menu:"Menu", peer:"Lihat Diri dari Sudut Lain", disc:"Apa itu tes DISC",
+      settings:"Pengaturan", dark:"Mode gelap", on:"Aktif", off:"Nonaktif", share:"Bagikan tes ini ke teman",
+      shareTitle:"Hewan Apa dalam Diri Anda? | Tes Gaya Perilaku DISC",
+      shareText:"Hewan Apa dalam Diri Anda? Tes gaya perilaku DISC. Dalam 5–10 menit, cari tahu Anda hewan yang mana!",
+      copied:"Tersalin. Tempel untuk mengirimnya ke teman.", copyThis:"Salin tautan ini: "
+    },
+    ms: {
+      lab:'LumineerLab', menu:"Menu", peer:"Lihat Diri dari Sudut Lain", disc:"Apakah ujian DISC",
+      settings:"Tetapan", dark:"Mod gelap", on:"Hidup", off:"Mati", share:"Kongsi ujian ini dengan rakan",
+      shareTitle:"Apakah Haiwan dalam Diri Anda? | Ujian Gaya Tingkah Laku DISC",
+      shareText:"Apakah Haiwan dalam Diri Anda? Ujian gaya tingkah laku DISC. Dalam 5–10 minit, ketahui anda haiwan yang mana!",
+      copied:"Disalin. Tampal untuk menghantarnya kepada rakan.", copyThis:"Salin pautan ini: "
+    },
+    fil: {
+      lab:'LumineerLab', menu:"Menu", peer:"Tingnan ang Sarili sa Ibang Anggulo", disc:"Ano ang DISC test",
+      settings:"Settings", dark:"Dark mode", on:"Naka-on", off:"Naka-off", share:"I-share ang test na ito sa mga kaibigan",
+      shareTitle:"Anong Hayop ang Nasa Loob Mo? | DISC Behavioral Style Test",
+      shareText:"Anong hayop ang nasa loob mo? Isang DISC behavioral style test. Sa mga 5–10 minuto, alamin kung anong hayop ka!",
+      copied:"Nakopya na. I-paste ito para ipadala sa mga kaibigan.", copyThis:"Kopyahin ang link na ito: "
+    },
+    th: {
+      lab:'LumineerLab', menu:"เมนู", peer:"มองตัวเองจากอีกมุม", disc:"แบบทดสอบ DISC คืออะไร",
+      settings:"การตั้งค่า", dark:"โหมดมืด", on:"เปิด", off:"ปิด", share:"แชร์แบบทดสอบนี้ให้เพื่อน",
+      shareTitle:"สัตว์ในตัวคุณคือตัวไหน? | แบบทดสอบสไตล์พฤติกรรม DISC",
+      shareText:"สัตว์ในตัวคุณคือตัวไหน? แบบทดสอบสไตล์พฤติกรรม DISC ใช้เวลาแค่ 5–10 นาที มาดูกันว่าคุณเป็นสัตว์ตัวไหน!",
+      copied:"คัดลอกแล้ว วางเพื่อส่งให้เพื่อนได้เลย", copyThis:"คัดลอกลิงก์นี้: "
     }
   }[LANG];
+  var LBL_LANG = { en: 'Language', es: 'Idioma', zh: '語言 Language', 'zh-hans': '语言 Language', ja: '言語', id: 'Bahasa', ms: 'Bahasa', fil: 'Wika', th: 'ภาษา' };
   S.navLabel = S.menu;
   S.peerUrl = DL.base + 'peer.html' + (LANG === 'zh' ? '' : '?lang=' + LANG);
   var here = (location.pathname.replace(/^.*\//, '') || 'index').replace(/\.html$/, '') + '.html';
@@ -46,7 +82,7 @@
 
   var actions = document.createElement('div'); actions.className = 'bar-actions';
   actions.innerHTML =
-    '<button type="button" class="bar-btn" id="bar-lang">'+ico('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/>')+'<span class="lbl">'+(LANG === 'en' ? 'Language' : LANG === 'es' ? 'Idioma' : LANG === 'zh' ? '語言 Language' : '语言 Language')+'</span></button>'+
+    '<button type="button" class="bar-btn" id="bar-lang">'+ico('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/>')+'<span class="lbl">'+LBL_LANG[LANG]+'</span></button>'+
     '<button type="button" class="bar-btn" id="bar-menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu">'+
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="lbl">'+S.menu+'</span></button>';
   bar.appendChild(actions);

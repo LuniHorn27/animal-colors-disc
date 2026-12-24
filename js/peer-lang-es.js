@@ -422,7 +422,7 @@ window.PEER_LANG_ES = {
      "Lo nuevo y los retos son lo que más atrapa a {name}. Un trabajo que nunca cambia le quita las ganas con facilidad."
     ],
     "good": [
-     "Lidera y empuja: {name} sabe decidir y también motivar a todos para actuar juntos.",
+     "Lidera con empuje: {name} sabe decidir y también motivar a todos para actuar juntos.",
      "Abre camino: cuando surge una oportunidad, {name} actúa rápido y encuentra gente que le apoye.",
      "Convence: {name} habla con seguridad y calidez, y la gente quiere creerle.",
      "Reacciona rápido: cuando algo cambia, {name} cambia de rumbo enseguida y mantiene a todos en marcha."

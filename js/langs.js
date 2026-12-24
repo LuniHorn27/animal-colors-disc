@@ -12,10 +12,15 @@
     { code: 'zh-hans', name: '简体中文', html: 'zh-Hans', dir: 'zh-hans/', art: 'zh-hans/disc{x}.html', cjk: true, ga: true },
     { code: 'en', name: 'English', html: 'en', dir: 'en/', art: 'disc{x}-en.html', cjk: false, ga: true },
     { code: 'es', name: 'Español', html: 'es', dir: 'es/', art: 'es/disc{x}.html', cjk: false, ga: false },
+    { code: 'ja', name: '日本語', html: 'ja', dir: 'ja/', art: 'ja/disc{x}.html', cjk: true, ga: true },
+    { code: 'id', name: 'Bahasa Indonesia', html: 'id', dir: 'id/', art: 'id/disc{x}.html', cjk: false, ga: true },
+    { code: 'ms', name: 'Bahasa Melayu', html: 'ms', dir: 'ms/', art: 'ms/disc{x}.html', cjk: false, ga: true },
+    { code: 'fil', name: 'Filipino', html: 'fil', dir: 'fil/', art: 'fil/disc{x}.html', cjk: false, ga: true },
+    { code: 'th', name: 'ไทย', html: 'th', dir: 'th/', art: 'th/disc{x}.html', cjk: false, ga: true },
   ];
-  // 收件程式和資料庫升級到 v23（多收 zh-Hans、es）之後才能改成 true；改之前送出新代碼會被退回 400，作答會遺失
+  // 收件程式和資料庫升級到 v23（多收 zh-Hans、es、ja、id、ms、fil、th）之後才能改成 true；改之前送出新代碼會被退回 400，作答會遺失
   const BACKEND_V23 = false;
-  const SERVER = { zh: 'zh-TW', en: 'en', 'zh-hans': 'zh-Hans', es: 'es' };
+  const SERVER = { zh: 'zh-TW', en: 'en', 'zh-hans': 'zh-Hans', es: 'es', ja: 'ja', id: 'id', ms: 'ms', fil: 'fil', th: 'th' };
 
   const get = (code) => LIST.find((l) => l.code === code) || LIST[0];
   const has = (code) => LIST.some((l) => l.code === code);
@@ -35,7 +40,7 @@
     return v23 || c[0] === 'zh' || c[0] === 'en' ? SERVER[c[0]] : 'mixed';
   }
   // 心得回饋的語言只分中文、英文
-  const feedback = (code) => (get(code).cjk ? 'zh-TW' : 'en');
+  const feedback = (code) => (String(code).startsWith('zh') ? 'zh-TW' : 'en');
   // 文章檔名：x 是 ''（總覽）、'tiger'、'peacock'、'koala'、'owl'
   const article = (code, x) => get(code).art.replace('{x}', x ? '-' + x : '');
 
@@ -69,11 +74,13 @@
       document.head.appendChild(sc);
     });
   };
-  // 簡體字型：只有看簡體時才載入
+  // 簡體、日文、泰文的字型：只有看那個語言時才載入（中文字型沒有泰文字，日文漢字的寫法也不同）
+  const FONTS = { 'zh-hans': 'Noto+Sans+SC', ja: 'Noto+Sans+JP', th: 'Noto+Sans+Thai' };
   api.fonts = (code) => {
-    if (code !== 'zh-hans' || document.querySelector('link[href*="Noto+Sans+SC"]')) return;
+    const f = FONTS[code];
+    if (!f || document.querySelector(`link[href*="${f}:"]`)) return;
     const l = document.createElement('link'); l.rel = 'stylesheet';
-    l.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap';
+    l.href = `https://fonts.googleapis.com/css2?family=${f}:wght@400;500;700&display=swap`;
     document.head.appendChild(l);
   };
 

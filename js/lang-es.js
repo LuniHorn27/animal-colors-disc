@@ -755,7 +755,7 @@ window.DISC_LANG_ES = {
     "Lo nuevo y los retos son lo que más te atrapa. Un trabajo que nunca cambia te quita las ganas con facilidad."
    ],
    "good": [
-    "Lideras y empujas: sabes decidir y también motivar a todos para actuar juntos.",
+    "Lideras con empuje: sabes decidir y también motivar a todos para actuar juntos.",
     "Abres camino: cuando surge una oportunidad, actúas rápido y encuentras gente que te apoye.",
     "Convences: hablas con seguridad y calidez, y la gente quiere creerte.",
     "Reaccionas rápido: cuando algo cambia, cambias de rumbo enseguida y mantienes a todos en marcha."
