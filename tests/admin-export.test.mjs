@@ -90,3 +90,15 @@ test('類型文字：變色龍的 key 是 CH，無法判定沒有 key', () => {
   assert.equal(api.typeLabel('none', null), '無法判定');
   assert.equal(api.typeLabel(null, null), '');
 });
+
+test('沒收名字的班級：同一台裝置算同一位，並列出重複的流水號', () => {
+  const wb = fakeBook();
+  const anon = { sid: null, name: null, email: '' };
+  api.fillWorkbook(wb, {
+    code: 'demo', name: '示範班', closes_at: null,
+    rows: [row({ ...anon, no: 1, dev: 'aaa' }), row({ ...anon, no: 2, dev: 'aaa' }), row({ ...anon, no: 3, dev: 'bbb' }), row({ ...anon, no: 4, dev: null }), row({ ...anon, no: 5, dev: null })],
+  }, api.parseBank(html), new Date('2026-12-25T08:00:00Z'));
+  const text = JSON.stringify(wb.sheets.說明.cells);
+  assert.match(text, /共 5 份作答（4 位學生）/);
+  assert.match(text, /同一台裝置（1、2）作答超過一次/);
+});
