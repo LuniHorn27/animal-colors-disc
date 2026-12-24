@@ -151,6 +151,18 @@ img{display:block;max-width:100%;height:auto}
 .facts p{margin-top:8px;color:#DCEBF0}
 @media (min-width:760px){.nums,.facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}}
 
+/* 開班會拿到的四樣東西。深淺色模式都用同一組顏色 */
+.pack{background:var(--gold);color:#1F2329}
+.pack ul{list-style:none;margin:44px 0 0;padding:0;display:grid;gap:36px 56px}
+.pack li{display:grid;grid-template-columns:clamp(104px,30vw,170px) minmax(0,1fr);gap:clamp(18px,2.4vw,28px);align-items:center}
+.pack li>svg{display:block;width:100%;height:auto}
+.pack p{margin-top:6px}
+.pdf{position:relative;display:block;aspect-ratio:170/134}
+.pdf img{position:absolute;top:2%;height:94%;width:auto;border-radius:3px;box-shadow:0 4px 14px rgba(70,46,0,.28)}
+.pdf img:first-child{right:6%;transform:rotate(6deg)}
+.pdf img:last-child{left:8%;transform:rotate(-5deg)}
+@media (min-width:900px){.pack ul{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:48px}}
+
 /* 免費試用三步驟 */
 .steps{list-style:none;margin:44px 0 0;padding:0;display:grid;gap:32px;counter-reset:n}
 .steps li{counter-increment:n}
@@ -296,6 +308,16 @@ img{display:block;max-width:100%;height:auto}
     <div><h3>使用限制</h3><p>適合自我認識和溝通討論。目前沒有信效度報告，不能用在招募、考核或診斷。</p></div>
   </div>
 <!--WHO-->
+</div></section>
+
+<section class="sec pack" id="pack"><div class="in">
+  <h2><span class="keep">開一個班，</span><span class="keep">四樣資料一次給你</span></h2>
+  <ul>
+    <li><svg viewBox="0 0 170 134" aria-hidden="true"><rect x="44" y="4" width="82" height="126" rx="13" fill="#1F2329"/><rect x="50" y="12" width="70" height="110" rx="7" fill="#fff"/><g fill="#1F2329"><path d="M58 26h20v20h-20zM62 30v12h12v-12z" fill-rule="evenodd"/><rect x="65" y="33" width="6" height="6"/><path d="M92 26h20v20h-20zM96 30v12h12v-12z" fill-rule="evenodd"/><rect x="99" y="33" width="6" height="6"/><path d="M58 60h20v20h-20zM62 64v12h12v-12z" fill-rule="evenodd"/><rect x="65" y="67" width="6" height="6"/><rect x="82" y="26" width="6" height="6"/><rect x="82" y="32" width="6" height="6"/><rect x="82" y="38" width="6" height="6"/><rect x="64" y="50" width="6" height="6"/><rect x="70" y="50" width="6" height="6"/><rect x="82" y="50" width="6" height="6"/><rect x="88" y="50" width="6" height="6"/><rect x="100" y="50" width="6" height="6"/><rect x="82" y="56" width="6" height="6"/><rect x="94" y="56" width="6" height="6"/><rect x="82" y="62" width="6" height="6"/><rect x="100" y="62" width="6" height="6"/><rect x="88" y="68" width="6" height="6"/><rect x="94" y="68" width="6" height="6"/><rect x="106" y="68" width="6" height="6"/><rect x="106" y="74" width="6" height="6"/></g><rect x="58" y="92" width="54" height="16" rx="8" fill="#11968A"/></svg><div><h3>專屬班級連結與測驗報告</h3><p>你的班級有自己的連結和 QR code，學員做完就看到個人報告。</p></div></li>
+    <li><svg viewBox="0 0 170 134" aria-hidden="true"><rect x="6" y="12" width="158" height="104" rx="8" fill="#0B4F66"/><rect x="12" y="18" width="146" height="92" rx="4" fill="#fff"/><rect x="22" y="28" width="56" height="14" rx="7" fill="url(#pat-D)"/><rect x="22" y="47" width="122" height="14" rx="7" fill="url(#pat-I)"/><rect x="22" y="66" width="92" height="14" rx="7" fill="url(#pat-S)"/><rect x="22" y="85" width="70" height="14" rx="7" fill="url(#pat-C)"/><path d="M70 116h30v10h14v5H56v-5h14z" fill="#0B4F66"/></svg><div><h3>即時測驗統計表</h3><p>全班各型的人數和比例，有人送出就自動更新，可以直接投影。</p></div></li>
+    <li><svg viewBox="0 0 170 134" aria-hidden="true"><rect x="8" y="10" width="154" height="116" rx="8" fill="#fff"/><path d="M8 18a8 8 0 0 1 8-8h138a8 8 0 0 1 8 8v18H8z" fill="#2F7A4D"/><g fill="#fff"><rect x="18" y="20" width="22" height="6" rx="3"/><rect x="56" y="20" width="26" height="6" rx="3"/><rect x="92" y="20" width="26" height="6" rx="3"/><rect x="128" y="20" width="24" height="6" rx="3"/></g><path d="M8 58h154M8 80h154M8 102h154M48 36v90M86 36v90M124 36v90" stroke="#CBD3D8" stroke-width="2"/><rect x="18" y="43" width="18" height="8" rx="4" fill="#B9C1C8"/><rect x="55" y="43" width="22" height="8" rx="4" fill="#D66A14"/><rect x="94" y="43" width="14" height="8" rx="4" fill="#B9C1C8"/><rect x="132" y="43" width="24" height="8" rx="4" fill="#B9C1C8"/><rect x="18" y="65" width="18" height="8" rx="4" fill="#B9C1C8"/><rect x="55" y="65" width="22" height="8" rx="4" fill="#11968A"/><rect x="94" y="65" width="20" height="8" rx="4" fill="#B9C1C8"/><rect x="132" y="65" width="16" height="8" rx="4" fill="#B9C1C8"/><rect x="18" y="87" width="18" height="8" rx="4" fill="#B9C1C8"/><rect x="55" y="87" width="22" height="8" rx="4" fill="#5E9A47"/><rect x="94" y="87" width="24" height="8" rx="4" fill="#B9C1C8"/><rect x="132" y="87" width="18" height="8" rx="4" fill="#B9C1C8"/><rect x="18" y="109" width="18" height="8" rx="4" fill="#B9C1C8"/><rect x="55" y="109" width="22" height="8" rx="4" fill="#6576DC"/><rect x="94" y="109" width="16" height="8" rx="4" fill="#B9C1C8"/><rect x="132" y="109" width="22" height="8" rx="4" fill="#B9C1C8"/></svg><div><h3>學員施測 Excel 資料</h3><p>每一份作答的內容和結果都整理好，課後拿來做紀錄，不含姓名。</p></div></li>
+    <li><span class="pdf" aria-hidden="true"><img src="brand/trainers-guide-2.webp" width="662" height="936" loading="lazy" alt=""><img src="brand/trainers-guide-1.webp" width="662" height="936" loading="lazy" alt=""></span><div><h3>11 種類型 PDF 解析</h3><p>每一型的特質、盲點和溝通方式，備課和回答提問都用得上。</p></div></li>
+  </ul>
 </div></section>
 
 <section class="sec" id="trial"><div class="in">
