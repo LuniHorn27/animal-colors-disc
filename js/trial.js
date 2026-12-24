@@ -1,0 +1,123 @@
+/* 講師產品頁的「申請免費試用」表單。
+   資料送到 Supabase Edge Function trial-submit，存進 trial_requests；只有管理者在後台看得到。
+   check() 和 backend 的 validate() 規則要一致（字數、信箱格式、人數選項）。 */
+(function () {
+  'use strict';
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const MAX = { name: 60, email: 254, org: 80, when: 60, message: 500 };
+  const SIZES = ['1-30', '31-60', '61-200', '200+'];
+  const len = (s) => [...s].length;
+
+  // 回傳有問題的欄位和提示；沒問題回傳空物件
+  function check(v) {
+    const e = {};
+    if (!v.name) e.name = '請填你的姓名或稱呼。';
+    if (!v.email) e.email = '請填 Email，我們會用它回覆你。';
+    else if (!EMAIL_RE.test(v.email) || len(v.email) > MAX.email) e.email = 'Email 格式好像不對，例如 name@example.com。';
+    for (const k of ['name', 'org', 'when', 'message']) if (len(v[k] || '') > MAX[k]) e[k] = `最多 ${MAX[k]} 字，請縮短一點。`;
+    return e;
+  }
+  const newSid = () => (globalThis.crypto && crypto.randomUUID ? crypto.randomUUID()
+    : 't-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12));
+
+  if (typeof window === 'undefined') { module.exports = { check, newSid, SIZES, MAX }; return; }
+
+  const form = document.getElementById('trial-form');
+  if (!form) return;
+  const CFG = window.DISC_CONFIG || {};
+  const enabled = !!(CFG.supabaseUrl && CFG.supabaseAnonKey && CFG.turnstileSiteKey);
+  const send = document.getElementById('t-send'), msg = document.getElementById('t-msg');
+  const FIELDS = ['name', 'email', 'org', 'when', 'size', 'message'];
+  const input = (k) => form.elements[k];
+  let sid = newSid(), token = null, widget = null, loading = null;
+
+  function values() {
+    const v = {};
+    FIELDS.forEach((k) => { v[k] = input(k).value.trim(); });
+    return v;
+  }
+  function mark(k, text) {
+    const el = input(k), p = document.getElementById('t-' + k + '-err');
+    if (!p) return;
+    p.textContent = text || '';
+    if (text) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+  }
+  FIELDS.forEach((k) => {
+    input(k).addEventListener('input', () => { mark(k, ''); });
+    input(k).addEventListener('blur', () => { const v = values(); if (v[k]) mark(k, check(v)[k]); });
+  });
+
+  // ---------- 機器人驗證（Cloudflare Turnstile）：開始填表單時才載入 ----------
+  function prepareBot() {
+    if (!enabled) return Promise.reject(new Error('off'));
+    if (!loading) {
+      loading = (window.turnstile ? Promise.resolve() : new Promise((ok, no) => {
+        const s = document.createElement('script');
+        s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        s.async = true; s.onload = ok; s.onerror = () => no(new Error('turnstile'));
+        document.head.appendChild(s);
+      })).then(() => {
+        widget = window.turnstile.render(document.getElementById('t-bot'), {
+          sitekey: CFG.turnstileSiteKey, appearance: 'interaction-only', language: 'zh-tw',
+          callback: (t) => { token = t; },
+          'expired-callback': () => { token = null; },
+          'error-callback': () => { token = null; },
+        });
+      });
+      loading.catch(() => { loading = null; });
+    }
+    return loading;
+  }
+  form.addEventListener('focusin', () => { prepareBot().catch(() => {}); }, { once: true });
+  async function takeToken() {
+    await prepareBot();
+    const end = Date.now() + 20000;
+    while (!token && Date.now() < end) await new Promise((r) => setTimeout(r, 200));
+    const t = token;
+    token = null;
+    try { window.turnstile.reset(widget); } catch (e) {}   // 驗證碼只能用一次
+    return t;
+  }
+
+  function done(v) {
+    if (window.gtag) window.gtag('event', 'generate_lead', { method: 'form' });   // 只記錄有人送出，不傳填寫內容
+    const box = document.getElementById('trial-done');
+    document.getElementById('t-sent-to').textContent = v.email;
+    form.hidden = true;
+    box.hidden = false;
+    box.focus();
+  }
+
+  let busy = false;
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    if (busy) return;
+    const v = values(), errs = check(v);
+    FIELDS.forEach((k) => mark(k, errs[k]));
+    const first = FIELDS.find((k) => errs[k]);
+    if (first) { msg.textContent = ''; input(first).focus(); return; }
+    busy = true;
+    const label = send.textContent;
+    send.textContent = '正在送出…';
+    send.setAttribute('aria-disabled', 'true');
+    msg.textContent = '';
+    let status = 0;
+    try {
+      const t = await takeToken();
+      if (t) {
+        const res = await fetch(CFG.supabaseUrl + '/functions/v1/trial-submit', {
+          method: 'POST',
+          headers: { apikey: CFG.supabaseAnonKey, Authorization: 'Bearer ' + CFG.supabaseAnonKey, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ sid, name: v.name, email: v.email, org: v.org || null, when: v.when || null, size: v.size || null, message: v.message || null, turnstile_token: t }),
+        });
+        status = res.status;
+      }
+    } catch (e) { status = 0; }
+    busy = false;
+    send.textContent = label;
+    send.removeAttribute('aria-disabled');
+    if (status === 200) { done(v); return; }
+    // 填的內容都留著；再按一次會用同一個號碼牌，不會存成兩筆
+    msg.textContent = '沒有送出成功，你填的內容還在，請再按一次。一直不行的話，請寄信到 hello@lumineerlab.com。';
+  });
+})();

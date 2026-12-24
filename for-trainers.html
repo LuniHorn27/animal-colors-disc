@@ -142,18 +142,6 @@ img{display:block;max-width:100%;height:auto}
 .list li::before{content:"";position:absolute;left:4px;top:21px;width:14px;height:7px;border:solid currentColor;border-width:0 0 3px 3px;transform:rotate(-45deg)}
 @media (min-width:880px){.prep .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px}}
 
-/* 可信度 */
-.trust{background:var(--deep);color:#fff}
-.nums{display:grid;gap:28px;margin:44px 0 0}
-.nums div{border-top:4px solid var(--gold);padding-top:14px}
-.nums dt{font-size:16px;color:#DCEBF0}
-.nums dd{margin:0;font-family:var(--round);font-weight:800;font-size:clamp(48px,6vw,76px);line-height:1.15}
-.nums dd small{font-size:.36em;margin-left:6px}
-.nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
-.facts{display:grid;gap:28px;margin-top:52px}
-.facts p{margin-top:8px;color:#DCEBF0}
-@media (min-width:760px){.nums,.facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}}
-
 /* 開班會拿到的四樣東西。深淺色模式都用同一組顏色 */
 .pack{background:var(--gold);color:#1F2329}
 .pack ul{list-style:none;margin:44px 0 0;padding:0;display:grid;gap:36px 56px}
@@ -190,11 +178,27 @@ img{display:block;max-width:100%;height:auto}
 .end{background:linear-gradient(var(--deep),#0D5C74);color:#fff;padding-bottom:0}
 .ask{display:grid;gap:36px}
 .end .lead{color:#DCEBF0}
-.mailto{display:inline-flex;align-items:center;min-height:44px;margin:18px 0;font-family:var(--round);font-size:clamp(22px,3vw,32px);font-weight:700;overflow-wrap:anywhere}
-.letter{margin:0;padding:clamp(22px,3vw,34px);background:#fff;color:#1F2329;border-radius:10px;font:inherit;line-height:2;white-space:pre-wrap;box-shadow:0 18px 50px rgba(0,0,0,.22)}
-.said{min-height:1.8em;margin-top:12px;color:#DCEBF0;font-size:15px}
+.sheet{--ink:#1F2329;--muted:#5B6068;background:#fff;color:var(--ink);border-radius:20px;padding:clamp(22px,3vw,36px);box-shadow:0 18px 50px rgba(0,0,0,.22)}
+.sheet form{display:grid;gap:18px 20px}
+.sheet form[hidden]{display:none}
+.f label{display:block;margin-bottom:6px;font-weight:700;font-size:16px;line-height:1.5}
+.f small{margin-left:4px;font-weight:400;font-size:14px;color:var(--muted)}
+.f input,.f select,.f textarea{display:block;width:100%;min-height:50px;padding:10px 14px;border:1.5px solid #8A9199;border-radius:10px;background:#fff;color:var(--ink);font:16px/1.6 var(--font-sans)}
+.f textarea{resize:vertical}
+.f ::placeholder{color:#6A7077;opacity:1}
+.f :focus{outline:3px solid #11968A;outline-offset:0;border-color:#0B4F66}
+.f [aria-invalid]{border-color:#B3261E}
+.err:not(:empty),.msg:not(:empty){margin-top:6px;color:#B3261E;font-size:15px;line-height:1.6}
+.sheet .btn{width:100%}
+.sheet .btn[aria-disabled]{opacity:.65;cursor:progress}
+.use{margin-top:12px;font-size:14px;line-height:1.7;color:var(--muted)}
+#t-bot:not(:empty){margin-bottom:12px}
+#trial-done{padding-block:clamp(20px,5vw,60px);text-align:center;outline:none}
+#trial-done p{margin-top:12px}
+#trial-done b{overflow-wrap:anywhere}
+@media (min-width:560px){.sheet form{grid-template-columns:1fr 1fr}.sheet .wide{grid-column:1/-1}}
 .end .crowd{margin-top:40px}
-@media (min-width:860px){.ask{grid-template-columns:1fr 1fr;gap:64px;align-items:center}}
+@media (min-width:900px){.ask{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center}}
 
 .site-footer{background:var(--deeper);color:#C4DAE2;padding:20px 12px calc(22px + env(safe-area-inset-bottom));text-align:center;font-size:14px;line-height:2}
 .site-footer a{display:inline-block;white-space:nowrap;text-decoration:none;margin:0 6px}
@@ -236,13 +240,13 @@ img{display:block;max-width:100%;height:auto}
   <path d="M56 70C48 30 68 10 94 10C122 10 136 32 128 72C122 60 118 48 112 40C98 52 76 54 64 50C62 56 58 62 56 70Z" fill="#2A2320"/>
   <circle cx="82" cy="66" r="3.4" fill="#2A2320"/><circle cx="106" cy="66" r="3.4" fill="#2A2320"/><path d="M84 82C90 90 100 90 106 82" fill="none" stroke="#8A3B22" stroke-width="3.2" stroke-linecap="round"/>
 </svg>
-    <div class="screen" role="img" aria-label="班級統計表示範：36 人完成作答，D 老虎 6 人、I 孔雀 12 人、S 無尾熊 9 人、C 貓頭鷹 7 人、變色龍 2 人">
+    <div class="screen" role="img" aria-label="班級統計表示範：36 人完成作答，D 老虎 5 人、I 孔雀 8 人、S 無尾熊 12 人、C 貓頭鷹 9 人、變色龍 2 人">
       <div class="s-top"><b>示範班級</b><span><strong id="done">36</strong>人完成作答</span></div>
       <div id="rows">
-<div class="row"><span>D 老虎</span><span class="track"><span class="fill" style="width:17%"><svg><rect width="100%" height="100%" fill="url(#pat-D)"/></svg></span></span><b>17%</b></div>
-<div class="row"><span>I 孔雀</span><span class="track"><span class="fill" style="width:33%"><svg><rect width="100%" height="100%" fill="url(#pat-I)"/></svg></span></span><b>33%</b></div>
-<div class="row"><span>S 無尾熊</span><span class="track"><span class="fill" style="width:25%"><svg><rect width="100%" height="100%" fill="url(#pat-S)"/></svg></span></span><b>25%</b></div>
-<div class="row"><span>C 貓頭鷹</span><span class="track"><span class="fill" style="width:19%"><svg><rect width="100%" height="100%" fill="url(#pat-C)"/></svg></span></span><b>19%</b></div>
+<div class="row"><span>D 老虎</span><span class="track"><span class="fill" style="width:14%"><svg><rect width="100%" height="100%" fill="url(#pat-D)"/></svg></span></span><b>14%</b></div>
+<div class="row"><span>I 孔雀</span><span class="track"><span class="fill" style="width:22%"><svg><rect width="100%" height="100%" fill="url(#pat-I)"/></svg></span></span><b>22%</b></div>
+<div class="row"><span>S 無尾熊</span><span class="track"><span class="fill" style="width:33%"><svg><rect width="100%" height="100%" fill="url(#pat-S)"/></svg></span></span><b>33%</b></div>
+<div class="row"><span>C 貓頭鷹</span><span class="track"><span class="fill" style="width:25%"><svg><rect width="100%" height="100%" fill="url(#pat-C)"/></svg></span></span><b>25%</b></div>
 <div class="row"><span>變色龍</span><span class="track"><span class="fill" style="width:6%"><svg><rect width="100%" height="100%" fill="url(#pat-X)"/></svg></span></span><b>6%</b></div>
       </div>
     </div>
@@ -270,14 +274,14 @@ img{display:block;max-width:100%;height:auto}
   <div class="demo">
     <div class="screen"><div class="s-top"><b id="d-name">業務團隊</b><span><strong id="d-n">30</strong>人完成作答</span></div>
       <div id="d-rows">
-<div class="row"><span>D 老虎</span><span class="track"><span class="fill" style="width:30%"><svg><rect width="100%" height="100%" fill="url(#pat-D)"/></svg></span></span><b>30%</b></div>
-<div class="row"><span>I 孔雀</span><span class="track"><span class="fill" style="width:40%"><svg><rect width="100%" height="100%" fill="url(#pat-I)"/></svg></span></span><b>40%</b></div>
-<div class="row"><span>S 無尾熊</span><span class="track"><span class="fill" style="width:13%"><svg><rect width="100%" height="100%" fill="url(#pat-S)"/></svg></span></span><b>13%</b></div>
-<div class="row"><span>C 貓頭鷹</span><span class="track"><span class="fill" style="width:10%"><svg><rect width="100%" height="100%" fill="url(#pat-C)"/></svg></span></span><b>10%</b></div>
+<div class="row"><span>D 老虎</span><span class="track"><span class="fill" style="width:13%"><svg><rect width="100%" height="100%" fill="url(#pat-D)"/></svg></span></span><b>13%</b></div>
+<div class="row"><span>I 孔雀</span><span class="track"><span class="fill" style="width:27%"><svg><rect width="100%" height="100%" fill="url(#pat-I)"/></svg></span></span><b>27%</b></div>
+<div class="row"><span>S 無尾熊</span><span class="track"><span class="fill" style="width:33%"><svg><rect width="100%" height="100%" fill="url(#pat-S)"/></svg></span></span><b>33%</b></div>
+<div class="row"><span>C 貓頭鷹</span><span class="track"><span class="fill" style="width:20%"><svg><rect width="100%" height="100%" fill="url(#pat-C)"/></svg></span></span><b>20%</b></div>
 <div class="row"><span>變色龍</span><span class="track"><span class="fill" style="width:7%"><svg><rect width="100%" height="100%" fill="url(#pat-X)"/></svg></span></span><b>7%</b></div>
       </div></div>
-    <div class="talk" aria-live="polite"><div><small>這一班的樣子</small><p id="d-see">老虎和孔雀多，動得快，細節比較容易沒人顧到。</p></div>
-      <div><small>可以這樣問全班</small><p class="q" id="d-q">「上次案子趕著送出去，最後是誰發現漏了東西？」</p></div></div>
+    <div class="talk" aria-live="polite"><div><small>這一班的樣子</small><p id="d-see">無尾熊最多，孔雀也不少，氣氛好，但有不同意見時不一定會說出口。</p></div>
+      <div><small>可以這樣問全班</small><p class="q" id="d-q">「朋友問晚餐吃什麼，你說『都可以』的時候，心裡其實有想吃的嗎？」</p></div></div>
   </div>
   <p class="note">班級和人數是虛構的，問題是給你參考的帶法。</p>
 </div></section>
@@ -285,7 +289,7 @@ img{display:block;max-width:100%;height:auto}
 <section class="sec" id="take"><div class="in">
   <h2><span class="keep">一次測驗，</span><span class="keep">三種方式認識自己</span></h2>
   <div class="take">
-    <article style="--c:var(--t-d)"><div class="tx"><h3>個人專屬測驗報告</h3><p>四種傾向的比例、優勢、可能的盲點，還有溝通和職涯的參考建議。</p></div><div class="phone"><img src="brand/trainers-report.webp" width="780" height="1560" loading="lazy" alt="個人報告畫面：D 老虎（支配型）和四種動物的占比"></div></article>
+    <article style="--c:var(--t-d)"><div class="tx"><h3>個人專屬測驗報告</h3><p>優勢、盲點、相處訣竅整理成一張圖，存下來就能分享到社群。</p></div><div class="phone"><img src="brand/trainers-share.webp" width="760" height="1351" loading="lazy" alt="可以分享到社群的測驗結果圖：D 老虎（支配型）、四種動物的占比、我的超能力、小罩門和相處訣竅"></div></article>
     <article style="--c:var(--t-s)"><div class="tx"><h3>結合周哈里窗</h3><p>朋友或同事花 2–3 分鐘回覆，快速了解別人眼中的自己。</p></div><div class="phone"><b class="gist">大家眼中，你是無尾熊</b><img src="brand/trainers-peer.webp" width="660" height="1000" loading="lazy" alt="他人角度畫面：自評是 D 老虎，大家眼中是 S 無尾熊，並說明自己可能沒注意到的一面（虛構資料）"></div></article>
     <article style="--c:var(--t-c)"><div class="tx"><h3>AI 輔助探索</h3><p>把結果帶去問 ChatGPT、Claude 或 Gemini，聊聊工作和人際，不會帶上名字。</p></div><div class="phone chat"><b>帶著結果去問 AI</b><small>可以這樣問</small><p>我做決定很快，組員常常跟不上，怎麼辦？</p><p>主管很重視細節，我該怎麼跟他報告？</p><p>哪種工作環境適合我？</p><span class="ais"><i>ChatGPT</i><i>Claude</i><i>Gemini</i></span></div></article>
   </div>
@@ -298,26 +302,11 @@ img{display:block;max-width:100%;height:auto}
     <ul class="list"><li>每一型的核心特質、優勢和可能的盲點</li><li>溝通方式，以及壓力大時的反應</li><li>和其他動物相處的小提醒</li></ul></div>
 </div></section>
 
-<section class="sec trust"><div class="in">
-  <h2><span class="keep">使用數據、個資、</span><span class="keep">測驗限制一次看</span></h2>
-  <dl class="nums">
-    <div><dt>最大的一場活動收到的作答</dt><dd>161<small>份</small></dd></div>
-    <div><dt>已經用過的班級和活動</dt><dd>3<small>場</small></dd></div>
-    <div><dt>102 人評「結果像不像你」，滿分 5 分</dt><dd>3.9<small>分</small></dd></div>
-  </dl>
-  <div class="facts">
-    <div><h3>學員資料</h3><p>作答時不收名字、電話和 Email。資料加密傳送，不出售，也不拿來做廣告。</p></div>
-    <div><h3>理論依據</h3><p>依據馬斯頓 1928 年提出的 DISC 理論設計，可以搭配你原本的 DISC 教材。</p></div>
-    <div><h3>使用限制</h3><p>適合自我認識和溝通討論。目前沒有信效度報告，不能用在招募、考核或診斷。</p></div>
-  </div>
-<!--WHO-->
-</div></section>
-
 <section class="sec pack" id="pack"><div class="in">
   <h2><span class="keep">開一個班，</span><span class="keep">四樣資料一次給你</span></h2>
   <ul>
     <li><svg viewBox="0 0 170 134" aria-hidden="true"><rect x="44" y="4" width="82" height="126" rx="13" fill="#1F2329"/><rect x="50" y="12" width="70" height="110" rx="7" fill="#fff"/><g fill="#1F2329"><path d="M58 26h20v20h-20zM62 30v12h12v-12z" fill-rule="evenodd"/><rect x="65" y="33" width="6" height="6"/><path d="M92 26h20v20h-20zM96 30v12h12v-12z" fill-rule="evenodd"/><rect x="99" y="33" width="6" height="6"/><path d="M58 60h20v20h-20zM62 64v12h12v-12z" fill-rule="evenodd"/><rect x="65" y="67" width="6" height="6"/><rect x="82" y="26" width="6" height="6"/><rect x="82" y="32" width="6" height="6"/><rect x="82" y="38" width="6" height="6"/><rect x="64" y="50" width="6" height="6"/><rect x="70" y="50" width="6" height="6"/><rect x="82" y="50" width="6" height="6"/><rect x="88" y="50" width="6" height="6"/><rect x="100" y="50" width="6" height="6"/><rect x="82" y="56" width="6" height="6"/><rect x="94" y="56" width="6" height="6"/><rect x="82" y="62" width="6" height="6"/><rect x="100" y="62" width="6" height="6"/><rect x="88" y="68" width="6" height="6"/><rect x="94" y="68" width="6" height="6"/><rect x="106" y="68" width="6" height="6"/><rect x="106" y="74" width="6" height="6"/></g><rect x="58" y="92" width="54" height="16" rx="8" fill="#11968A"/></svg><div><h3>專屬班級連結與測驗報告</h3><p>你的班級有自己的連結和 QR code，學員做完就看到個人報告。</p></div></li>
-    <li><svg viewBox="0 0 170 134" aria-hidden="true"><rect x="6" y="12" width="158" height="104" rx="8" fill="#0B4F66"/><rect x="12" y="18" width="146" height="92" rx="4" fill="#fff"/><rect x="22" y="28" width="56" height="14" rx="7" fill="url(#pat-D)"/><rect x="22" y="47" width="122" height="14" rx="7" fill="url(#pat-I)"/><rect x="22" y="66" width="92" height="14" rx="7" fill="url(#pat-S)"/><rect x="22" y="85" width="70" height="14" rx="7" fill="url(#pat-C)"/><path d="M70 116h30v10h14v5H56v-5h14z" fill="#0B4F66"/></svg><div><h3>即時測驗統計表</h3><p>全班各型的人數和比例，有人送出就自動更新，可以直接投影。</p></div></li>
+    <li><svg viewBox="0 0 170 134" aria-hidden="true"><rect x="6" y="12" width="158" height="104" rx="8" fill="#0B4F66"/><rect x="12" y="18" width="146" height="92" rx="4" fill="#fff"/><rect x="22" y="28" width="50" height="14" rx="7" fill="url(#pat-D)"/><rect x="22" y="47" width="74" height="14" rx="7" fill="url(#pat-I)"/><rect x="22" y="66" width="122" height="14" rx="7" fill="url(#pat-S)"/><rect x="22" y="85" width="98" height="14" rx="7" fill="url(#pat-C)"/><path d="M70 116h30v10h14v5H56v-5h14z" fill="#0B4F66"/></svg><div><h3>即時測驗統計表</h3><p>全班各型的人數和比例，有人送出就自動更新，可以直接投影。</p></div></li>
     <li><svg viewBox="0 0 170 134" aria-hidden="true"><rect x="8" y="10" width="154" height="116" rx="8" fill="#fff"/><path d="M8 18a8 8 0 0 1 8-8h138a8 8 0 0 1 8 8v18H8z" fill="#2F7A4D"/><g fill="#fff"><rect x="18" y="20" width="22" height="6" rx="3"/><rect x="56" y="20" width="26" height="6" rx="3"/><rect x="92" y="20" width="26" height="6" rx="3"/><rect x="128" y="20" width="24" height="6" rx="3"/></g><path d="M8 58h154M8 80h154M8 102h154M48 36v90M86 36v90M124 36v90" stroke="#CBD3D8" stroke-width="2"/><rect x="18" y="43" width="18" height="8" rx="4" fill="#B9C1C8"/><rect x="55" y="43" width="22" height="8" rx="4" fill="#D66A14"/><rect x="94" y="43" width="14" height="8" rx="4" fill="#B9C1C8"/><rect x="132" y="43" width="24" height="8" rx="4" fill="#B9C1C8"/><rect x="18" y="65" width="18" height="8" rx="4" fill="#B9C1C8"/><rect x="55" y="65" width="22" height="8" rx="4" fill="#11968A"/><rect x="94" y="65" width="20" height="8" rx="4" fill="#B9C1C8"/><rect x="132" y="65" width="16" height="8" rx="4" fill="#B9C1C8"/><rect x="18" y="87" width="18" height="8" rx="4" fill="#B9C1C8"/><rect x="55" y="87" width="22" height="8" rx="4" fill="#5E9A47"/><rect x="94" y="87" width="24" height="8" rx="4" fill="#B9C1C8"/><rect x="132" y="87" width="18" height="8" rx="4" fill="#B9C1C8"/><rect x="18" y="109" width="18" height="8" rx="4" fill="#B9C1C8"/><rect x="55" y="109" width="22" height="8" rx="4" fill="#6576DC"/><rect x="94" y="109" width="16" height="8" rx="4" fill="#B9C1C8"/><rect x="132" y="109" width="22" height="8" rx="4" fill="#B9C1C8"/></svg><div><h3>學員施測 Excel 資料</h3><p>每一份作答的內容和結果都整理好，課後拿來做紀錄，不含姓名。</p></div></li>
     <li><span class="pdf" aria-hidden="true"><img src="brand/trainers-guide-2.webp" width="662" height="936" loading="lazy" alt=""><img src="brand/trainers-guide-1.webp" width="662" height="936" loading="lazy" alt=""></span><div><h3>11 種類型 PDF 解析</h3><p>每一型的特質、盲點和溝通方式，備課和回答提問都用得上。</p></div></li>
   </ul>
@@ -326,9 +315,9 @@ img{display:block;max-width:100%;height:auto}
 <section class="sec" id="trial"><div class="in">
   <h2><span class="keep">免費試用，</span><span class="keep">三個步驟就能開班</span></h2>
   <ol class="steps">
-    <li style="--c:var(--t-d)"><h3>寫信告訴我們</h3><p>附上課程日期和大概人數就可以。</p></li>
+    <li style="--c:var(--t-d)"><h3>填表申請</h3><p>在這一頁留下聯絡方式和課程時間。</p></li>
     <li style="--c:var(--t-i)"><h3>收到你的班級</h3><p>我們建好班級，寄給你作答連結、QR code、講師專用的統計網址，還有解析 PDF。</p></li>
-    <li style="--c:var(--t-s)"><h3>上課用，課後回信</h3><p>告訴我們哪裡好用、哪裡卡住，還缺什麼你才會想在下一堂課繼續用。</p></li>
+    <li style="--c:var(--t-s)"><h3>上課用，課後給回饋</h3><p>告訴我們哪裡好用、哪裡卡住，還缺什麼你才會想在下一堂課繼續用。</p></li>
   </ol>
   <div class="say"><h3>願意的話，也留一句推薦</h3><p>要不要公開、怎麼署名，都由你決定。</p></div>
 </div></section>
@@ -349,18 +338,23 @@ img{display:block;max-width:100%;height:auto}
 <section class="sec end" id="contact"><div class="in ask">
   <div>
     <h2>申請免費試用</h2>
-    <p class="lead">照這封信的格式填好寄出就可以。</p>
-    <a class="mailto" id="mail" href="mailto:hello@lumineerlab.com">hello@lumineerlab.com</a>
-    <div class="btns"><a class="btn" id="open" href="mailto:hello@lumineerlab.com">用信箱寫信</a><button type="button" class="btn line" id="copy">複製信箱和內容</button></div>
-    <p class="said" id="said" role="status"></p>
+    <p class="lead">留下資料，我們會用 Email 跟你確認課程時間，再把班級連結寄給你。</p>
+    <ul class="ticks"><li>試用免費</li><li>課程時間還沒定也可以填</li></ul>
   </div>
-  <pre class="letter" id="letter">你好，我想免費試用 DISC 班級測驗。
-
-我的姓名／單位：
-課程日期：
-大概人數：
-學員對象（例如大學生、企業員工）：
-想了解的事：</pre>
+  <div class="sheet">
+    <form id="trial-form" novalidate>
+      <div class="f"><label for="t-name">姓名或稱呼</label><input id="t-name" name="name" autocomplete="name" maxlength="60" required aria-describedby="t-name-err"><p class="err" id="t-name-err"></p></div>
+      <div class="f"><label for="t-email">Email</label><input id="t-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required aria-describedby="t-email-err"><p class="err" id="t-email-err"></p></div>
+      <div class="f wide"><label for="t-org">學校、公司或單位 <small>選填</small></label><input id="t-org" name="org" autocomplete="organization" maxlength="80" aria-describedby="t-org-err"><p class="err" id="t-org-err"></p></div>
+      <div class="f"><label for="t-when">課程時間 <small>選填</small></label><input id="t-when" name="when" placeholder="例如 3 月中" maxlength="60" aria-describedby="t-when-err"><p class="err" id="t-when-err"></p></div>
+      <div class="f"><label for="t-size">大概人數 <small>選填</small></label><select id="t-size" name="size"><option value="">還不確定</option><option value="1-30">30 人以內</option><option value="31-60">31–60 人</option><option value="61-200">61–200 人</option><option value="200+">超過 200 人</option></select></div>
+      <div class="f wide"><label for="t-message">想先讓我們知道的事 <small>選填</small></label><textarea id="t-message" name="message" rows="3" placeholder="例如學員是大學生、想看哪個功能" maxlength="500" aria-describedby="t-message-err"></textarea><p class="err" id="t-message-err"></p></div>
+      <div class="wide"><div id="t-bot"></div><button class="btn" id="t-send" type="submit">送出申請</button>
+        <p class="msg" id="t-msg" role="alert"></p>
+        <p class="use">這些資料只用來回覆申請、安排試用和詢問使用心得。想查詢或刪除，請看<a href="privacy.html">隱私說明</a>。</p></div>
+    </form>
+    <div id="trial-done" tabindex="-1" hidden><h3>收到你的申請了</h3><p>我們會回信到 <b id="t-sent-to"></b>，跟你確認課程時間。沒收到的話，請看一下垃圾郵件匣。</p></div>
+  </div>
 </div>
 <svg class="crowd" viewBox="0 0 1680 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g><use href="#p1" x="-70" y="24" width="138" height="187" fill="url(#pat-C)"/><use href="#p0" x="66" y="24" width="138" height="187" fill="url(#pat-C)"/><use href="#p3" x="202" y="24" width="138" height="187" fill="url(#pat-I)"/><use href="#p2" x="338" y="24" width="138" height="187" fill="url(#pat-S)"/><use href="#p1" x="474" y="24" width="138" height="187" fill="url(#pat-I)"/><use href="#p0" x="610" y="24" width="138" height="187" fill="url(#pat-D)"/><use href="#p3" x="746" y="24" width="138" height="187" fill="url(#pat-D)"/><use href="#p2" x="882" y="24" width="138" height="187" fill="url(#pat-S)"/><use href="#p1" x="1018" y="24" width="138" height="187" fill="url(#pat-I)"/><use href="#p0" x="1154" y="24" width="138" height="187" fill="url(#pat-C)"/><use href="#p3" x="1290" y="24" width="138" height="187" fill="url(#pat-I)"/><use href="#p2" x="1426" y="24" width="138" height="187" fill="url(#pat-S)"/><use href="#p1" x="1562" y="24" width="138" height="187" fill="url(#pat-C)"/><rect x="0" y="0" width="1680" height="240" fill="#083A4C" opacity=".0"/></g><g><use href="#p2" x="-30" y="66" width="190" height="258" fill="url(#pat-I)"/><use href="#p1" x="146" y="66" width="190" height="258" fill="url(#pat-S)"/><use href="#arm" x="304" y="92" width="62" height="115" fill="url(#pat-S)"/><use href="#p0" x="322" y="66" width="190" height="258" fill="url(#pat-C)"/><use href="#p3" x="498" y="66" width="190" height="258" fill="url(#pat-D)"/><use href="#p2" x="674" y="66" width="190" height="258" fill="url(#pat-I)"/><use href="#arm" x="832" y="92" width="62" height="115" fill="url(#pat-I)"/><use href="#p1" x="850" y="66" width="190" height="258" fill="url(#pat-S)"/><use href="#p0" x="1026" y="66" width="190" height="258" fill="url(#pat-I)"/><use href="#arm" x="1184" y="92" width="62" height="115" fill="url(#pat-I)"/><use href="#p3" x="1202" y="66" width="190" height="258" fill="url(#pat-C)"/><use href="#p2" x="1378" y="66" width="190" height="258" fill="url(#pat-D)"/><use href="#arm" x="1536" y="92" width="62" height="115" fill="url(#pat-D)"/><use href="#p1" x="1554" y="66" width="190" height="258" fill="url(#pat-S)"/></g></svg>
 </section>
@@ -384,7 +378,7 @@ img{display:block;max-width:100%;height:auto}
   }
 
   /* 第一屏的示範：36 位學員陸續作答完，長條跟著變。最後的數字和上面 HTML 相同 */
-  var ORDER = 'ISDICISCIDSIICSIDXISCIDSICISDICSXDCS'.split(''), timer = null;
+  var ORDER = 'SCISDCSICSISCDSXCISCSIDSCISCDSICXSDI'.split(''), timer = null;
   function show(n){
     paint($('rows'), KEYS.map(function(k){ return ORDER.slice(0, n).filter(function(x){ return x === k; }).length; }), n);
     $('done').textContent = n;
@@ -398,9 +392,9 @@ img{display:block;max-width:100%;height:auto}
 
   /* 換一班看看：人數依序是老虎、孔雀、無尾熊、貓頭鷹、變色龍（虛構） */
   var CLASSES = [
-    {name:'業務團隊', c:[9,12,4,3,2], see:'老虎和孔雀多，動得快，細節比較容易沒人顧到。', q:'「上次案子趕著送出去，最後是誰發現漏了東西？」'},
-    {name:'工程團隊', c:[3,2,8,9,2], see:'貓頭鷹和無尾熊多，做事仔細，有疑慮時不一定會說出口。', q:'「你上次覺得不對勁卻沒說，那時在想什麼？」'},
-    {name:'大學課堂', c:[8,12,10,7,3], see:'四種動物都有，很適合把不同類型的人分到同一組。', q:'「同一份報告，你們每個人會先從哪一步開始？」'}
+    {name:'業務團隊', c:[4,8,10,6,2], see:'無尾熊最多，孔雀也不少，氣氛好，但有不同意見時不一定會說出口。', q:'「朋友問晚餐吃什麼，你說『都可以』的時候，心裡其實有想吃的嗎？」'},
+    {name:'工程團隊', c:[3,2,7,10,2], see:'貓頭鷹最多，習慣先查清楚再決定，動手之前需要多一點時間。', q:'「買一台吹風機，你會看幾篇評價才下單？」'},
+    {name:'大學課堂', c:[6,9,13,9,3], see:'無尾熊最多，四種動物也都有，很適合把不同類型的人分到同一組。', q:'「一群朋友出去玩，你會排行程、炒氣氛、顧大家，還是管預算？」'}
   ];
   var tabs = [].slice.call($('tabs').children);
   tabs.forEach(function(b, i){ b.addEventListener('click', function(){
@@ -409,20 +403,10 @@ img{display:block;max-width:100%;height:auto}
     $('d-name').textContent = k.name; $('d-n').textContent = n; $('d-see').textContent = k.see; $('d-q').textContent = k.q;
     paint($('d-rows'), k.c, n);
   }); });
-
-  /* 申請試用：帶好主旨和內容；沒有設定信箱程式的人可以複製 */
-  var ADDR = 'hello@lumineerlab.com', SUBJ = '申請免費試用 DISC 班級測驗', body = document.getElementById('letter').textContent, said = document.getElementById('said');
-  var href = 'mailto:' + ADDR + '?subject=' + encodeURIComponent(SUBJ) + '&body=' + encodeURIComponent(body.replace(/\n/g, '\r\n'));
-  function track(how){ if (window.gtag) gtag('event', 'generate_lead', {method: how}); }
-  ['mail','open'].forEach(function(id){ var a = document.getElementById(id); a.href = href; a.addEventListener('click', function(){ track('email'); }); });
-  document.getElementById('copy').addEventListener('click', function(){
-    var text = '收件人：' + ADDR + '\n主旨：' + SUBJ + '\n\n' + body;
-    function fail(){ said.textContent = '這個瀏覽器不能自動複製，請直接選取信箱和內容。'; }
-    if (!(navigator.clipboard && navigator.clipboard.writeText)) return fail();
-    navigator.clipboard.writeText(text).then(function(){ said.textContent = '已複製，貼到你的信箱就可以寄出。'; track('email'); }, fail);
-  });
 })();
 </script>
+<script src="js/config.js"></script>
+<script src="js/trial.js"></script>
 <script src="js/article-bar.js"></script>
 </body>
 </html>
