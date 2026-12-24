@@ -43,3 +43,10 @@ dialog.menu::backdrop{background:rgba(20,22,26,.45)}
 }
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.18);z-index:60;margin:0}
 .toast:empty{display:none}
+
+/* 手機和觸控：封面小字不小於 12px；目錄和頁尾連結的可點高度到 44px，頁尾版面高度不變 */
+@container (max-width:560px){.banner .bn-lab{font-size:12px}}
+.outline a{min-height:44px}
+.site-footer a{padding-block:11px}
+.site-footer .lab-link{margin-block:-11px}
+@media (max-width:480px){.site-footer a{white-space:nowrap}.site-footer .lab-link{display:flex;justify-content:center;width:max-content;max-width:100%;margin:0 auto -11px}.site-footer span:has(+.lab-link){display:none}}
