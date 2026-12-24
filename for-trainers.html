@@ -19,189 +19,289 @@
 <script>try{const t=localStorage.getItem('disc-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@700;800&family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="brand/tokens.css">
 <style>
+:root{--deep:#0B4F66;--deeper:#083A4C;--gold:#F3C24F;--t-d:#FBE3CF;--t-i:#CFEDE8;--t-s:#DDEED5;--t-c:#DFE4FB;--round:"Chiron GoRound TC","Huninn","Noto Sans TC","PingFang TC",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--t-d:#3B2412;--t-i:#0E3834;--t-s:#22341B;--t-c:#252B4E}}
+:root[data-theme="dark"]{--t-d:#3B2412;--t-i:#0E3834;--t-s:#22341B;--t-c:#252B4E}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:17px;line-height:1.8;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:var(--font-round);font-weight:400;line-height:1.35;margin:0;text-wrap:balance}
-h2{font-size:clamp(26px,3.4vw,38px)}
-h3{font-size:clamp(20px,2.2vw,24px)}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:20px}
+body{margin:0;background:var(--surface);color:var(--ink);font-family:var(--font-sans);font-size:17px;line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:var(--round);font-weight:800;line-height:1.3;margin:0;text-wrap:balance}
+h2{font-size:clamp(29px,4vw,46px)}
+h3{font-size:clamp(20px,2vw,24px)}
 p{margin:0}
 a{color:inherit;text-underline-offset:4px}
 img{display:block;max-width:100%;height:auto}
 .keep{display:inline-block}
-.in{width:100%;max-width:1160px;margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
-:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:4px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:8px 24px;border:1.5px solid var(--btn);border-radius:12px;background:var(--btn);color:var(--btn-ink);font:inherit;font-weight:500;line-height:1.4;text-decoration:none;cursor:pointer}
-.btn.line{background:none;color:var(--ink)}
+.in{width:100%;max-width:1200px;margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
+.sec{padding-block:clamp(64px,8vw,112px)}
+.lead{margin-top:14px;font-size:clamp(17px,1.5vw,19px);color:var(--muted);max-width:36em}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:8px 28px;border:2px solid var(--gold);border-radius:28px;background:var(--gold);color:#1F2329;font:700 17px/1.4 var(--font-sans);text-decoration:none;cursor:pointer}
+.btn:hover{background:#FFD36B;border-color:#FFD36B}
+.btn.line{background:none;border-color:currentColor;color:inherit}
+.btn.line:hover{background:rgba(127,127,127,.14)}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 
-/* 頂欄（跟文章頁共用 article-bar.css，只把寬度放寬到和這頁一樣） */
-.site-bar{background:var(--surface);border-bottom:1px solid var(--line)}
-.bar-in{margin-inline:auto;min-height:60px;display:flex;align-items:center}
+/* 頂欄（跟文章頁共用 article-bar.css） */
+.site-bar{background:var(--surface)}
+.bar-in{margin-inline:auto;min-height:68px;display:flex;align-items:center}
 .bar-brand{display:flex;align-items:center;gap:10px;min-height:44px;font-family:var(--font-round);font-size:18px;color:var(--ink);text-decoration:none}
-.bar-brand img{width:28px;height:28px}
+.bar-brand img{width:30px;height:30px}
+.bar-nav{display:none;margin-left:auto;gap:28px;align-items:center;font-size:16px}
+.bar-nav a{text-decoration:none;padding:10px 0}
+.bar-nav a:hover{text-decoration:underline}
+@media (min-width:900px){.bar-nav{display:flex}}
+@media (max-width:899px){.site-bar .bar-actions{margin-left:auto!important}}
 
-/* 第一屏：關了燈的教室，投影幕亮著。深淺色模式都用同一組顏色 */
-.room{background:#1F2329;color:#fff}
-.room .in{display:grid;gap:36px;padding-block:clamp(36px,6vw,76px)}
-.room h1{font-size:clamp(36px,5vw,58px);line-height:1.25}
-.room .lead{margin:18px 0 28px;font-size:clamp(17px,1.6vw,19px);color:#D5D9DF;max-width:26em}
-.room .btn{background:#fff;border-color:#fff;color:#1F2329}
-.room .btn.line{background:none;border-color:#7D8590;color:#fff}
-.screen{--ink:#1F2329;--muted:#5B6068;--sunk:#E3E5E8;background:#F7F8F9;color:var(--ink);border-radius:6px;padding:clamp(16px,2.4vw,28px);box-shadow:0 0 90px rgba(224,234,255,.22)}
-.s-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
-.s-top b{font-family:var(--font-round);font-weight:400;font-size:clamp(17px,1.8vw,21px)}
+/* 第一屏：教室。深淺色模式都用同一組顏色 */
+.room{position:relative;background:linear-gradient(var(--deep),#0D5C74 65%,var(--deeper) 65.1%);color:#fff;overflow:hidden}
+.room .in{position:relative;z-index:1;display:grid;gap:36px;padding-top:clamp(40px,5vw,72px)}
+.room h1{font-size:clamp(39px,5vw,64px);line-height:1.2}
+.room .lead{margin:18px 0 28px;color:#DCEBF0;max-width:25em}
+.ticks{display:flex;flex-wrap:wrap;gap:4px 22px;margin:20px 0 0;padding:0;list-style:none;font-size:15px;color:#DCEBF0}
+.ticks li::before{content:"";display:inline-block;width:12px;height:6px;margin-right:8px;border:solid var(--gold);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translate(2px,-3px)}
+.stage{position:relative}
+.screen{--ink:#1F2329;--muted:#5B6068;--sunk:#E6EAEE;position:relative;background:#fff;color:var(--ink);border-radius:10px;padding:clamp(16px,2vw,26px);box-shadow:0 0 0 8px #083A4C,0 0 100px rgba(214,240,250,.35)}
+.s-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.s-top b{font-family:var(--round);font-weight:700;font-size:clamp(17px,1.7vw,21px)}
 .s-top span{font-size:15px;color:var(--muted);white-space:nowrap}
-.s-top strong{font-size:clamp(28px,3vw,38px);line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:4px}
-.row{display:grid;grid-template-columns:5.6em minmax(0,1fr) 3em;align-items:center;gap:12px;margin-top:9px}
-.row>span:first-child{font-family:var(--font-round);font-size:clamp(16px,1.6vw,19px);white-space:nowrap}
-.track{height:clamp(28px,3.2vw,38px);border-radius:8px;background:var(--sunk);overflow:hidden}
-.fill{display:block;height:100%;border-radius:8px;overflow:hidden;transition:width .45s ease-out}
+.s-top strong{font-family:var(--round);font-size:clamp(30px,3.2vw,42px);line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:5px}
+.row{display:grid;grid-template-columns:5.4em minmax(0,1fr) 2.8em;align-items:center;gap:12px;margin-top:9px}
+.row>span:first-child{font-weight:500;white-space:nowrap}
+.track{height:clamp(28px,2.9vw,36px);border-radius:18px;background:var(--sunk);overflow:hidden}
+.fill{display:block;height:100%;border-radius:18px;overflow:hidden;transition:width .45s ease-out}
 .fill svg{display:block;width:100%;height:100%}
 .row b{text-align:right;font-size:18px;font-variant-numeric:tabular-nums}
-.seats{display:grid;grid-template-columns:repeat(18,1fr);gap:8px clamp(4px,.8vw,10px);margin:22px 0 0}
-.seats i{aspect-ratio:1;border-radius:50%;background:#3A4049;transition:background .3s}
-.seats i.on{background:#fff}
-.cap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;margin-top:12px;font-size:14px;color:#B9BFC8}
-.cap button{min-height:44px;padding:0;border:0;background:none;color:#fff;font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-@media (min-width:940px){.room .in{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,5vw,72px);align-items:center}}
+.trainer{display:none}
+.crowd{position:relative;z-index:2;display:block;width:100%;height:clamp(150px,17vw,236px);margin-top:clamp(-70px,-4vw,-10px);pointer-events:none}
+.cap{position:relative;z-index:3;background:var(--deeper);color:#C4DAE2;font-size:14px}
+.room .cap .in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:4px}
+.cap button{min-height:44px;padding:0;border:0;background:none;color:#fff;font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px;cursor:pointer;white-space:nowrap}
+@media (min-width:980px){
+  .room .in{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
+  .stage{padding-left:132px}
+  .room .words{padding-top:0}
+  .trainer{display:block;position:absolute;left:0;top:70px;width:158px;height:auto}
+  .crowd{margin-top:-14px}
+}
+@media (max-width:979px){.crowd{margin-top:22px}}
 
-.sec{padding-block:clamp(56px,7vw,96px)}
-.sec.white{background:var(--surface);border-block:1px solid var(--line)}
-.sub{margin-top:12px;color:var(--muted);max-width:38em}
+/* 痛點對照 */
+.swap{margin:44px 0 0;padding:0;list-style:none;display:grid;gap:14px}
+.swap li{display:grid;gap:0;border-radius:20px;overflow:hidden}
+.swap .was{padding:20px 24px;background:var(--bg);color:var(--muted)}
+.swap .now{position:relative;padding:20px 24px 20px 84px;background:var(--c);font-weight:700;font-size:18px;line-height:1.6;display:flex;align-items:center}
+.swap .now svg{position:absolute;left:22px;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%}
+.swap-h{display:none}
+@media (min-width:760px){.swap li{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.swap .was{display:flex;align-items:center;padding-block:26px}.swap-h{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);margin:40px 0 -30px;font-weight:700}.swap-h span{padding-inline:24px}}
 
-/* 一堂課的先後順序 */
-.steps{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:32px}
-.steps li{border-top:3px solid var(--ink);padding-top:16px}
+/* 換一班看看 */
+.try{background:var(--t-i)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 20px}
+.tabs button{min-height:48px;padding:6px 22px;border:2px solid var(--ink);border-radius:24px;background:none;color:var(--ink);font:700 16px/1.4 var(--font-sans);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
+.demo{display:grid;gap:20px}
+.demo .screen{box-shadow:0 0 0 8px var(--deep)}
+.talk{display:flex;flex-direction:column;justify-content:center;gap:22px;padding:clamp(24px,3vw,40px);border-radius:20px;background:var(--deep);color:#fff}
+.talk small{display:block;margin-bottom:6px;font-size:15px;color:#BFDCE6}
+.talk .q{font-family:var(--round);font-weight:700;font-size:clamp(22px,2.4vw,30px);line-height:1.5}
+.note{margin-top:20px;font-size:14px;color:var(--muted)}
+@media (min-width:880px){.demo{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px}}
+
+/* 學員帶走的三樣東西 */
+.take{display:grid;gap:20px;margin-top:44px}
+.take article{display:flex;flex-direction:column;border-radius:28px;background:var(--c);overflow:hidden}
+.take .tx{padding:30px 28px 26px}
+.take p{margin-top:8px}
+.phone{width:min(78%,290px);height:380px;margin:auto auto 0;overflow:hidden;border:8px solid #10181E;border-bottom:0;border-radius:34px 34px 0 0;background:#F1F2F4}
+@media (min-width:860px){.take{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* 備課資料 */
+.prep{background:var(--t-d)}
+.prep .in{display:grid;gap:48px;align-items:center}
+.fan{position:relative;height:clamp(330px,44vw,500px)}
+.fan img{position:absolute;top:4%;height:88%;width:auto;border-radius:6px;box-shadow:0 14px 40px rgba(58,28,7,.24)}
+.fan img:first-child{left:6%;transform:rotate(-5deg);z-index:1}
+.fan img:last-child{right:4%;top:9%;transform:rotate(4deg)}
+.list{margin:22px 0 0;padding:0;list-style:none}
+.list li{position:relative;padding:12px 0 12px 34px;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.list li::before{content:"";position:absolute;left:4px;top:21px;width:14px;height:7px;border:solid currentColor;border-width:0 0 3px 3px;transform:rotate(-45deg)}
+@media (min-width:880px){.prep .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px}}
+
+/* 可信度 */
+.trust{background:var(--deep);color:#fff}
+.nums{display:grid;gap:28px;margin:44px 0 0}
+.nums div{border-top:4px solid var(--gold);padding-top:14px}
+.nums dt{font-size:16px;color:#DCEBF0}
+.nums dd{margin:0;font-family:var(--round);font-weight:800;font-size:clamp(48px,6vw,76px);line-height:1.15}
+.nums dd small{font-size:.36em;margin-left:6px}
+.nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.facts{display:grid;gap:28px;margin-top:52px}
+.facts p{margin-top:8px;color:#DCEBF0}
+@media (min-width:760px){.nums,.facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}}
+
+/* 免費試用三步驟 */
+.steps{list-style:none;margin:44px 0 0;padding:0;display:grid;gap:32px;counter-reset:n}
+.steps li{counter-increment:n}
+.steps li::before{content:counter(n);display:grid;place-items:center;width:60px;height:60px;margin-bottom:16px;border-radius:50%;background:var(--c);font:800 28px/1 var(--round)}
 .steps p{margin-top:8px}
-@media (min-width:800px){.steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}}
-.used{margin-top:36px;color:var(--muted)}
-
-/* 三種畫面 */
-.show{display:grid;gap:28px;align-items:center}
-.show+.show{margin-top:clamp(56px,8vw,104px)}
-.show ul{margin:18px 0 0;padding-left:1.2em}
-.show li{margin-top:8px}
-.show .sub{max-width:32em}
-.phone{width:min(100%,340px);height:clamp(440px,52vw,560px);margin-inline:auto;overflow:hidden;border:9px solid #1F2329;border-radius:36px;background:#F1F2F4;box-shadow:0 0 0 1px var(--line)}
-.wide{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#F1F2F4}
-figure{margin:0}
-figcaption{margin-top:12px;font-size:14px;color:var(--muted);text-align:center}
-@media (min-width:800px){.show{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,88px)}.show.flip figure{order:2}.show.big{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
-
-/* 免費試用：左邊是拿到什麼，右邊是請對方回饋什麼 */
-.deal{display:grid;gap:36px;margin-top:36px}
-.deal>div{border-top:3px solid var(--ink);padding-top:16px}
-.deal ul{margin:12px 0 0;padding-left:1.2em}
-.deal li{margin-top:8px}
-@media (min-width:800px){.deal{grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,72px)}}
+@media (min-width:800px){.steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}}
+.say{margin-top:44px;padding:clamp(24px,3vw,36px);border-radius:20px;background:var(--bg);display:grid;gap:8px 48px}
+@media (min-width:800px){.say{grid-template-columns:auto minmax(0,1fr);align-items:center}}
 
 /* 常見問題 */
-.faq{margin-top:28px;border-top:1px solid var(--line)}
+.ask-q{background:var(--bg)}
+.faq{margin-top:32px;border-top:2px solid var(--ink)}
 .faq details{border-bottom:1px solid var(--line)}
-.faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:14px 0;cursor:pointer;list-style:none;font-size:18px;font-weight:500;line-height:1.5}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;padding:14px 0;cursor:pointer;list-style:none;font-size:18px;font-weight:700;line-height:1.5}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"";flex:none;width:10px;height:10px;margin-right:4px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.faq summary::after{content:"";flex:none;width:10px;height:10px;margin-right:4px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 .faq [open] summary::after{transform:rotate(-135deg)}
-.faq p{padding:0 32px 22px 0;max-width:44em}
-@media (min-width:940px){.qa{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px}.faq{margin-top:0}}
+.faq p{padding:0 32px 24px 0;max-width:44em}
+@media (min-width:940px){.qa{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:56px}.faq{margin-top:0}}
 
 /* 申請試用 */
-.ask{display:grid;gap:32px}
-.mailto{display:inline-block;margin:20px 0 24px;font-size:clamp(20px,2.6vw,28px);font-weight:700;overflow-wrap:anywhere}
-.letter{margin:0;padding:clamp(20px,3vw,32px);background:var(--surface);border:1px solid var(--line);border-radius:6px;font:inherit;line-height:2;white-space:pre-wrap}
-.said{min-height:1.8em;margin-top:12px;color:var(--muted);font-size:15px}
+.end{background:linear-gradient(var(--deep),#0D5C74);color:#fff;padding-bottom:0}
+.ask{display:grid;gap:36px}
+.end .lead{color:#DCEBF0}
+.mailto{display:inline-block;margin:22px 0;font-family:var(--round);font-size:clamp(22px,3vw,32px);font-weight:700;overflow-wrap:anywhere}
+.letter{margin:0;padding:clamp(22px,3vw,34px);background:#fff;color:#1F2329;border-radius:10px;font:inherit;line-height:2;white-space:pre-wrap;box-shadow:0 18px 50px rgba(0,0,0,.22)}
+.said{min-height:1.8em;margin-top:12px;color:#DCEBF0;font-size:15px}
+.end .crowd{margin-top:40px}
 @media (min-width:860px){.ask{grid-template-columns:1fr 1fr;gap:64px;align-items:center}}
 
-.site-footer{border-top:1px solid var(--line);padding:16px 12px calc(18px + env(safe-area-inset-bottom));text-align:center;color:var(--muted);font-size:13px;line-height:2}
-.site-footer a{text-decoration:none;margin:0 4px}
+.site-footer{background:var(--deeper);color:#C4DAE2;padding:20px 12px calc(22px + env(safe-area-inset-bottom));text-align:center;font-size:14px;line-height:2}
+.site-footer a{text-decoration:none;margin:0 6px}
 .site-footer a:hover{text-decoration:underline}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-@media (prefers-reduced-motion:reduce){.fill,.seats i{transition:none}}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
 </style>
 <link rel="stylesheet" href="brand/article-bar.css">
-<style>.site-bar .bar-in{max-width:calc(1160px - 2*clamp(16px,4vw,40px))}.site-bar{--pad:clamp(16px,4vw,40px)}</style>
+<style>.site-bar{--pad:clamp(16px,4vw,40px)}.site-bar .bar-in{max-width:calc(1200px - 2*var(--pad));gap:24px}.bar-actions{margin-left:0}</style>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <pattern id="pat-D" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(-32) scale(.9)"><rect width="44" height="44" fill="#D66A14"/><path d="M0 9C11 3 24 15 44 7L44 14C25 22 11 10 0 15Z" fill="#3A1C07"/><path d="M0 31C13 26 27 37 44 30L44 35C27 43 13 32 0 37Z" fill="#3A1C07"/></pattern>
   <pattern id="pat-I" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#11968A"/><ellipse cx="10" cy="11" rx="8" ry="10" fill="#0B4F66"/><ellipse cx="10" cy="12" rx="5" ry="6.4" fill="#F3C24F"/><circle cx="10" cy="13" r="2.8" fill="#142A4C"/><ellipse cx="30" cy="31" rx="8" ry="10" fill="#0B4F66"/><ellipse cx="30" cy="32" rx="5" ry="6.4" fill="#F3C24F"/><circle cx="30" cy="33" r="2.8" fill="#142A4C"/></pattern>
   <pattern id="pat-S" width="36" height="36" patternUnits="userSpaceOnUse"><rect width="36" height="36" fill="#5E9A47"/><ellipse cx="9" cy="10" rx="3.6" ry="8.5" transform="rotate(38 9 10)" fill="#3C6B30"/><ellipse cx="27" cy="27" rx="3.6" ry="8.5" transform="rotate(-38 27 27)" fill="#3C6B30"/><circle cx="27" cy="8" r="2.2" fill="#DCEBD3"/><circle cx="9" cy="28" r="2.2" fill="#DCEBD3"/></pattern>
   <pattern id="pat-C" width="20" height="16" patternUnits="userSpaceOnUse"><rect width="20" height="16" fill="#6576DC"/><path d="M0 16A10 10 0 0 1 20 16M-10 8A10 10 0 0 1 10 8M10 8A10 10 0 0 1 30 8" fill="none" stroke="#222A6E" stroke-width="2"/></pattern>
+<pattern id="pat-X" width="24" height="21" patternUnits="userSpaceOnUse"><rect width="24" height="21" fill="#DADDE2"/><circle cx="6" cy="5" r="4.6" fill="#D66A14"/><circle cx="18" cy="5" r="4.6" fill="#11968A"/><circle cx="0" cy="15.5" r="4.6" fill="#5E9A47"/><circle cx="12" cy="15.5" r="4.6" fill="#6576DC"/><circle cx="24" cy="15.5" r="4.6" fill="#5E9A47"/></pattern>
+  <symbol id="p0" viewBox="0 -34 180 244" overflow="visible"><path d="M4 150C4 96 34 80 70 74H110C146 80 176 96 176 150V210H4Z"/><path d="M76 52H104V80C98 88 82 88 76 80Z" fill="#F2C9A5"/><ellipse cx="57" cy="40" rx="6" ry="9" fill="#F2C9A5"/><ellipse cx="123" cy="40" rx="6" ry="9" fill="#F2C9A5"/><path d="M58 38C56 8 72 -6 90 -6S124 8 122 38C120 58 108 66 90 66S60 58 58 38Z" fill="#2A2320"/></symbol><symbol id="p1" viewBox="0 -34 180 244" overflow="visible"><path d="M4 150C4 96 34 80 70 74H110C146 80 176 96 176 150V210H4Z"/><path d="M76 52H104V80C98 88 82 88 76 80Z" fill="#E2AE84"/><path d="M52 40C50 6 70 -8 90 -8S130 6 128 40C130 64 126 82 118 88C100 94 80 94 62 88C54 82 50 64 52 40Z" fill="#4A3226"/></symbol><symbol id="p2" viewBox="0 -34 180 244" overflow="visible"><path d="M4 150C4 96 34 80 70 74H110C146 80 176 96 176 150V210H4Z"/><path d="M76 52H104V80C98 88 82 88 76 80Z" fill="#F6D5B8"/><ellipse cx="57" cy="40" rx="6" ry="9" fill="#F6D5B8"/><ellipse cx="123" cy="40" rx="6" ry="9" fill="#F6D5B8"/><circle cx="90" cy="-14" r="15" fill="#1E2A33"/><path d="M58 36C56 6 72 -6 90 -6S124 6 122 36C120 54 108 62 90 62S60 54 58 36Z" fill="#1E2A33"/></symbol><symbol id="p3" viewBox="0 -34 180 244" overflow="visible"><path d="M4 150C4 96 34 80 70 74H110C146 80 176 96 176 150V210H4Z"/><path d="M76 52H104V80C98 88 82 88 76 80Z" fill="#C98F65"/><ellipse cx="57" cy="40" rx="6" ry="9" fill="#C98F65"/><ellipse cx="123" cy="40" rx="6" ry="9" fill="#C98F65"/><path d="M58 38C56 8 72 -6 90 -6S124 8 122 38C120 58 108 64 90 64S60 58 58 38Z" fill="#33211B"/><path d="M80 28C76 60 78 96 90 118C102 96 104 60 100 28Z" fill="#33211B"/><rect x="79" y="26" width="22" height="7" rx="3.5" fill="#F3C24F"/></symbol><symbol id="arm" viewBox="0 0 70 130" overflow="visible"><path d="M10 130C6 96 10 70 22 48L44 56C36 80 38 104 40 130Z"/><circle cx="34" cy="48" r="13" fill="#E2AE84"/><rect x="18" y="0" width="34" height="56" rx="6" fill="#10181E"/><rect x="21" y="4" width="28" height="48" rx="3" fill="#fff"/><circle cx="35" cy="22" r="8" fill="#F3C24F"/><rect x="26" y="37" width="18" height="4" rx="2" fill="#C9CED6"/></symbol>
 </defs></svg>
-
-<header class="site-bar"><div class="bar-in"><a class="bar-brand" href="./"><img src="brand/logo-mark.svg" alt=""><span>測出你的動物本色</span></a></div></header>
+<header class="site-bar"><div class="bar-in"><a class="bar-brand" href="./"><img src="brand/logo-mark.svg" alt=""><span>測出你的動物本色</span></a>
+<nav class="bar-nav" aria-label="本頁內容"><a href="#demo">看示範</a><a href="#take">學員拿到什麼</a><a href="#trial">試用方式</a><a href="#faq">常見問題</a></nav></div></header>
 
 <main>
 <section class="room"><div class="in">
-  <div>
+  <div class="words">
     <h1><span class="keep">你專心講課，</span><span class="keep">測驗交給我們</span></h1>
-    <p class="lead">給講 DISC 的講師，和開 DISC 課的學校與單位。學員掃 QR code 作答，全班的動物分布直接投影在大螢幕上。</p>
-    <div class="btns"><a class="btn" href="#contact">申請免費試用</a><a class="btn line" href="#trial">看試用方式</a></div>
+    <p class="lead">給 DISC 講師的班級測驗。學員拿手機掃碼作答，全班是哪些動物，當場就投影在你身後的螢幕上。</p>
+    <div class="btns"><a class="btn" href="#contact">申請免費試用</a><a class="btn line" href="#demo">換一班看看</a></div>
+    <ul class="ticks"><li>學員不用註冊</li><li>5–10 分鐘做完</li><li>自動算好結果</li></ul>
   </div>
-  <div>
+  <div class="stage">
+    <svg class="trainer" viewBox="0 0 190 400" aria-hidden="true">
+  <path d="M52 392L58 236H122L130 392H98L91 268L84 392Z" fill="#16323E"/>
+  <path d="M40 250C36 180 40 132 66 122L80 116H104L118 122C142 132 144 180 138 250C110 260 68 260 40 250Z" fill="#F3C24F"/>
+  <path d="M80 116L92 146L104 116Z" fill="#fff"/><path d="M80 116L72 134L90 172L92 146ZM104 116L112 134L94 172L92 146Z" fill="#E0A92B"/>
+  <path d="M120 126C140 128 156 112 176 84L186 92C176 126 154 158 126 164Z" fill="#F3C24F"/><path d="M174 86L182 66C186 60 192 62 190 70L188 94Z" fill="#F2C9A5"/>
+  <path d="M62 128C44 136 36 168 34 206L44 236L60 230L56 206C58 184 64 170 70 160Z" fill="#E9B53D"/><circle cx="50" cy="236" r="11" fill="#F2C9A5"/>
+  <rect x="80" y="92" width="24" height="30" rx="10" fill="#E2AE84"/>
+  <path d="M60 60C60 34 74 22 92 22S124 34 124 60C124 88 110 106 92 106S60 88 60 60Z" fill="#F2C9A5"/>
+  <path d="M56 70C48 30 68 10 94 10C122 10 136 32 128 72C122 60 118 48 112 40C98 52 76 54 64 50C62 56 58 62 56 70Z" fill="#2A2320"/>
+  <circle cx="82" cy="66" r="3.4" fill="#2A2320"/><circle cx="106" cy="66" r="3.4" fill="#2A2320"/><path d="M84 82C90 90 100 90 106 82" fill="none" stroke="#8A3B22" stroke-width="3.2" stroke-linecap="round"/>
+</svg>
     <div class="screen" role="img" aria-label="班級統計表示範：36 人完成作答，D 老虎 6 人、I 孔雀 12 人、S 無尾熊 9 人、C 貓頭鷹 7 人、變色龍 2 人">
       <div class="s-top"><b>示範班級</b><span><strong id="done">36</strong>人完成作答</span></div>
       <div id="rows">
-        <div class="row"><span>D 老虎</span><span class="track"><span class="fill" style="width:17%"><svg><rect width="100%" height="100%" fill="url(#pat-D)"/></svg></span></span><b>17%</b></div>
-        <div class="row"><span>I 孔雀</span><span class="track"><span class="fill" style="width:33%"><svg><rect width="100%" height="100%" fill="url(#pat-I)"/></svg></span></span><b>33%</b></div>
-        <div class="row"><span>S 無尾熊</span><span class="track"><span class="fill" style="width:25%"><svg><rect width="100%" height="100%" fill="url(#pat-S)"/></svg></span></span><b>25%</b></div>
-        <div class="row"><span>C 貓頭鷹</span><span class="track"><span class="fill" style="width:19%"><svg><rect width="100%" height="100%" fill="url(#pat-C)"/></svg></span></span><b>19%</b></div>
-        <div class="row"><span>變色龍</span><span class="track"><span class="fill" style="width:6%;background:#8A909A"></span></span><b>6%</b></div>
+<div class="row"><span>D 老虎</span><span class="track"><span class="fill" style="width:17%"><svg><rect width="100%" height="100%" fill="url(#pat-D)"/></svg></span></span><b>17%</b></div>
+<div class="row"><span>I 孔雀</span><span class="track"><span class="fill" style="width:33%"><svg><rect width="100%" height="100%" fill="url(#pat-I)"/></svg></span></span><b>33%</b></div>
+<div class="row"><span>S 無尾熊</span><span class="track"><span class="fill" style="width:25%"><svg><rect width="100%" height="100%" fill="url(#pat-S)"/></svg></span></span><b>25%</b></div>
+<div class="row"><span>C 貓頭鷹</span><span class="track"><span class="fill" style="width:19%"><svg><rect width="100%" height="100%" fill="url(#pat-C)"/></svg></span></span><b>19%</b></div>
+<div class="row"><span>變色龍</span><span class="track"><span class="fill" style="width:6%"><svg><rect width="100%" height="100%" fill="url(#pat-X)"/></svg></span></span><b>6%</b></div>
       </div>
     </div>
-    <div class="seats" id="seats" aria-hidden="true"></div>
-    <div class="cap"><span>示範用的虛構資料。亮起的圓點是作答完的學員。</span><button type="button" id="replay">重播一次</button></div>
+  </div>
+</div>
+<svg class="crowd" viewBox="0 0 1680 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g><use href="#p1" x="-70" y="24" width="138" height="187" fill="url(#pat-C)"/><use href="#p0" x="66" y="24" width="138" height="187" fill="url(#pat-C)"/><use href="#p3" x="202" y="24" width="138" height="187" fill="url(#pat-I)"/><use href="#p2" x="338" y="24" width="138" height="187" fill="url(#pat-S)"/><use href="#p1" x="474" y="24" width="138" height="187" fill="url(#pat-I)"/><use href="#p0" x="610" y="24" width="138" height="187" fill="url(#pat-D)"/><use href="#p3" x="746" y="24" width="138" height="187" fill="url(#pat-D)"/><use href="#p2" x="882" y="24" width="138" height="187" fill="url(#pat-S)"/><use href="#p1" x="1018" y="24" width="138" height="187" fill="url(#pat-I)"/><use href="#p0" x="1154" y="24" width="138" height="187" fill="url(#pat-C)"/><use href="#p3" x="1290" y="24" width="138" height="187" fill="url(#pat-I)"/><use href="#p2" x="1426" y="24" width="138" height="187" fill="url(#pat-S)"/><use href="#p1" x="1562" y="24" width="138" height="187" fill="url(#pat-C)"/><rect x="0" y="0" width="1680" height="240" fill="#083A4C" opacity=".0"/></g><g><use href="#p2" x="-30" y="66" width="190" height="258" fill="url(#pat-I)"/><use href="#p1" x="146" y="66" width="190" height="258" fill="url(#pat-S)"/><use href="#arm" x="304" y="92" width="62" height="115" fill="url(#pat-S)"/><use href="#p0" x="322" y="66" width="190" height="258" fill="url(#pat-C)"/><use href="#p3" x="498" y="66" width="190" height="258" fill="url(#pat-D)"/><use href="#p2" x="674" y="66" width="190" height="258" fill="url(#pat-I)"/><use href="#arm" x="832" y="92" width="62" height="115" fill="url(#pat-I)"/><use href="#p1" x="850" y="66" width="190" height="258" fill="url(#pat-S)"/><use href="#p0" x="1026" y="66" width="190" height="258" fill="url(#pat-I)"/><use href="#arm" x="1184" y="92" width="62" height="115" fill="url(#pat-I)"/><use href="#p3" x="1202" y="66" width="190" height="258" fill="url(#pat-C)"/><use href="#p2" x="1378" y="66" width="190" height="258" fill="url(#pat-D)"/><use href="#arm" x="1536" y="92" width="62" height="115" fill="url(#pat-D)"/><use href="#p1" x="1554" y="66" width="190" height="258" fill="url(#pat-S)"/></g></svg>
+<div class="cap"><div class="in"><span>示範用的虛構資料</span><button type="button" id="replay">重播作答過程</button></div></div>
+</section>
+
+<section class="sec"><div class="in">
+  <h2><span class="keep">帶一堂 DISC 課，</span><span class="keep">累的常常不是講課</span></h2>
+  <p class="lead">發測驗、催作答、算分、統計。這些事做得再好，學員也看不到，卻少不了。</p>
+  <div class="swap-h" aria-hidden="true"><span>原本要自己處理</span><span>交給我們之後</span></div>
+  <ul class="swap">
+    <li style="--c:var(--t-d)"><span class="was">課前一個一個發測驗，再提醒還沒做的人</span><span class="now"><svg aria-hidden="true"><rect width="44" height="44" fill="url(#pat-D)"/></svg>一個 QR code，到了課堂再掃也來得及</span></li>
+    <li style="--c:var(--t-i)"><span class="was">課堂上等大家算分，再請各型舉手數人頭</span><span class="now"><svg aria-hidden="true"><rect width="44" height="44" fill="url(#pat-I)"/></svg>送出就有結果，全班分布自動更新在螢幕上</span></li>
+    <li style="--c:var(--t-s)"><span class="was">學員看完自己的類型，討論就停了</span><span class="now"><svg aria-hidden="true"><rect width="44" height="44" fill="url(#pat-S)"/></svg>邀請同事回覆，比一比自己和別人眼中的差別</span></li>
+    <li style="--c:var(--t-c)"><span class="was">課後自己把結果打成表格，才能交報告</span><span class="now"><svg aria-hidden="true"><rect width="44" height="44" fill="url(#pat-C)"/></svg>全班作答資料整理成 Excel 給你（不含姓名）</span></li>
+  </ul>
+</div></section>
+
+<section class="sec try" id="demo"><div class="in">
+  <h2><span class="keep">看到全班的組成，</span><span class="keep">就知道怎麼往下帶</span></h2>
+  <div class="tabs" id="tabs" role="group" aria-label="選一個班級"><button type="button" aria-pressed="true">業務團隊</button><button type="button" aria-pressed="false">工程團隊</button><button type="button" aria-pressed="false">大學課堂</button></div>
+  <div class="demo">
+    <div class="screen"><div class="s-top"><b id="d-name">業務團隊</b><span><strong id="d-n">30</strong>人完成作答</span></div>
+      <div id="d-rows">
+<div class="row"><span>D 老虎</span><span class="track"><span class="fill" style="width:30%"><svg><rect width="100%" height="100%" fill="url(#pat-D)"/></svg></span></span><b>30%</b></div>
+<div class="row"><span>I 孔雀</span><span class="track"><span class="fill" style="width:40%"><svg><rect width="100%" height="100%" fill="url(#pat-I)"/></svg></span></span><b>40%</b></div>
+<div class="row"><span>S 無尾熊</span><span class="track"><span class="fill" style="width:13%"><svg><rect width="100%" height="100%" fill="url(#pat-S)"/></svg></span></span><b>13%</b></div>
+<div class="row"><span>C 貓頭鷹</span><span class="track"><span class="fill" style="width:10%"><svg><rect width="100%" height="100%" fill="url(#pat-C)"/></svg></span></span><b>10%</b></div>
+<div class="row"><span>變色龍</span><span class="track"><span class="fill" style="width:7%"><svg><rect width="100%" height="100%" fill="url(#pat-X)"/></svg></span></span><b>7%</b></div>
+      </div></div>
+    <div class="talk" aria-live="polite"><div><small>這一班的樣子</small><p id="d-see">老虎和孔雀多，動得快，細節比較容易沒人顧到。</p></div>
+      <div><small>可以這樣問全班</small><p class="q" id="d-q">「上次案子趕著送出去，最後是誰發現漏了東西？」</p></div></div>
+  </div>
+  <p class="note">班級和人數是虛構的，問題是給你參考的帶法。</p>
+</div></section>
+
+<section class="sec" id="take"><div class="in">
+  <h2><span class="keep">學員帶走的，</span><span class="keep">不只是一個動物名稱</span></h2>
+  <div class="take">
+    <article style="--c:var(--t-d)"><div class="tx"><h3>看懂自己的報告</h3><p>四種傾向的比例、優勢、可能的盲點，還有溝通和職涯的參考建議。</p></div><div class="phone"><img src="brand/trainers-report.webp" width="780" height="1560" loading="lazy" alt="個人報告畫面：D 老虎（支配型）和四種動物的占比"></div></article>
+    <article style="--c:var(--t-s)"><div class="tx"><h3>看見別人眼中的自己</h3><p>朋友或同事花 2–3 分鐘回覆，系統整理出和自評的落差，附上可以問對方的問題。</p></div><div class="phone"><img src="brand/trainers-peer.webp" width="780" height="1560" loading="lazy" alt="他人角度畫面：自評是 D 老虎，大家眼中是 S 無尾熊（虛構資料）"></div></article>
+    <article style="--c:var(--t-c)"><div class="tx"><h3>下課後繼續聊</h3><p>把結果帶去問 ChatGPT、Claude 或 Gemini，聊聊工作和人際，不會帶上名字。</p></div><div class="phone"><img src="brand/trainers-ai.webp" width="780" height="1100" loading="lazy" alt="用 AI 深入探索結果的畫面，可以選 ChatGPT、Claude 或 Gemini"></div></article>
   </div>
 </div></section>
 
-<section class="sec" id="flow"><div class="in">
-  <h2>從開課前到下課後，你只要做一件事：講課</h2>
-  <ol class="steps">
-    <li><h3>課前：告訴我們日期和人數</h3><p>我們幫你建好班級，寄給你三樣東西：學員的作答連結、QR code，還有講師專用的統計網址。</p></li>
-    <li><h3>課堂上：學員掃碼，你投影</h3><p>學員用手機就能作答，不用下載 App，也不用註冊。共 46 題，約 5–10 分鐘。統計表每 10 秒自動更新。</p></li>
-    <li><h3>課後：資料整理好給你</h3><p>你會收到全班作答資料的 Excel（不含姓名）。學員可以把報告存成圖片，也可以再邀請同事或朋友回覆。</p></li>
-  </ol>
-  <p class="used">已經有 3 個班級和活動用過，最大的一場收到 161 份作答。</p>
+<section class="sec prep"><div class="in">
+  <div class="fan"><img src="brand/trainers-guide-1.webp" width="662" height="936" loading="lazy" alt="講師參考版教材封面：11 種結果類型完整解析"><img src="brand/trainers-guide-2.webp" width="662" height="936" loading="lazy" alt="教材內頁：I 孔雀的核心特質、優勢、盲點與溝通方式"></div>
+  <div><h2><span class="keep">備課的資料，</span><span class="keep">也幫你準備好</span></h2>
+    <p class="lead">講師參考版 PDF 收錄 11 種結果類型，學員問到哪一型，你都答得出來。</p>
+    <ul class="list"><li>每一型的核心特質、優勢和可能的盲點</li><li>溝通方式，以及壓力大時的反應</li><li>和其他動物相處的小提醒</li></ul></div>
 </div></section>
 
-<section class="sec white" id="what"><div class="in">
-  <div class="show big">
-    <figure><div class="wide"><img src="brand/trainers-dist.webp" width="1230" height="900" loading="lazy" alt="班級統計表的分數分布圖：四種動物各一列，每個點代表一位學生"></div><figcaption>統計表裡的分數分布，一個點是一位學員（虛構資料）</figcaption></figure>
-    <div><h2>講師：一張表看懂全班</h2>
-      <p class="sub">打開網址就能看，不用登入，也不用自己計分。</p>
-      <ul><li>四種動物和變色龍各有幾人</li><li>11 種完整類型的人數</li><li>四種分數的分布，看出全班是相近還是差很多</li><li>11 種結果類型的解析 PDF，方便你備課</li></ul></div>
+<section class="sec trust"><div class="in">
+  <h2>先把該說的，說清楚</h2>
+  <dl class="nums">
+    <div><dt>最大的一場活動收到的作答</dt><dd>161<small>份</small></dd></div>
+    <div><dt>已經用過的班級和活動</dt><dd>3<small>場</small></dd></div>
+    <div><dt>102 人評「結果像不像你」，滿分 5 分</dt><dd>3.9<small>分</small></dd></div>
+  </dl>
+  <div class="facts">
+    <div><h3>學員資料</h3><p>作答時不收名字、電話和 Email。資料加密傳送，不出售，也不拿來做廣告。</p></div>
+    <div><h3>理論依據</h3><p>依據馬斯頓 1928 年提出的 DISC 理論設計，可以搭配你原本的 DISC 教材。</p></div>
+    <div><h3>使用限制</h3><p>適合自我認識和溝通討論。目前沒有信效度報告，不能用在招募、考核或診斷。</p></div>
   </div>
-  <div class="show flip">
-    <figure><div class="phone"><img src="brand/trainers-report.webp" width="780" height="1560" loading="lazy" alt="個人報告畫面：D 老虎（支配型），下面是四種動物的占比"></div><figcaption>作答完馬上看到的個人報告</figcaption></figure>
-    <div><h2>學員：每個人都有自己的報告</h2>
-      <p class="sub">用台灣慣用的說法寫成，看得懂，也用得上。</p>
-      <ul><li>自己的動物類型和四種傾向的分數</li><li>優勢、可能的盲點，以及溝通和職涯的參考建議</li><li>中文、英文都可以作答</li><li>可以帶著結果和 ChatGPT、Claude 或 Gemini 繼續聊</li></ul></div>
-  </div>
-  <div class="show">
-    <figure><div class="phone"><img src="brand/trainers-peer.webp" width="780" height="1560" loading="lazy" alt="他人角度畫面：自評是 D 老虎，5 位朋友和同事眼中是 S 無尾熊"></div><figcaption>自評和別人眼中的對照（虛構資料）</figcaption></figure>
-    <div><h2><span class="keep">他人互評：</span><span class="keep">多一個「盲點」單元</span></h2>
-      <p class="sub">學員覺得自己是老虎，同事卻覺得他是無尾熊。這個落差，就是課堂上最好聊的題材。</p>
-      <ul><li>學員自己傳連結，邀請同事、同學、家人或老師</li><li>對方花 2–3 分鐘回覆，可以不留名字</li><li>系統整理出自評和他評的落差，並附上可以問對方的問題</li><li>結果屬於學員個人，講師看不到</li></ul></div>
-  </div>
+<!--WHO-->
 </div></section>
 
 <section class="sec" id="trial"><div class="in">
-  <h2>現在免費試用，用完告訴我們感想</h2>
-  <p class="sub">我們想先讓更多講師和學校用過，再依大家的回饋把它做得更好。</p>
-  <div class="deal">
-    <div><h3>你會拿到</h3>
-      <ul><li>專屬的班級連結和 QR code</li><li>即時更新的班級統計表</li><li>每位學員的個人報告和他人互評</li><li>全班作答資料 Excel（不含姓名）</li><li>11 種結果類型的解析 PDF</li></ul></div>
-    <div><h3>課後請回信告訴我們</h3>
-      <ul><li>哪裡好用，學員的反應如何</li><li>哪裡卡住，或是看不懂</li><li>還缺什麼，你才會想在下一堂課繼續用</li></ul>
-      <p class="sub">願意的話，也歡迎寫一句推薦。要不要公開、怎麼署名，都由你決定。</p></div>
-  </div>
+  <h2><span class="keep">現在免費試用，</span><span class="keep">用完告訴我們感想</span></h2>
+  <ol class="steps">
+    <li style="--c:var(--t-d)"><h3>寫信告訴我們</h3><p>附上課程日期和大概人數就可以。</p></li>
+    <li style="--c:var(--t-i)"><h3>收到你的班級</h3><p>我們建好班級，寄給你作答連結、QR code、講師專用的統計網址，還有解析 PDF。</p></li>
+    <li style="--c:var(--t-s)"><h3>上課用，課後回信</h3><p>告訴我們哪裡好用、哪裡卡住，還缺什麼你才會想在下一堂課繼續用。</p></li>
+  </ol>
+  <div class="say"><h3>願意的話，也留一句推薦</h3><p>要不要公開、怎麼署名，都由你決定。</p></div>
 </div></section>
 
-<section class="sec white" id="faq"><div class="in qa">
-  <h2>試用前，<span class="keep">你可能想問</span></h2>
+<section class="sec ask-q" id="faq"><div class="in qa">
+  <h2><span class="keep">試用前，</span><span class="keep">你可能想問</span></h2>
   <div class="faq">
     <details open><summary>真的免費嗎？之後會收費嗎？</summary><p data-todo>現在是試用階段，開班不收費，只請你課後給我們回饋。之後如果開始收費，我們會事先告訴你，不會直接向你收錢。</p></details>
     <details><summary>和網站上的個人測驗有什麼不同？</summary><p>個人測驗任何人都能直接做。班級試用則多了全班一起用的功能：專屬連結、可以投影的統計表，還有課後的全班資料，由我們事先幫你準備好。</p></details>
@@ -213,10 +313,10 @@ figcaption{margin-top:12px;font-size:14px;color:var(--muted);text-align:center}
   </div>
 </div></section>
 
-<section class="sec" id="contact"><div class="in ask">
+<section class="sec end" id="contact"><div class="in ask">
   <div>
-    <h2>告訴我們你的下一堂課</h2>
-    <p class="sub">寫信時附上日期和大概人數就可以。</p>
+    <h2><span class="keep">告訴我們</span><span class="keep">你的下一堂課</span></h2>
+    <p class="lead">照這封信的格式填好寄出就可以。</p>
     <a class="mailto" id="mail" href="mailto:hello@lumineerlab.com">hello@lumineerlab.com</a>
     <div class="btns"><a class="btn" id="open" href="mailto:hello@lumineerlab.com">用信箱寫信</a><button type="button" class="btn line" id="copy">複製信箱和內容</button></div>
     <p class="said" id="said" role="status"></p>
@@ -228,7 +328,9 @@ figcaption{margin-top:12px;font-size:14px;color:var(--muted);text-align:center}
 大概人數：
 學員對象（例如大學生、企業員工）：
 想了解的事：</pre>
-</div></section>
+</div>
+<svg class="crowd" viewBox="0 0 1680 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g><use href="#p1" x="-70" y="24" width="138" height="187" fill="url(#pat-C)"/><use href="#p0" x="66" y="24" width="138" height="187" fill="url(#pat-C)"/><use href="#p3" x="202" y="24" width="138" height="187" fill="url(#pat-I)"/><use href="#p2" x="338" y="24" width="138" height="187" fill="url(#pat-S)"/><use href="#p1" x="474" y="24" width="138" height="187" fill="url(#pat-I)"/><use href="#p0" x="610" y="24" width="138" height="187" fill="url(#pat-D)"/><use href="#p3" x="746" y="24" width="138" height="187" fill="url(#pat-D)"/><use href="#p2" x="882" y="24" width="138" height="187" fill="url(#pat-S)"/><use href="#p1" x="1018" y="24" width="138" height="187" fill="url(#pat-I)"/><use href="#p0" x="1154" y="24" width="138" height="187" fill="url(#pat-C)"/><use href="#p3" x="1290" y="24" width="138" height="187" fill="url(#pat-I)"/><use href="#p2" x="1426" y="24" width="138" height="187" fill="url(#pat-S)"/><use href="#p1" x="1562" y="24" width="138" height="187" fill="url(#pat-C)"/><rect x="0" y="0" width="1680" height="240" fill="#083A4C" opacity=".0"/></g><g><use href="#p2" x="-30" y="66" width="190" height="258" fill="url(#pat-I)"/><use href="#p1" x="146" y="66" width="190" height="258" fill="url(#pat-S)"/><use href="#arm" x="304" y="92" width="62" height="115" fill="url(#pat-S)"/><use href="#p0" x="322" y="66" width="190" height="258" fill="url(#pat-C)"/><use href="#p3" x="498" y="66" width="190" height="258" fill="url(#pat-D)"/><use href="#p2" x="674" y="66" width="190" height="258" fill="url(#pat-I)"/><use href="#arm" x="832" y="92" width="62" height="115" fill="url(#pat-I)"/><use href="#p1" x="850" y="66" width="190" height="258" fill="url(#pat-S)"/><use href="#p0" x="1026" y="66" width="190" height="258" fill="url(#pat-I)"/><use href="#arm" x="1184" y="92" width="62" height="115" fill="url(#pat-I)"/><use href="#p3" x="1202" y="66" width="190" height="258" fill="url(#pat-C)"/><use href="#p2" x="1378" y="66" width="190" height="258" fill="url(#pat-D)"/><use href="#arm" x="1536" y="92" width="62" height="115" fill="url(#pat-D)"/><use href="#p1" x="1554" y="66" width="190" height="258" fill="url(#pat-S)"/></g></svg>
+</section>
 </main>
 
 <footer class="site-footer" aria-label="頁尾連結">
@@ -240,29 +342,40 @@ figcaption{margin-top:12px;font-size:14px;color:var(--muted);text-align:center}
 
 <script>
 (function(){
-  /* 第一屏的示範：36 位學員陸續作答完，長條跟著變。數字和上面 HTML 的最終畫面相同 */
-  var ORDER = 'ISDICISCIDSIICSIDXISCIDSICISDICSXDCS'.split(''), KEYS = ['D','I','S','C','X'];
-  var rows = [].slice.call(document.querySelectorAll('#rows .row')), done = document.getElementById('done'), seats = document.getElementById('seats');
-  seats.innerHTML = ORDER.map(function(){ return '<i class="on"></i>'; }).join('');
-  var dots = seats.children, timer = null;
-  /* 圓點亮起的順序打散，看起來才像真的教室 */
-  var spot = ORDER.map(function(_, i){ return i * 23 % ORDER.length; });
-  function show(n){
-    var c = {D:0,I:0,S:0,C:0,X:0};
-    ORDER.slice(0, n).forEach(function(k){ c[k]++; });
-    KEYS.forEach(function(k, i){
-      var p = n ? Math.round(c[k] / n * 100) : 0;
-      rows[i].querySelector('.fill').style.width = p + '%'; rows[i].querySelector('b').textContent = p + '%';
+  var KEYS = ['D','I','S','C','X'], $ = function(id){ return document.getElementById(id); };
+  function paint(box, c, n){
+    [].forEach.call(box.querySelectorAll('.row'), function(r, i){
+      var p = n ? Math.round(c[i] / n * 100) : 0;
+      r.querySelector('.fill').style.width = p + '%'; r.querySelector('b').textContent = p + '%';
     });
-    done.textContent = n;
-    spot.forEach(function(s, i){ dots[s].className = i < n ? 'on' : ''; });
+  }
+
+  /* 第一屏的示範：36 位學員陸續作答完，長條跟著變。最後的數字和上面 HTML 相同 */
+  var ORDER = 'ISDICISCIDSIICSIDXISCIDSICISDICSXDCS'.split(''), timer = null;
+  function show(n){
+    paint($('rows'), KEYS.map(function(k){ return ORDER.slice(0, n).filter(function(x){ return x === k; }).length; }), n);
+    $('done').textContent = n;
   }
   function play(){
     clearInterval(timer); var n = 0; show(0);
-    timer = setInterval(function(){ show(++n); if (n >= ORDER.length) clearInterval(timer); }, 170);
+    timer = setInterval(function(){ show(++n); if (n >= ORDER.length) clearInterval(timer); }, 150);
   }
-  document.getElementById('replay').addEventListener('click', play);
+  $('replay').addEventListener('click', play);
   if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) play();
+
+  /* 換一班看看：人數依序是老虎、孔雀、無尾熊、貓頭鷹、變色龍（虛構） */
+  var CLASSES = [
+    {name:'業務團隊', c:[9,12,4,3,2], see:'老虎和孔雀多，動得快，細節比較容易沒人顧到。', q:'「上次案子趕著送出去，最後是誰發現漏了東西？」'},
+    {name:'工程團隊', c:[3,2,8,9,2], see:'貓頭鷹和無尾熊多，做事仔細，有疑慮時不一定會說出口。', q:'「你上次覺得不對勁卻沒說，那時在想什麼？」'},
+    {name:'大學課堂', c:[8,12,10,7,3], see:'四種動物都有，很適合把不同類型的人分到同一組。', q:'「同一份報告，你們每個人會先從哪一步開始？」'}
+  ];
+  var tabs = [].slice.call($('tabs').children);
+  tabs.forEach(function(b, i){ b.addEventListener('click', function(){
+    var k = CLASSES[i], n = k.c.reduce(function(a, x){ return a + x; }, 0);
+    tabs.forEach(function(t){ t.setAttribute('aria-pressed', String(t === b)); });
+    $('d-name').textContent = k.name; $('d-n').textContent = n; $('d-see').textContent = k.see; $('d-q').textContent = k.q;
+    paint($('d-rows'), k.c, n);
+  }); });
 
   /* 申請試用：帶好主旨和內容；沒有設定信箱程式的人可以複製 */
   var ADDR = 'hello@lumineerlab.com', SUBJ = '申請免費試用 DISC 班級測驗', body = document.getElementById('letter').textContent, said = document.getElementById('said');
