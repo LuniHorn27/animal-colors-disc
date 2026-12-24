@@ -74,6 +74,7 @@
     bad_name: '班級名稱要 1 到 60 字。',
     bad_time: '請選現在之後的時間。',
     code_taken: '這個代碼用過了，換一個。',
+    test_class: '這是測試班級，不用清掉試做。',
     not_found: '找不到這筆資料。請重新整理頁面。',
     before_open: '關閉時間不能早於這班的開放時間，請選晚一點的時間。',
     class_closed: '這班已關閉或沒有期限，請先改期限。',
@@ -150,7 +151,8 @@
   /* 班級補充資料：建立班級和改班級資料共用 */
   const INFO_KEYS = ['contact', 'audience', 'school', 'department', 'use_date', 'note'];
   const emptyInfo = () => Object.fromEntries(INFO_KEYS.map((k) => [k, '']));
-  const infoPayload = (o) => Object.fromEntries(INFO_KEYS.map((k) => [k, String(o[k] || '').trim()]));
+  const infoPayload = (o) => Object.assign(
+    Object.fromEntries(INFO_KEYS.map((k) => [k, String(o[k] || '').trim()])), { shared_device: !!o.shared_device });
   function useWarn(id, useDate, closeDate) {
     return h('p', { class: 'warn', id, role: 'status', hidden: !(useDate && closeDate && useDate > closeDate) },
       '使用日期晚於開放期限，到時候連結已經關閉，記得把期限改晚一點。');
@@ -180,6 +182,15 @@
         h('label', { htmlFor: prefix + '-note' }, '備註'),
         h('textarea', Object.assign({ id: prefix + '-note', fk: prefix + '-note', class: 'input', rows: 3, maxLength: 500 }, bind('note')))),
     ];
+  }
+  /* 統計表怎麼算人數：平常同一台裝置只算最後一次；電腦教室輪流用同一台時要每份都算 */
+  function sharedField(o, prefix) {
+    const id = prefix + '-shared';
+    return h('div', { class: 'check' },
+      h('input', { type: 'checkbox', id, fk: id, checked: !!o.shared_device, 'aria-describedby': id + '-hint', onchange: (e) => { o.shared_device = e.target.checked; } }),
+      h('div', null,
+        h('label', { htmlFor: id }, '學員會共用電腦作答'),
+        h('p', { class: 'hint', id: id + '-hint' }, '沒勾時，同一台裝置重做只算最後一次。勾了以後，每一份作答都算一個人。')));
   }
   function clearErr(id) {
     const e = root.querySelector(`[data-err="${id}"]`);
@@ -323,6 +334,7 @@
           syncUseWarn('new-use-warn', c.use_date, c.date);
         },
       }), c.err.date, '當天 23:59 關閉。學生連結和統計表用同一個期限。'),
+      sharedField(c, 'new'),
       infoFields(c, 'new', () => c.date),
       status(c.fail, 'err'),
       h('div', { class: 'btn-row' },
@@ -341,7 +353,7 @@
       const closes = toTs(c.date, '23:59'), info = infoPayload(c), now = new Date().toISOString();
       const item = {
         id: r.id, code: r.code, name: c.name.trim(), opens_at: now, closes_at: closes, created_at: now, is_test: false,
-        stats_expires_at: closes, stats_token: r.token, people: 0, responses: 0, today: 0, last_at: null,
+        stats_expires_at: closes, stats_token: r.token, people: 0, responses: 0, tryouts: 0, today: 0, last_at: null, shared_device: !!c.shared_device,
       };
       for (const k of INFO_KEYS) item[k] = info[k] || null;
       S.classes.unshift(item);
@@ -413,6 +425,7 @@
         h('dt', null, '連結代碼'), h('dd', null, c.code),
         h('dt', null, '開放到'), h('dd', null, c.closes_at ? fmt(c.closes_at) : '不限期'),
         statsDiff ? [h('dt', null, '統計表到'), h('dd', null, fmt(c.stats_expires_at))] : null,
+        c.shared_device ? [h('dt', null, '算人數'), h('dd', null, '共用電腦，每份作答算一人')] : null,
         h('dt', null, '最後作答'), h('dd', null, c.last_at ? fmt(c.last_at) : '還沒有人作答'),
         c.note ? [h('dt', null, '備註'), h('dd', { class: 'pre' }, c.note)] : null),
       st === 'closed' ? h('p', { class: 'warn' }, '這班已關閉，連結打不開。要再使用請先改期限。') : null,
@@ -431,13 +444,46 @@
         btn(u.exporting ? '正在匯出…' : '匯出 Excel', () => exportOne(c), '', { fk: `export-${c.id}`, disabled: u.exporting }),
         panelBtn('deadline', '改期限', () => initDeadline(c)),
         panelBtn('info', '改班級資料', () => initInfo(c)),
-        panelBtn('regen', c.stats_expires_at ? '重新產生統計表連結' : '產生統計表連結')),
+        panelBtn('regen', c.stats_expires_at ? '重新產生統計表連結' : '產生統計表連結'),
+        canClear(c) ? panelBtn('tryout', '清掉課前試做') : null),
+      c.tryouts ? h('div', { class: 'note-row' },
+        h('p', { class: 'note' }, `有 ${c.tryouts} 份課前試做，沒有算進統計表。`),
+        btn(u.restoring ? '正在復原…' : '復原', () => markTryouts(c, false), 'quiet', { fk: `restore-${c.id}`, disabled: u.busy || u.restoring, 'aria-label': `復原「${c.name}」的 ${c.tryouts} 份試做` })) : null,
       !c.stats_token ? h('p', { class: 'note' }, '要先有統計表連結，才能複製罐頭訊息。') : null,
       status(u.msg), status(u.err, 'err'),
       u.panel === 'qr' ? qrPanel(c, u) : null,
       u.panel === 'deadline' ? deadlinePanel(c, u) : null,
       u.panel === 'info' ? infoPanel(c, u) : null,
-      u.panel === 'regen' ? regenPanel(c, u) : null);
+      u.panel === 'regen' ? regenPanel(c, u) : null,
+      u.panel === 'tryout' ? tryoutPanel(c, u) : null);
+  }
+
+  /* 清掉課前試做：把目前的作答標成試做，統計表不算；不刪除，可以復原。
+     tryouts 是 undefined 代表資料庫還沒升級（v24），不顯示按鈕 */
+  const countedResponses = (c) => Number(c.responses || 0) - Number(c.tryouts || 0);
+  const canClear = (c) => c.tryouts !== undefined && !c.is_test && c.code.toLowerCase() !== 'test' && countedResponses(c) > 0;
+  function tryoutPanel(c, u) {
+    if (!canClear(c)) return null;
+    const n = countedResponses(c);
+    return h('div', { class: 'panel' },
+      h('p', { class: 'warn' }, `目前的 ${n} 份作答都會當成試做，統計表從 0 人重新開始。請在正式上課前按，上課後按會把學員的作答也清掉。`),
+      h('p', { class: 'note' }, '作答不會刪除，Excel 裡還看得到，按錯可以復原。'),
+      h('div', { class: 'btn-row' },
+        btn(u.busy ? '正在清掉…' : `清掉這 ${n} 份`, () => markTryouts(c, true), 'primary', { fk: `tryout-go-${c.id}`, disabled: u.busy }),
+        btn('取消', () => { u.panel = null; draw(`tryout-${c.id}`); }, 'quiet', { disabled: u.busy })));
+  }
+  async function markTryouts(c, on) {
+    const u = uiOf(c.id), flag = on ? 'busy' : 'restoring';
+    u[flag] = true; u.err = ''; u.msg = ''; draw();
+    try {
+      const n = await rpc('admin_mark_tryouts', { p_class_id: c.id, p_on: on });
+      u.panel = null; u[flag] = false;
+      u.msg = on ? `已清掉課前試做，目前共 ${n} 份不算進統計表。` : '已復原，所有作答都會算進統計表。';
+      await loadClasses(); // 人數由資料庫重新算
+    } catch (e) {
+      if (e.handled) return;
+      u[flag] = false; u.err = errText(e); draw();
+    }
   }
 
   /* QR code */
@@ -528,7 +574,7 @@
   /* 改班級資料 */
   function initInfo(c) {
     const u = uiOf(c.id);
-    u.info = Object.assign(emptyInfo(), { name: c.name, nameErr: '' });
+    u.info = Object.assign(emptyInfo(), { name: c.name, nameErr: '', shared_device: !!c.shared_device });
     for (const k of INFO_KEYS) u.info[k] = c[k] || '';
   }
   function infoPanel(c, u) {
@@ -539,6 +585,7 @@
         value: o.name, maxLength: 60, autocomplete: 'off',
         oninput: (e) => { o.name = e.target.value; if (o.nameErr) { o.nameErr = ''; clearErr(p + '-name'); } },
       }, o.nameErr),
+      sharedField(o, p),
       infoFields(o, p, closeDate),
       h('div', { class: 'btn-row' },
         h('button', { type: 'submit', class: 'btn primary', fk: `info-save-${c.id}`, disabled: u.busy }, u.busy ? '正在儲存…' : '儲存班級資料'),
@@ -554,9 +601,12 @@
       await rpc('admin_update_class', { p_class_id: c.id, p_name: name, p_info: info });
       c.name = name;
       for (const k of INFO_KEYS) c[k] = info[k] || null;
+      const recount = !!c.shared_device !== info.shared_device; // 算人數的方式變了，使用人數要重新讀
+      c.shared_device = info.shared_device;
       u.panel = null; u.busy = false;
       u.msg = '已更新班級資料。';
       draw(`info-${c.id}`);
+      if (recount) loadClasses();
     } catch (e) {
       if (e.handled) return;
       u.busy = false; u.err = errText(e); draw();

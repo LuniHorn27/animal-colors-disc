@@ -78,22 +78,24 @@
 
   function classNotes(data, now) {
     const rows = data.rows, n = rows.length;
-    const people = new Set(rows.map((r) => r.sid || `no-${r.no}`)).size;
+    // 同一個人：有學生資料看學生，沒有就看裝置代碼（dev），都沒有就每份各算一人
+    const who = (r) => r.sid || (r.dev ? `dev-${r.dev}` : null);
+    const people = new Set(rows.map((r) => who(r) || `no-${r.no}`)).size;
     const stamp = taipeiParts(now);
     const close = data.closes_at ? taipeiParts(new Date(data.closes_at)) : null;
     const tests = rows.filter((r) => r.is_test).length;
     const none = rows.filter((r) => r.kind === 'none').map((r) => r.no);
     const groups = new Map();
-    for (const r of rows) if (r.sid) { if (!groups.has(r.sid)) groups.set(r.sid, []); groups.get(r.sid).push(r); }
+    for (const r of rows) { const k = who(r); if (k) { if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); } }
     const dup = [...groups.values()].filter((g) => g.length > 1);
     return {
       資料來源: `Supabase 資料庫 responses 表，班級代碼 ${data.code}（${data.name}），${stamp.date} 匯出，共 ${n} 份作答（${people} 位學生）。名字、Email 來自學生表（students）。${close ? `這個班的開放時間到 ${close.date} ${close.time}，` : ''}匯出後如果還有人作答，不會出現在這份檔案裡。`,
       測試資料: tests
-        ? `這份有 ${tests} 筆標記為測試資料，在「測試資料」欄是「是」。可能還有人用假名試做，分析時請自行決定是否排除。`
+        ? `這份有 ${tests} 筆標記為測試資料（測試班級，或在後台清掉的課前試做），在「測試資料」欄是「是」。可能還有人用假名試做，分析時請自行決定是否排除。`
         : '這份沒有標記為測試資料的作答。可能還有人用假名試做，分析時請自行決定是否排除。',
       '類型「無法判定」': none.length ? `共 ${none.length} 筆，系統沒有判出類型：流水號 ${none.join('、')}。` : '這份沒有。',
       重複作答: dup.length
-        ? `${dup.map((g) => `${g[0].name}（${g.map((x) => x.no).join('、')}）`).join('、')}作答超過一次，每次都保留，所以 ${n} 份作答是 ${people} 位學生。`
+        ? `${dup.map((g) => `${g[0].name || '同一台裝置'}（${g.map((x) => x.no).join('、')}）`).join('、')}作答超過一次，每次都保留，所以 ${n} 份作答是 ${people} 位學生。`
         : '這份沒有。',
     };
   }
