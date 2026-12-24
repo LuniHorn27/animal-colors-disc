@@ -67,13 +67,6 @@ section h2{font-size:clamp(24px,2.4vw,32px);margin-bottom:6px}
 .lgroup:first-child{margin-top:0}
 .lgroup b{color:var(--ink);font-weight:500;font-size:18px}
 
-/* 分數分布：每位學生一個點 */
-.dist svg{display:block;width:100%;height:auto;overflow:visible}
-.dist text{font-family:var(--font-sans);fill:var(--muted);font-size:16px}
-.dist .tname{font-family:var(--font-round);fill:var(--ink);font-size:20px}
-.notes{margin:16px 0 0;padding-left:1.2em;color:var(--muted);font-size:16px}
-.notes li+li{margin-top:4px}
-
 .empty,.msg{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card);padding:24px;font-size:17px}
 .msg{background:var(--warn-bg);color:var(--warn-ink);border:0}
 /* 作答品質：預設收起來，老師自己點開才看得到，投影時不會直接給全班看 */
@@ -123,16 +116,6 @@ section h2{font-size:clamp(24px,2.4vw,32px);margin-bottom:6px}
     <h2 id="h-labels">完整類型</h2>
     <p class="sub">和學生結果頁上的 11 種類型相同。</p>
     <div class="labels" id="labels"></div>
-  </section>
-
-  <section id="sec-dist" class="dist" hidden aria-labelledby="h-dist">
-    <h2 id="h-dist">分數分布</h2>
-    <p class="sub">一個點是一位學生，不顯示名字。</p>
-    <div id="dist"></div>
-    <ul class="notes">
-      <li>分數代表行為上的偏好，不是能力高低，不適合拿來比較或排名。</li>
-      <li>點越集中，代表全班在這種動物上越接近；點越分散，代表班上差異越大。</li>
-    </ul>
   </section>
 
   <section id="sec-gender" hidden aria-labelledby="h-gender">
@@ -235,35 +218,6 @@ function renderLabels(l){
   }).join('');
 }
 
-/* 點狀分布：同一個位置的點往上下錯開，不重疊。
-   依畫面實際寬度畫圖，手機上文字才不會被縮得太小 */
-let lastScores = null;
-function renderDist(scores){
-  lastScores = scores;
-  const W = Math.max(300, Math.round($('#dist').clientWidth || 760));
-  const left = W < 500 ? 104 : 128, right = 12, rowH = 92, top = 8, R = W < 500 ? 4.5 : 5.5;
-  const X = v => left + v / 100 * (W - left - right);
-  const H = top + rowH * 4 + 26;
-  let out = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="四種動物的分數分布，一個點是一位學生">`;
-  [0, 50, 100].forEach(v => {
-    out += `<line x1="${X(v)}" x2="${X(v)}" y1="${top}" y2="${top + rowH * 4}" stroke="var(--line)" stroke-width="1"/>`;
-    out += `<text x="${X(v)}" y="${top + rowH * 4 + 20}" text-anchor="middle">${v}</text>`;
-  });
-  TYPES.forEach((t, row) => {
-    const cy = top + rowH * row + rowH / 2;
-    out += `<text class="tname" x="0" y="${cy + 6}">${LBL(t)}</text>`;
-    const used = {};
-    (scores[t] || []).forEach(v => {
-      const bin = Math.round(X(v) / (R * 2.2));
-      const k = used[bin] = (used[bin] || 0) + 1;
-      const off = (k % 2 ? 1 : -1) * Math.floor(k / 2) * (R * 2.1);
-      if (Math.abs(off) > rowH / 2 - R) return;
-      out += `<circle cx="${X(v).toFixed(1)}" cy="${(cy + off).toFixed(1)}" r="${R}" fill="${COLOR[t]}" fill-opacity=".8"/>`;
-    });
-  });
-  $('#dist').innerHTML = out + '</svg>';
-}
-
 function setStatus(kind, text){
   const s = $('#status');
   s.className = 'status' + (kind ? ' ' + kind : '');
@@ -273,7 +227,7 @@ const clock = () => new Date().toLocaleTimeString('zh-TW', {hour:'2-digit', minu
 
 function showMessage(text){
   $('#msg').textContent = text; $('#msg').hidden = false;
-  ['#count','#quality','#empty','#sec-gender','#sec-animals','#sec-labels','#sec-dist','#foot'].forEach(s => $(s).hidden = true);
+  ['#count','#quality','#empty','#sec-gender','#sec-animals','#sec-labels','#foot'].forEach(s => $(s).hidden = true);
 }
 
 let timer = null, failures = 0, stopped = false;
@@ -304,11 +258,11 @@ async function load(){
     $('#quality-text').textContent = d.flagged ? `有 ${d.flagged} 人的結果可能不太準（作答太快，或檢查題沒有照指示選），仍然算在上面的統計裡。畫面上不會顯示是誰。` : '';
     const has = d.total > 0;
     $('#empty').hidden = has;
-    ['#sec-animals','#sec-labels','#sec-dist'].forEach(s => $(s).hidden = !has);
+    ['#sec-animals','#sec-labels'].forEach(s => $(s).hidden = !has);
     const g = d.gender || {}, hasGender = has && !!(g['生理男'] || g['生理女']);  // 現在的測驗不問性別，沒有人填就整塊不顯示
     $('#sec-gender').hidden = !hasGender;
     if (hasGender) renderGender(g);
-    if (has){ renderAnimals(d.animals); renderLabels(d.labels); renderDist(d.scores); }
+    if (has){ renderAnimals(d.animals); renderLabels(d.labels); }
     setStatus('', `自動更新中，最後更新 ${clock()}`);
   } catch (e) {
     failures++;
@@ -319,8 +273,6 @@ function schedule(){
   clearInterval(timer);
   if (!document.hidden && !stopped) timer = setInterval(load, REFRESH_MS);
 }
-let resizeT = null;
-window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { if (lastScores) renderDist(lastScores); }, 150); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); schedule(); });
 
 if (!CFG.supabaseUrl || !/^([0-9a-f]{48}|[0-9a-hjkmnp-tv-z]{16})$/.test(TOKEN)){
