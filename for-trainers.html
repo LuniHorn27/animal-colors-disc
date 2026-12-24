@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<meta charset="utf-8">
+<!-- Google Analytics：G-ZZ2BHFW61R 是測驗的資源；G-75LKMDLJWP 是「尋光引路實驗室」資源（整個 lumineerlab.com）。後台、老師統計頁、轉址頁不放 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZZ2BHFW61R"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZZ2BHFW61R');gtag('config','G-75LKMDLJWP');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DISC 團體測驗：講師上課用，現場投影全班分布｜測出你的動物本色</title>
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://lumineerlab.com/animal-colors-disc/for-trainers">
+<meta name="description" content="給講 DISC 的講師和開 DISC 課的學校：學員掃 QR code 作答，全班的動物分布直接投影在大螢幕上。含個人報告、他人互評、班級統計表，按班收費，60 人以內一場 NT$3,000。">
+<meta property="og:url" content="https://lumineerlab.com/animal-colors-disc/for-trainers">
+<meta property="og:type" content="website">
+<meta property="og:title" content="你專心講課，測驗交給我們｜DISC 班級測驗">
+<meta property="og:description" content="學員掃 QR code 作答，全班的動物分布直接投影在大螢幕上。按班收費，60 人以內一場 NT$3,000。">
+<meta property="og:image" content="https://lumineerlab.com/animal-colors-disc/brand/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"DISC 班級測驗","serviceType":"DISC 行為風格測驗（班級使用）","areaServed":"TW","url":"https://lumineerlab.com/animal-colors-disc/for-trainers","provider":{"@type":"Organization","name":"尋光引路實驗室 LumineerLab","url":"https://lumineerlab.com/","email":"hello@lumineerlab.com"},"offers":[{"@type":"Offer","name":"單場班級（60 人以內）","price":"3000","priceCurrency":"TWD"},{"@type":"Offer","name":"講師年約（一年 10 場）","price":"18000","priceCurrency":"TWD"}]}</script>
+<script>try{const t=localStorage.getItem('disc-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="brand/tokens.css">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:17px;line-height:1.8;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--font-round);font-weight:400;line-height:1.35;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,38px)}
+h3{font-size:clamp(20px,2.2vw,24px)}
+p{margin:0}
+a{color:inherit;text-underline-offset:4px}
+img{display:block;max-width:100%;height:auto}
+.keep{display:inline-block}
+.in{width:100%;max-width:1160px;margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:8px 24px;border:1.5px solid var(--btn);border-radius:12px;background:var(--btn);color:var(--btn-ink);font:inherit;font-weight:500;line-height:1.4;text-decoration:none;cursor:pointer}
+.btn.line{background:none;color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+
+/* 頂欄（跟文章頁共用 article-bar.css，只把寬度放寬到和這頁一樣） */
+.site-bar{background:var(--surface);border-bottom:1px solid var(--line)}
+.bar-in{margin-inline:auto;min-height:60px;display:flex;align-items:center}
+.bar-brand{display:flex;align-items:center;gap:10px;min-height:44px;font-family:var(--font-round);font-size:18px;color:var(--ink);text-decoration:none}
+.bar-brand img{width:28px;height:28px}
+
+/* 第一屏：關了燈的教室，投影幕亮著。深淺色模式都用同一組顏色 */
+.room{background:#1F2329;color:#fff}
+.room .in{display:grid;gap:36px;padding-block:clamp(36px,6vw,76px)}
+.room h1{font-size:clamp(36px,5vw,58px);line-height:1.25}
+.room .lead{margin:18px 0 28px;font-size:clamp(17px,1.6vw,19px);color:#D5D9DF;max-width:26em}
+.room .btn{background:#fff;border-color:#fff;color:#1F2329}
+.room .btn.line{background:none;border-color:#7D8590;color:#fff}
+.screen{--ink:#1F2329;--muted:#5B6068;--sunk:#E3E5E8;background:#F7F8F9;color:var(--ink);border-radius:6px;padding:clamp(16px,2.4vw,28px);box-shadow:0 0 90px rgba(224,234,255,.22)}
+.s-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+.s-top b{font-family:var(--font-round);font-weight:400;font-size:clamp(17px,1.8vw,21px)}
+.s-top span{font-size:15px;color:var(--muted);white-space:nowrap}
+.s-top strong{font-size:clamp(28px,3vw,38px);line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:4px}
+.row{display:grid;grid-template-columns:5.6em minmax(0,1fr) 3em;align-items:center;gap:12px;margin-top:9px}
+.row>span:first-child{font-family:var(--font-round);font-size:clamp(16px,1.6vw,19px);white-space:nowrap}
+.track{height:clamp(28px,3.2vw,38px);border-radius:8px;background:var(--sunk);overflow:hidden}
+.fill{display:block;height:100%;border-radius:8px;overflow:hidden;transition:width .45s ease-out}
+.fill svg{display:block;width:100%;height:100%}
+.row b{text-align:right;font-size:18px;font-variant-numeric:tabular-nums}
+.seats{display:grid;grid-template-columns:repeat(18,1fr);gap:8px clamp(4px,.8vw,10px);margin:22px 0 0}
+.seats i{aspect-ratio:1;border-radius:50%;background:#3A4049;transition:background .3s}
+.seats i.on{background:#fff}
+.cap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;margin-top:12px;font-size:14px;color:#B9BFC8}
+.cap button{min-height:44px;padding:0;border:0;background:none;color:#fff;font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media (min-width:940px){.room .in{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,5vw,72px);align-items:center}}
+
+.sec{padding-block:clamp(56px,7vw,96px)}
+.sec.white{background:var(--surface);border-block:1px solid var(--line)}
+.sub{margin-top:12px;color:var(--muted);max-width:38em}
+
+/* 一堂課的先後順序 */
+.steps{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:32px}
+.steps li{border-top:3px solid var(--ink);padding-top:16px}
+.steps p{margin-top:8px}
+@media (min-width:800px){.steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}}
+.used{margin-top:36px;color:var(--muted)}
+
+/* 三種畫面 */
+.show{display:grid;gap:28px;align-items:center}
+.show+.show{margin-top:clamp(56px,8vw,104px)}
+.show ul{margin:18px 0 0;padding-left:1.2em}
+.show li{margin-top:8px}
+.show .sub{max-width:32em}
+.phone{width:min(100%,340px);height:clamp(440px,52vw,560px);margin-inline:auto;overflow:hidden;border:9px solid #1F2329;border-radius:36px;background:#F1F2F4;box-shadow:0 0 0 1px var(--line)}
+.wide{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#F1F2F4}
+figure{margin:0}
+figcaption{margin-top:12px;font-size:14px;color:var(--muted);text-align:center}
+@media (min-width:800px){.show{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,88px)}.show.flip figure{order:2}.show.big{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+
+/* 收費 */
+.prices{margin:36px 0 0;border-top:3px solid var(--ink)}
+.price{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
+.price dt{font-family:var(--font-round);font-size:clamp(19px,2vw,23px)}
+.price dd{margin:0}
+.price .n{font-size:clamp(24px,3.2vw,38px);font-weight:700;line-height:1.2;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.price .d{grid-column:1/-1;color:var(--muted)}
+@media (min-width:800px){.price{grid-template-columns:15em minmax(0,1fr) auto}.price .d{grid-column:2;grid-row:1}.price .n{grid-column:3}}
+.incl{margin-top:36px}
+.incl ul{margin:14px 0 0;padding-left:1.2em;display:grid;gap:8px 40px}
+@media (min-width:700px){.incl ul{grid-template-columns:1fr 1fr}}
+
+/* 常見問題 */
+.faq{margin-top:28px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:14px 0;cursor:pointer;list-style:none;font-size:18px;font-weight:500;line-height:1.5}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:10px;height:10px;margin-right:4px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.faq [open] summary::after{transform:rotate(-135deg)}
+.faq p{padding:0 32px 22px 0;max-width:44em}
+@media (min-width:940px){.qa{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px}.faq{margin-top:0}}
+
+/* 洽詢 */
+.ask{display:grid;gap:32px}
+.mailto{display:inline-block;margin:20px 0 24px;font-size:clamp(20px,2.6vw,28px);font-weight:700;overflow-wrap:anywhere}
+.letter{margin:0;padding:clamp(20px,3vw,32px);background:var(--surface);border:1px solid var(--line);border-radius:6px;font:inherit;line-height:2;white-space:pre-wrap}
+.said{min-height:1.8em;margin-top:12px;color:var(--muted);font-size:15px}
+@media (min-width:860px){.ask{grid-template-columns:1fr 1fr;gap:64px;align-items:center}}
+
+.site-footer{border-top:1px solid var(--line);padding:16px 12px calc(18px + env(safe-area-inset-bottom));text-align:center;color:var(--muted);font-size:13px;line-height:2}
+.site-footer a{text-decoration:none;margin:0 4px}
+.site-footer a:hover{text-decoration:underline}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){.fill,.seats i{transition:none}}
+</style>
+<link rel="stylesheet" href="brand/article-bar.css">
+<style>.site-bar .bar-in{max-width:calc(1160px - 2*clamp(16px,4vw,40px))}.site-bar{--pad:clamp(16px,4vw,40px)}</style>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <pattern id="pat-D" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(-32) scale(.9)"><rect width="44" height="44" fill="#D66A14"/><path d="M0 9C11 3 24 15 44 7L44 14C25 22 11 10 0 15Z" fill="#3A1C07"/><path d="M0 31C13 26 27 37 44 30L44 35C27 43 13 32 0 37Z" fill="#3A1C07"/></pattern>
+  <pattern id="pat-I" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#11968A"/><ellipse cx="10" cy="11" rx="8" ry="10" fill="#0B4F66"/><ellipse cx="10" cy="12" rx="5" ry="6.4" fill="#F3C24F"/><circle cx="10" cy="13" r="2.8" fill="#142A4C"/><ellipse cx="30" cy="31" rx="8" ry="10" fill="#0B4F66"/><ellipse cx="30" cy="32" rx="5" ry="6.4" fill="#F3C24F"/><circle cx="30" cy="33" r="2.8" fill="#142A4C"/></pattern>
+  <pattern id="pat-S" width="36" height="36" patternUnits="userSpaceOnUse"><rect width="36" height="36" fill="#5E9A47"/><ellipse cx="9" cy="10" rx="3.6" ry="8.5" transform="rotate(38 9 10)" fill="#3C6B30"/><ellipse cx="27" cy="27" rx="3.6" ry="8.5" transform="rotate(-38 27 27)" fill="#3C6B30"/><circle cx="27" cy="8" r="2.2" fill="#DCEBD3"/><circle cx="9" cy="28" r="2.2" fill="#DCEBD3"/></pattern>
+  <pattern id="pat-C" width="20" height="16" patternUnits="userSpaceOnUse"><rect width="20" height="16" fill="#6576DC"/><path d="M0 16A10 10 0 0 1 20 16M-10 8A10 10 0 0 1 10 8M10 8A10 10 0 0 1 30 8" fill="none" stroke="#222A6E" stroke-width="2"/></pattern>
+</defs></svg>
+
+<header class="site-bar"><div class="bar-in"><a class="bar-brand" href="./"><img src="brand/logo-mark.svg" alt=""><span>測出你的動物本色</span></a></div></header>
+
+<main>
+<section class="room"><div class="in">
+  <div>
+    <h1><span class="keep">你專心講課，</span><span class="keep">測驗交給我們</span></h1>
+    <p class="lead">給講 DISC 的講師，和開 DISC 課的學校與單位。學員掃 QR code 作答，全班的動物分布直接投影在大螢幕上。</p>
+    <div class="btns"><a class="btn" href="#contact">洽詢開班</a><a class="btn line" href="#price">看收費方式</a></div>
+  </div>
+  <div>
+    <div class="screen" role="img" aria-label="班級統計表示範：36 人完成作答，D 老虎 6 人、I 孔雀 12 人、S 無尾熊 9 人、C 貓頭鷹 7 人、變色龍 2 人">
+      <div class="s-top"><b>示範班級</b><span><strong id="done">36</strong>人完成作答</span></div>
+      <div id="rows">
+        <div class="row"><span>D 老虎</span><span class="track"><span class="fill" style="width:17%"><svg><rect width="100%" height="100%" fill="url(#pat-D)"/></svg></span></span><b>17%</b></div>
+        <div class="row"><span>I 孔雀</span><span class="track"><span class="fill" style="width:33%"><svg><rect width="100%" height="100%" fill="url(#pat-I)"/></svg></span></span><b>33%</b></div>
+        <div class="row"><span>S 無尾熊</span><span class="track"><span class="fill" style="width:25%"><svg><rect width="100%" height="100%" fill="url(#pat-S)"/></svg></span></span><b>25%</b></div>
+        <div class="row"><span>C 貓頭鷹</span><span class="track"><span class="fill" style="width:19%"><svg><rect width="100%" height="100%" fill="url(#pat-C)"/></svg></span></span><b>19%</b></div>
+        <div class="row"><span>變色龍</span><span class="track"><span class="fill" style="width:6%;background:#8A909A"></span></span><b>6%</b></div>
+      </div>
+    </div>
+    <div class="seats" id="seats" aria-hidden="true"></div>
+    <div class="cap"><span>示範用的虛構資料。亮起的圓點是作答完的學員。</span><button type="button" id="replay">重播一次</button></div>
+  </div>
+</div></section>
+
+<section class="sec" id="flow"><div class="in">
+  <h2>從開課前到下課後，你只要做一件事：講課</h2>
+  <ol class="steps">
+    <li><h3>課前：告訴我們日期和人數</h3><p>我們幫你建好班級，寄給你三樣東西：學員的作答連結、QR code，還有講師專用的統計網址。</p></li>
+    <li><h3>課堂上：學員掃碼，你投影</h3><p>學員用手機就能作答，不用下載 App，也不用註冊。共 46 題，約 5–10 分鐘。統計表每 10 秒自動更新。</p></li>
+    <li><h3>課後：資料整理好給你</h3><p>你會收到全班作答資料的 Excel（不含姓名）。學員可以把報告存成圖片，也可以再邀請同事或朋友回覆。</p></li>
+  </ol>
+  <p class="used">已經有 3 個班級和活動用過，最大的一場收到 161 份作答。</p>
+</div></section>
+
+<section class="sec white" id="what"><div class="in">
+  <div class="show big">
+    <figure><div class="wide"><img src="brand/trainers-dist.webp" width="1230" height="900" loading="lazy" alt="班級統計表的分數分布圖：四種動物各一列，每個點代表一位學生"></div><figcaption>統計表裡的分數分布，一個點是一位學員（虛構資料）</figcaption></figure>
+    <div><h2>講師：一張表看懂全班</h2>
+      <p class="sub">打開網址就能看，不用登入，也不用自己計分。</p>
+      <ul><li>四種動物和變色龍各有幾人</li><li>11 種完整類型的人數</li><li>四種分數的分布，看出全班是相近還是差很多</li><li>11 種結果類型的解析 PDF，方便你備課</li></ul></div>
+  </div>
+  <div class="show flip">
+    <figure><div class="phone"><img src="brand/trainers-report.webp" width="780" height="1560" loading="lazy" alt="個人報告畫面：D 老虎（支配型），下面是四種動物的占比"></div><figcaption>作答完馬上看到的個人報告</figcaption></figure>
+    <div><h2>學員：每個人都有自己的報告</h2>
+      <p class="sub">用台灣慣用的說法寫成，看得懂，也用得上。</p>
+      <ul><li>自己的動物類型和四種傾向的分數</li><li>優勢、可能的盲點，以及溝通和職涯的參考建議</li><li>中文、英文都可以作答</li><li>可以帶著結果和 ChatGPT、Claude 或 Gemini 繼續聊</li></ul></div>
+  </div>
+  <div class="show">
+    <figure><div class="phone"><img src="brand/trainers-peer.webp" width="780" height="1560" loading="lazy" alt="他人角度畫面：自評是 D 老虎，5 位朋友和同事眼中是 S 無尾熊"></div><figcaption>自評和別人眼中的對照（虛構資料）</figcaption></figure>
+    <div><h2><span class="keep">他人互評：</span><span class="keep">多一個「盲點」單元</span></h2>
+      <p class="sub">學員覺得自己是老虎，同事卻覺得他是無尾熊。這個落差，就是課堂上最好聊的題材。</p>
+      <ul><li>學員自己傳連結，邀請同事、同學、家人或老師</li><li>對方花 2–3 分鐘回覆，可以不留名字</li><li>系統整理出自評和他評的落差，並附上可以問對方的問題</li><li>結果屬於學員個人，講師看不到</li></ul></div>
+  </div>
+</div></section>
+
+<section class="sec" id="price"><div class="in">
+  <h2>按班收費，不按人頭</h2>
+  <p class="sub">60 人的班一場 NT$3,000，平均每人 50 元。</p>
+  <dl class="prices">
+    <div class="price" data-todo="免費試用還沒確認"><dt>第一班試用</dt><dd class="n">免費</dd><dd class="d">第一次合作，1 班、30 人以內</dd></div>
+    <div class="price"><dt>單場班級</dt><dd class="n">NT$3,000</dd><dd class="d">一場，60 人以內</dd></div>
+    <div class="price" data-todo="價格還沒確認"><dt>大型場次</dt><dd class="n">NT$6,000</dd><dd class="d">一場，61–200 人；超過 200 人請來信討論</dd></div>
+    <div class="price"><dt>講師年約</dt><dd class="n">NT$18,000</dd><dd class="d">一年 10 場，每場 60 人以內，平均一場 NT$1,800</dd></div>
+  </dl>
+  <div class="incl"><h3>每個方案的內容都一樣</h3>
+    <ul><li>專屬的班級連結和 QR code</li><li>即時更新的班級統計表</li><li>每位學員的個人報告</li><li>他人互評</li><li>全班作答資料 Excel（不含姓名）</li><li>11 種結果類型的解析 PDF</li></ul></div>
+</div></section>
+
+<section class="sec white" id="faq"><div class="in qa">
+  <h2>開班前，<span class="keep">你可能想問</span></h2>
+  <div class="faq">
+    <details open><summary>網站上的測驗是免費的，為什麼要付費開班？</summary><p>個人測驗會繼續免費。開班付費買的是全班一起用的功能：專屬連結、可以投影的統計表、課後的全班資料，還有我們幫你把這些事先準備好。</p></details>
+    <details><summary>我看得到每位學員的結果嗎？</summary><p>目前看不到。測驗不收名字，所以統計表和 Excel 都分不出誰是誰。想在課堂上討論個人結果時，可以請學員打開自己的報告，由他們決定要不要分享。</p></details>
+    <details><summary>學員的資料怎麼保護？</summary><p>作答時不收名字、電話和 Email。資料加密傳送，存放在日本東京的主機，我們不會出售，也不會拿來做廣告。完整內容請看<a href="privacy.html">隱私說明</a>。</p></details>
+    <details><summary>可以搭配我自己的 DISC 教材嗎？</summary><p>可以。這份測驗依據馬斯頓 1928 年提出的 DISC 理論設計，分成 D、I、S、C 四種傾向，再用老虎、孔雀、無尾熊、貓頭鷹來代表，方便學員記住。</p></details>
+    <details><summary>有信效度報告嗎？</summary><p>目前沒有可以提供的信效度報告，題目也還在依作答資料調整。它適合用在課堂上的自我認識和溝通討論。</p></details>
+    <details><summary>可以用來招募或考核嗎？</summary><p>不適合。測驗結果描述的是行為傾向，不是能力高低，請不要用來決定錄取、升遷或考績，也不能當作心理或健康的診斷。</p></details>
+  </div>
+</div></section>
+
+<section class="sec" id="contact"><div class="in ask">
+  <div>
+    <h2>告訴我們你的下一堂課</h2>
+    <p class="sub">寫信時附上日期和大概人數就可以。</p>
+    <a class="mailto" id="mail" href="mailto:hello@lumineerlab.com">hello@lumineerlab.com</a>
+    <div class="btns"><a class="btn" id="open" href="mailto:hello@lumineerlab.com">用信箱寫信</a><button type="button" class="btn line" id="copy">複製信箱和內容</button></div>
+    <p class="said" id="said" role="status"></p>
+  </div>
+  <pre class="letter" id="letter">你好，我想洽詢 DISC 班級測驗。
+
+我的姓名／單位：
+課程日期：
+大概人數：
+學員對象（例如大學生、企業員工）：
+想了解的事：</pre>
+</div></section>
+</main>
+
+<footer class="site-footer" aria-label="頁尾連結">
+  <a href="privacy.html">隱私權</a><span aria-hidden="true">｜</span>
+  <a href="./">免費個人測驗</a><span aria-hidden="true">｜</span>
+  <a href="mailto:hello@lumineerlab.com">聯絡我們</a><span aria-hidden="true">｜</span>
+  <a href="/">尋光引路實驗室 LumineerLab</a>
+</footer>
+
+<script>
+(function(){
+  /* 第一屏的示範：36 位學員陸續作答完，長條跟著變。數字和上面 HTML 的最終畫面相同 */
+  var ORDER = 'ISDICISCIDSIICSIDXISCIDSICISDICSXDCS'.split(''), KEYS = ['D','I','S','C','X'];
+  var rows = [].slice.call(document.querySelectorAll('#rows .row')), done = document.getElementById('done'), seats = document.getElementById('seats');
+  seats.innerHTML = ORDER.map(function(){ return '<i class="on"></i>'; }).join('');
+  var dots = seats.children, timer = null;
+  /* 圓點亮起的順序打散，看起來才像真的教室 */
+  var spot = ORDER.map(function(_, i){ return i * 23 % ORDER.length; });
+  function show(n){
+    var c = {D:0,I:0,S:0,C:0,X:0};
+    ORDER.slice(0, n).forEach(function(k){ c[k]++; });
+    KEYS.forEach(function(k, i){
+      var p = n ? Math.round(c[k] / n * 100) : 0;
+      rows[i].querySelector('.fill').style.width = p + '%'; rows[i].querySelector('b').textContent = p + '%';
+    });
+    done.textContent = n;
+    spot.forEach(function(s, i){ dots[s].className = i < n ? 'on' : ''; });
+  }
+  function play(){
+    clearInterval(timer); var n = 0; show(0);
+    timer = setInterval(function(){ show(++n); if (n >= ORDER.length) clearInterval(timer); }, 170);
+  }
+  document.getElementById('replay').addEventListener('click', play);
+  if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) play();
+
+  /* 洽詢：帶好主旨和內容；沒有設定信箱程式的人可以複製 */
+  var ADDR = 'hello@lumineerlab.com', SUBJ = '洽詢 DISC 班級測驗', body = document.getElementById('letter').textContent, said = document.getElementById('said');
+  var href = 'mailto:' + ADDR + '?subject=' + encodeURIComponent(SUBJ) + '&body=' + encodeURIComponent(body.replace(/\n/g, '\r\n'));
+  function track(how){ if (window.gtag) gtag('event', 'generate_lead', {method: how}); }
+  ['mail','open'].forEach(function(id){ var a = document.getElementById(id); a.href = href; a.addEventListener('click', function(){ track('email'); }); });
+  document.getElementById('copy').addEventListener('click', function(){
+    var text = '收件人：' + ADDR + '\n主旨：' + SUBJ + '\n\n' + body;
+    function fail(){ said.textContent = '這個瀏覽器不能自動複製，請直接選取信箱和內容。'; }
+    if (!(navigator.clipboard && navigator.clipboard.writeText)) return fail();
+    navigator.clipboard.writeText(text).then(function(){ said.textContent = '已複製，貼到你的信箱就可以寄出。'; track('email'); }, fail);
+  });
+})();
+</script>
+<script src="js/article-bar.js"></script>
+</body>
+</html>
