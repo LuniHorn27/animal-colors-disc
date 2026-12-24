@@ -444,7 +444,8 @@ const heroH1 = (res, code = false) => `<h1${typesOf(res).length > 1 ? ' class="t
 // 組合型、對角型的類型代號接在上面那行後面，例如「：DI 組合型」
 const heroCode = (res) => { const ts = typesOf(res); return ts.length > 1 ? T(res && res.kind === 'diag' ? 'code.diag' : 'code.blend', { ab: ts.join('') }) : ''; };
 // 對照結果頁提到動物時一律寫成「代號-動物」，例如 S-無尾熊（code 為 true 時）
-const codeName = (t) => `${t}-${ANIMAL[t]}`;
+// 寫法跟著該語言的 title.code，只去掉後面括號裡的類型
+const codeName = (t) => T('title.code', { t, animal: ANIMAL[t], type: '' }).replace(/\s*[（(].*$/, '');
 const ak = (t, code = false) => `<span class="ak ak-${t}">${code ? codeName(t) : ANIMAL[t]}</span>`;
 const akList = (res) => { const ts = typesOf(res); return ts.length ? ts.map((t) => ak(t, true)).join(T('join.names')) : T('cham'); };
 // 本色花色圓：ts 是類型陣列（例如 ['S','C']）；空陣列＝變色龍（四色鱗片）

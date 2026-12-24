@@ -46,7 +46,7 @@ window.PEER_LANG_JA = {
   "cham": "カメレオン",
   "cham.full": "カメレオン（バランス型）",
   "title.one": "{t} {animal}（{type}）",
-  "title.code": "{t}-{animal}（{type}）",
+  "title.code": "{t} {animal}（{type}）",
   "join.title": " ＋ ",
   "join.names": "＋",
   "code.blend": "：{ab} ミックス",

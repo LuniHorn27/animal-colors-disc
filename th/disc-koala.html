@@ -47,7 +47,7 @@ a{color:inherit;text-underline-offset:3px}
 .banner{display:grid;grid-template-columns:1fr 26%;grid-template-rows:1fr auto;gap:12px 4%;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4cqw,36px);margin:12px 0 16px}
 .bn-text{grid-row:1}.bn-brand{display:flex;align-items:center;gap:10px;margin:0 0 clamp(14px,3cqw,28px);font-family:var(--font-round);font-size:clamp(15px,2.6cqw,22px);color:var(--ink)}.bn-brand img{width:clamp(26px,4.4cqw,40px);height:auto}
 .bn-wrap .banner h1{font-family:var(--font-round);font-weight:400;margin:0;color:var(--ink);font-size:clamp(20px,4.25cqw,44px);line-height:1.35;word-break:normal;isolation:isolate}
-.banner h1 mark{position:relative;background:none;color:inherit;padding:0}.banner h1 mark::after{content:"";position:absolute;left:-.06em;right:-.06em;bottom:-.04em;height:.3em;background:#F3C24F;border-radius:999px;z-index:-1}
+.banner h1 mark{display:inline-block;position:relative;background:none;color:inherit;padding:0}.banner h1 mark::after{content:"";position:absolute;left:-.06em;right:-.06em;bottom:-.04em;height:.3em;background:#F3C24F;border-radius:999px;z-index:-1}
 .bn-art{grid-column:2;grid-row:1/3;width:100%;height:auto}
 .bn-lab{grid-row:2;display:flex;align-items:center;gap:8px;margin:0;font-size:13px;color:var(--muted)}.bn-lab svg{width:20px;height:20px;flex:none}
 @container (max-width:560px){.banner{grid-template-columns:1fr;grid-template-rows:auto auto;padding:20px 20px 14px;position:relative;gap:14px;overflow:hidden}.bn-wrap .banner h1{font-size:calc((100cqw - 40px)/11)}.bn-art{position:absolute;right:-70px;bottom:-70px;width:140px;grid-column:auto;grid-row:auto}.bn-text{grid-column:1}.bn-lab{grid-column:1;grid-row:2;justify-self:start;font-size:11px;gap:5px;opacity:.85}.bn-lab svg{width:14px;height:14px}}
@@ -174,15 +174,15 @@ main{max-width:1080px}
     <ul>
         <li><b>พูดช้าลงและให้เวลาคิด</b></li>
         <li><b>อย่าเร่ง และอย่าให้มีการเปลี่ยนแปลงหลายอย่างพร้อมกัน</b></li>
-        <li><b>ถ้าอยากรู้ความในใจ ให้ถามเป็นการส่วนตัวแบบสบาย ๆ</b></li>
-        <li><b>เริ่มจากชื่นชมสิ่งที่พวกเขาทำอยู่เงียบ ๆ</b></li>
+        <li><b>ถ้าอยากรู้ความในใจ ให้ถามเป็นการส่วนตัวแบบสบาย ๆ</b></li>
+        <li><b>เริ่มจากชื่นชมสิ่งที่พวกเขาทำอยู่เงียบ ๆ</b></li>
     </ul>
     <div class="callout"><p><b>เมื่อถูกกดดัน:</b> แบบ S โคอาลาอาจเก็บตัวและเงียบไป ภายนอกตอบตกลงแต่ในใจไม่เห็นด้วย ถ้าความกดดันสะสมนานก็อาจระเบิดออกมาทันที มักเป็นสัญญาณว่าต้องการให้มีคนถามและรับฟัง</p></div>
   </section>
 
   <section class="sec" id="faq">
     <h2>คำถามที่พบบ่อย</h2>
-    <details class="q"><summary><h3>แบบ S โคอาลาไม่มีความเห็นของตัวเองหรือ?</h3></summary><p>ไม่ใช่ แบบ S โคอาลาชอบฟังทุกคนก่อน และมักเก็บความเห็นไว้เพื่อรักษาความสัมพันธ์ ถ้าถามแบบสบาย ๆ ไม่เร่ง พวกเขามักจะเล่าให้ฟัง</p></details>
+    <details class="q"><summary><h3>แบบ S โคอาลาไม่มีความเห็นของตัวเองหรือ?</h3></summary><p>ไม่ใช่ แบบ S โคอาลาชอบฟังทุกคนก่อน และมักเก็บความเห็นไว้เพื่อรักษาความสัมพันธ์ ถ้าถามแบบสบาย ๆ ไม่เร่ง พวกเขามักจะเล่าให้ฟัง</p></details>
     <details class="q"><summary><h3>คนหนึ่งคนเป็นสัตว์ได้แค่ตัวเดียวหรือ?</h3></summary><p>ไม่ใช่ ทุกคนมีแนวโน้มทั้งสี่ และการมีสองแนวโน้มเด่นพร้อมกันก็พบได้บ่อย</p></details>
     <details class="q"><summary><h3>แบบทดสอบสไตล์พฤติกรรม DISC แม่นไหม?</h3></summary><p>แบบทดสอบ DISC อธิบายแนวโน้มพฤติกรรมจากคำตอบของคุณเอง เหมาะสำหรับรู้จักตัวเองและสื่อสารให้ดีขึ้น แต่ไม่ใช่คะแนนความสามารถหรือเครื่องมือวินิจฉัย และผลใช้เพื่ออ้างอิงเท่านั้น</p></details>
   </section>
