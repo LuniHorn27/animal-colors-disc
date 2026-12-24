@@ -499,8 +499,8 @@ window.PEER_LANG_ES = {
     ]
    },
    "CD": {
-    "name": "Búho + Tigre",
-    "code": "Combinación CD",
+    "name": "Tigre + Búho",
+    "code": "Combinación DC",
     "one": "{name} piensa con lógica y decide con firmeza: busca resultados rápidos y también correctos.",
     "core": [
      "{name} tiene a la vez el cuidado del Búho y la decisión del Tigre, y las dos cosas pesan más o menos igual.",

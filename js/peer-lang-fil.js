@@ -499,8 +499,8 @@ window.PEER_LANG_FIL = {
     ]
    },
    "CD": {
-    "name": "Kuwago + Tigre",
-    "code": "CD: Magkahalo",
+    "name": "Tigre + Kuwago",
+    "code": "DC: Magkahalo",
     "one": "Lohikal at desidido si {name}, at layunin niya ang resultang parehong mabilis at tama.",
     "core": [
      "Taglay ni {name} ang pagiging maingat ng Kuwago at ang pagiging desidido ng Tigre, at halos magkasinlakas ang dalawa.",

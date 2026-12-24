@@ -886,8 +886,8 @@ window.DISC_LANG_MS = {
    ]
   },
   "CD": {
-   "name": "Burung Hantu + Harimau",
-   "code": "Gabungan CD",
+   "name": "Harimau + Burung Hantu",
+   "code": "Gabungan DC",
    "one": "Anda logik dan tegas, dan mengejar hasil yang pantas dan betul.",
    "core": [
     "Anda ada ketelitian Burung Hantu dan ketegasan Harimau, dan kedua-duanya hampir sama kuat dalam diri anda.",
@@ -914,7 +914,7 @@ window.DISC_LANG_MS = {
     "Anda lebih suka perbincangan yang berasas dan mencapai kesimpulan, dan kurang sabar dengan mesyuarat tanpa tujuan yang jelas.",
     "Maklum balas anda biasanya sangat khusus, tetapi anda tidak semestinya memikirkan dahulu bagaimana rasanya bagi yang mendengar."
    ],
-   "commTip": "Apabila bercakap dengan jenis Burung Hantu + Harimau, gunakan data dan logik, dan nyatakan masalah serta penyelesaiannya secara terus. Boleh tidak bersetuju, tetapi sediakan alasannya.",
+   "commTip": "Apabila bercakap dengan jenis Harimau + Burung Hantu, gunakan data dan logik, dan nyatakan masalah serta penyelesaiannya secara terus. Boleh tidak bersetuju, tetapi sediakan alasannya.",
    "stress": [
     "Ketika tertekan, anda mungkin menjadi lebih cerewet dan tegas, mengambil semuanya sendiri, dan tidak mahu menyerahkan tugas kepada orang lain.",
     "Anda juga mungkin menaikkan piawaian lebih tinggi lagi, sehingga diri sendiri dan pasukan tertekan.",

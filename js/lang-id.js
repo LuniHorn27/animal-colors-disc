@@ -886,8 +886,8 @@ window.DISC_LANG_ID = {
    ]
   },
   "CD": {
-   "name": "Burung Hantu + Harimau",
-   "code": "Perpaduan CD",
+   "name": "Harimau + Burung Hantu",
+   "code": "Perpaduan DC",
    "one": "Anda logis dan tegas, dan mengejar hasil yang cepat sekaligus tepat.",
    "core": [
     "Anda punya ketelitian Burung Hantu sekaligus ketegasan Harimau, dan kekuatan keduanya hampir seimbang.",
@@ -914,7 +914,7 @@ window.DISC_LANG_ID = {
     "Anda lebih suka diskusi yang berdasar dan menghasilkan kesimpulan, dan kurang sabar dengan rapat tanpa pokok yang jelas.",
     "Masukan Anda biasanya sangat spesifik, tetapi Anda tidak selalu memikirkan dulu bagaimana rasanya bagi yang mendengar."
    ],
-   "commTip": "Saat berbicara dengan tipe Burung Hantu + Harimau, gunakan data dan logika, dan sampaikan masalah serta solusinya langsung. Boleh tidak setuju, tetapi siapkan alasannya.",
+   "commTip": "Saat berbicara dengan tipe Harimau + Burung Hantu, gunakan data dan logika, dan sampaikan masalah serta solusinya langsung. Boleh tidak setuju, tetapi siapkan alasannya.",
    "stress": [
     "Saat tertekan, Anda bisa menjadi lebih kritis dan ketat, mengambil semuanya sendiri, dan enggan menyerahkan tugas kepada orang lain.",
     "Anda juga bisa menaikkan standar lebih tinggi lagi, sehingga diri sendiri dan tim sama-sama kewalahan.",

@@ -886,8 +886,8 @@ window.DISC_LANG_ES = {
    ]
   },
   "CD": {
-   "name": "Búho + Tigre",
-   "code": "Combinación CD",
+   "name": "Tigre + Búho",
+   "code": "Combinación DC",
    "one": "Piensas con lógica y decides con firmeza: buscas resultados rápidos y también correctos.",
    "core": [
     "Tienes a la vez el cuidado del Búho y la decisión del Tigre, y las dos cosas pesan más o menos igual en ti.",
@@ -914,7 +914,7 @@ window.DISC_LANG_ES = {
     "Prefieres las conversaciones con pruebas y conclusión, y tienes poca paciencia con las reuniones sin rumbo.",
     "Tus comentarios suelen ser muy concretos, aunque no siempre piensas antes en cómo sentará oírlos."
    ],
-   "commTip": "Con las personas Búho + Tigre, usa datos y lógica, y plantea directamente el problema y la solución. Puedes no estar de acuerdo, pero ten listos tus motivos.",
+   "commTip": "Con las personas Tigre + Búho, usa datos y lógica, y plantea directamente el problema y la solución. Puedes no estar de acuerdo, pero ten listos tus motivos.",
    "stress": [
     "Bajo presión puedes criticar y exigir más, cargar con todo y no querer dejar nada en manos de otros.",
     "También puedes subir aún más el listón, y dejar sin aire a tu equipo y a ti.",

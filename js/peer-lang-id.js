@@ -499,8 +499,8 @@ window.PEER_LANG_ID = {
     ]
    },
    "CD": {
-    "name": "Burung Hantu + Harimau",
-    "code": "Perpaduan CD",
+    "name": "Harimau + Burung Hantu",
+    "code": "Perpaduan DC",
     "one": "{name} logis dan tegas, dan mengejar hasil yang cepat sekaligus tepat.",
     "core": [
      "{name} punya ketelitian Burung Hantu sekaligus ketegasan Harimau, dan kekuatan keduanya hampir seimbang.",

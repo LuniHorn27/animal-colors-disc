@@ -886,8 +886,8 @@ window.DISC_LANG_FIL = {
    ]
   },
   "CD": {
-   "name": "Kuwago + Tigre",
-   "code": "CD: Magkahalo",
+   "name": "Tigre + Kuwago",
+   "code": "DC: Magkahalo",
    "one": "Lohikal at desidido ka, at layunin mo ang resultang parehong mabilis at tama.",
    "core": [
     "Nasa iyo ang pagiging maingat ng Kuwago at ang pagiging desidido ng Tigre, at halos magkasinlakas ang dalawa.",
@@ -914,7 +914,7 @@ window.DISC_LANG_FIL = {
     "Mas gusto mo ang usapang may batayan at may konklusyon, at maikli ang pasensiya mo sa mga meeting na walang malinaw na punto.",
     "Karaniwang napaka-espesipiko ng feedback mo, pero hindi mo laging naiisip muna kung ano ang mararamdaman ng makakarinig."
    ],
-   "commTip": "Kapag kausap ang mga Kuwago + Tigre, gumamit ng datos at lohika, at diretsong ilahad ang problema at solusyon. Puwede kang hindi sumang-ayon, pero ihanda ang dahilan mo.",
+   "commTip": "Kapag kausap ang mga Tigre + Kuwago, gumamit ng datos at lohika, at diretsong ilahad ang problema at solusyon. Puwede kang hindi sumang-ayon, pero ihanda ang dahilan mo.",
    "stress": [
     "Kapag may pressure, baka maging mas mapili at mahigpit ka, akuin mo ang lahat, at ayaw mong ipasa ang gawain sa iba.",
     "Baka itaas mo pa lalo ang pamantayan, hanggang mabigatan ka at ang team mo.",

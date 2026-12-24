@@ -499,8 +499,8 @@ window.PEER_LANG_EN = {
     ]
    },
    "CD": {
-    "name": "Owl + Tiger",
-    "code": "CD Blend",
+    "name": "Tiger + Owl",
+    "code": "DC Blend",
     "one": "{name} is rational and decisive, and aims for results that are both fast and right.",
     "core": [
      "{name} has both the Owl's carefulness and the Tiger's decisiveness, and the two are about equally strong.",

@@ -886,8 +886,8 @@ window.DISC_LANG_EN = {
    ]
   },
   "CD": {
-   "name": "Owl + Tiger",
-   "code": "CD Blend",
+   "name": "Tiger + Owl",
+   "code": "DC Blend",
    "one": "You are logical and decisive, and you aim for results that are both fast and right.",
    "core": [
     "You have both the Owl's carefulness and the Tiger's decisiveness, and the two are about equally strong in you.",
@@ -914,7 +914,7 @@ window.DISC_LANG_EN = {
     "You prefer discussions that are based on evidence and reach a conclusion, and you have little patience for meetings without a clear point.",
     "Your feedback is usually very specific, but you don't always think first about how it will feel to hear it."
    ],
-   "commTip": "When talking with Owl + Tiger types, use data and logic, and bring up problems and solutions directly. You can disagree, but have your reasons ready.",
+   "commTip": "When talking with Tiger + Owl types, use data and logic, and bring up problems and solutions directly. You can disagree, but have your reasons ready.",
    "stress": [
     "Under pressure, you may become pickier and stricter, take on everything yourself, and not want to hand things to others.",
     "You may also raise your standards even higher, leaving both you and your team feeling overwhelmed.",
