@@ -35,7 +35,7 @@ main>*{min-width:0}
 .btn{min-height:44px;padding:8px 16px;border:1px solid var(--ink);border-radius:var(--radius-ctrl);background:var(--surface);color:var(--ink);font:inherit;font-size:16px;font-weight:500;line-height:1.35;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
 .btn.primary{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
 .btn.quiet{border-color:var(--line);font-weight:400}
-.btn[aria-expanded="true"]{background:var(--selected)}
+.btn[aria-expanded="true"]:not(.primary){background:var(--selected)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btn-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -89,7 +89,7 @@ textarea.input{resize:vertical;line-height:1.6}
 .note-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
 .check{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:start}
 .check input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--btn)}
-.check label{display:block;font-weight:500;font-size:16px;cursor:pointer}
+.check label{padding-block:9px;margin-block:-9px;display:block;font-weight:500;font-size:16px;cursor:pointer}
 @media (min-width:640px){
   .login{margin-top:80px}
   .tile b{font-size:30px}
