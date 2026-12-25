@@ -58,6 +58,7 @@ export function homePage(src, code) {
   }, 'ld+json');
   // 只有中文的介紹（.zh-intro）不放進其他語言的頁面
   s = s.replace(/\s*(?:<!--(?:(?!-->)[\s\S])*-->\s*)?<section class="zh-intro"[\s\S]*?<\/section>/, '');
+  s = s.replace(/\s*<a class="menu-row" id="menu-trainers"[\s\S]*?<\/a>/, '');   // 講師產品頁只有中文
   // 固定文字
   s = s.replace(/(data-i18n="([\w.]+)"[^>]*>)([^<]*)(?=<)/g, (m, a, k) => a + esc(T(k)));
   s = s.replace(/(data-i18n-animal="([DISC])"[^>]*>)([^<]*)(?=<)/g, (m, a, k) => a + esc(D.animal[k]));

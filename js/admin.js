@@ -18,6 +18,7 @@
     return {
       view: 'loading', email: '', notice: '',
       classes: null, classesErr: '',
+      trials: null, trialsMsg: '',
       create: { open: false },
       ui: {}, all: {},
     };
@@ -240,6 +241,54 @@
         h('img', { src: 'brand/logo-mark.svg', alt: '' }), h('span', null, '管理後台'), h('span', { class: 'sp' }),
         btn('登出', signOut, 'quiet', { fk: 'signout' }))),
       h('main', null, body),
+    ];
+  }
+
+  /* ---------- 免費試用申請（講師產品頁的表單） ---------- */
+  async function loadTrials() {
+    try {
+      S.trials = await rpc('admin_trial_requests');
+      S.trialsMsg = '';
+    } catch (e) {
+      if (e.handled) return;
+      S.trialsMsg = '試用申請沒有載入成功，請重新整理頁面。';
+    }
+    draw();
+  }
+  async function setTrial(t, on) {
+    t.busy = true; S.trialsMsg = ''; draw();
+    try {
+      await rpc('admin_set_trial_handled', { p_id: t.id, p_handled: on });
+      t.handled_at = on ? new Date().toISOString() : null;
+    } catch (e) {
+      if (e.handled) return;
+      S.trialsMsg = errText(e);
+    }
+    t.busy = false;
+    draw('trial-' + t.id);
+  }
+  const SIZE_TEXT = { '1-30': '30 人以內', '31-60': '31–60 人', '61-200': '61–200 人', '200+': '超過 200 人' };
+  function trialRow(t) {
+    const facts = [t.org, t.when, SIZE_TEXT[t.size]].filter(Boolean).join('，');
+    return h('div', { class: 'card' },
+      h('h3', null, t.name),
+      h('p', null, h('a', { href: 'mailto:' + encodeURIComponent(t.email).replace('%40', '@') }, t.email)),
+      t.phone ? h('p', null, h('a', { href: 'tel:' + t.phone.replace(/[^\d+]/g, '') }, t.phone)) : null,
+      facts ? h('p', null, facts) : null,
+      t.message ? h('p', { style: 'white-space:pre-wrap' }, t.message) : null,
+      h('div', { class: 'note-row' },
+        h('p', { class: 'note' }, `${fmt(t.created_at)} 送出${t.handled_at ? `，${fmt(t.handled_at)} 已回覆` : ''}`),
+        btn(t.handled_at ? '改回還沒回覆' : '標成已回覆', () => setTrial(t, !t.handled_at), '', { fk: 'trial-' + t.id, disabled: t.busy })));
+  }
+  function trialsView() {
+    if (!S.trials) return status(S.trialsMsg, 'err');
+    const todo = S.trials.filter((t) => !t.handled_at), old = S.trials.filter((t) => t.handled_at);
+    if (!S.trials.length) return null;
+    return [
+      h('h2', null, todo.length ? `試用申請：${todo.length} 筆還沒回覆` : '試用申請都回覆了'),
+      status(S.trialsMsg, 'err'),
+      todo.map(trialRow),
+      old.length ? h('details', { open: S.trialsOpen, ontoggle: (e) => { S.trialsOpen = e.target.open; } }, h('summary', null, `已回覆的 ${old.length} 筆`), old.map(trialRow)) : null,
     ];
   }
 
@@ -754,7 +803,7 @@
     else if (S.view === 'denied') f.append(deniedView());
     else if (S.view === 'fail') f.append(failView());
     else {
-      f.append(...shell(classesView()));
+      f.append(...shell([trialsView(), classesView()]));
     }
     return f;
   }
@@ -782,7 +831,7 @@
       const ok = await rpc('admin_am_i');
       S.view = ok ? 'app' : 'denied';
       draw();
-      if (ok) loadClasses();
+      if (ok) { loadClasses(); loadTrials(); }
     } catch (e) {
       if (e && e.handled) return;
       S.view = 'fail'; draw();
