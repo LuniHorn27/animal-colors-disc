@@ -37,6 +37,7 @@
   menu.innerHTML = '<div class="menu-in" tabindex="-1"><div class="menu-grab" aria-hidden="true"></div>'+
     '<a class="menu-row" href="'+S.peerUrl+'">'+ico('<path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/>')+'<span>'+S.peer+'</span></a>'+
     '<a class="menu-row" href="'+discHref+'"'+(here===discHref?' aria-current="page"':'')+'>'+ico('<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/>')+'<span>'+S.disc+'</span></a>'+
+    (EN ? '' : '<a class="menu-row" href="for-trainers.html"'+(here==='for-trainers.html'?' aria-current="page"':'')+'>'+ico('<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8M8 12v-2M12 12V7.5M16 12V9"/>')+'<span>給講師和學校</span></a>')+
     '<hr><h2 class="menu-sec">'+S.settings+'</h2>'+
     '<button type="button" class="menu-row" id="m-theme" role="switch" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor"/></svg><span>'+S.dark+'</span><span class="r" id="m-theme-v" aria-hidden="true"></span></button>'+
     '<button type="button" class="menu-row" id="m-share">'+ico('<path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8"/>')+'<span>'+S.share+'</span></button>'+
