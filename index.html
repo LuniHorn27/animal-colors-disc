@@ -633,6 +633,11 @@ dialog .actions{margin-top:20px;justify-content:flex-end}
   /* 歷次結果：兩欄 */
   .hist:has(>li+li){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
 }
+/* 視窗不高的筆電：花縮小、上下留白收窄，「開始作答」不用捲就看得到 */
+@media (min-width:1100px) and (max-height:760px){
+  .home-col{padding-block:0}
+  .home-hero .flower{width:190px}
+}
 /* 最窄的手機（320px）：四種動物的名稱不拆成兩行 */
 @media (max-width:359px){.types{gap:6px}:lang(zh) .type{padding-inline:2px}:lang(zh) .type b{font-size:15px;white-space:nowrap}:lang(zh) .type .tx small{font-size:12px;white-space:nowrap}}
 /* 最窄的手機（320px）：圓和比例左右放不下，改成上下排 */
