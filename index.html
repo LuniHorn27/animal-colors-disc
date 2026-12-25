@@ -1245,6 +1245,8 @@ const SUBT = () => L.SUB || SUB_ZH;
 
 /* ===== AI 引導文字（不碰畫面，測試會切出這段） ===== */
 const pct = m => Math.round((m-1)/4*100);
+/* 副型：只有單一型才有；情境題全部選同一型時，第二名是 0 分，不寫副型 */
+const hasSub = r => r.kind==='single' && r.mean[r.secondary] > 1;
 /* 產生「用 AI 深入探索你的結果」的全文。r 是 score() 的結果；opt = {rep:解說字典, sub:副型字典, title:結果標題純文字}。沒有結果回傳空字串 */
 function aiPrompt(r, opt){
   if (!r || r.kind==='none') return '';
@@ -1253,7 +1255,7 @@ function aiPrompt(r, opt){
   const para = a => [].concat(a).join(zh ? '' : ' ');
   const bullets = a => a.map(x => '- ' + x).join('\n');
   const result = [t('ai.r.type', {title:opt.title}), t('ai.r.line', {one:rep.one})];
-  if (r.kind==='single') result.push(t('ai.r.sub', {lbl:LBL(r.secondary), sub:opt.sub[r.primary+r.secondary]}));
+  if (hasSub(r)) result.push(t('ai.r.sub', {lbl:LBL(r.secondary), sub:opt.sub[r.primary+r.secondary]}));
   result.push(t('ai.r.scores', {list:TYPES.map(c => t('ai.r.score', {lbl:LBL(c), n:pct(r.mean[c])})).join(L.listSep)}));
   const report = [
     t('sec.core') + co + para(rep.core),
@@ -2196,7 +2198,7 @@ function renderResult(){
     /* 組合型、對角型：類型代號放在「你的動物本色」後面，例如「你的動物本色：DC 組合型」 */
     html += `<div class="hero"><span class="eyebrow">${t('res.eyebrow')}${subLine(r)?`${L.cjk?'：':': '}${subLine(r)}`:''}</span>
       <h1${titleLines(r)[0].length>1?' class="two-t"':''}>${titleHTML(r)}${tentative}</h1><p class="one">${akHTML(rep.one)}</p>`;
-    if (r.kind==='single') html += `<p class="prom">${akHTML(promText(r))}<br>${akHTML(t('res.secondary', {lbl:LBL(r.secondary), sub:SUBT()[r.primary+r.secondary]}))}</p>`;
+    if (r.kind==='single') html += `<p class="prom">${akHTML(promText(r))}${hasSub(r) ? `<br>${akHTML(t('res.secondary', {lbl:LBL(r.secondary), sub:SUBT()[r.primary+r.secondary]}))}` : ''}</p>`;
     html += `</div>`;
     html += `<div class="report">
       <aside class="side">
