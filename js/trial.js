@@ -32,7 +32,8 @@
   const send = document.getElementById('t-send'), msg = document.getElementById('t-msg');
   const FIELDS = ['name', 'email', 'phone', 'org', 'when', 'size', 'message'];
   const input = (k) => form.elements[k];
-  let sid = newSid(), token = null, widget = null, loading = null;
+  let sid = newSid(), token = null, widget = null, loading = null, needTick = false, waiting = false;
+  const TICK = '請勾選「驗證您是人類」，勾選後會自動送出。';
 
   function values() {
     const v = {};
@@ -61,8 +62,9 @@
         document.head.appendChild(s);
       })).then(() => {
         widget = window.turnstile.render(document.getElementById('t-bot'), {
-          sitekey: CFG.turnstileSiteKey, appearance: 'interaction-only', language: 'zh-tw',
-          callback: (t) => { token = t; },
+          sitekey: CFG.turnstileSiteKey, appearance: 'interaction-only', language: 'zh-tw', theme: 'light',   // 表單底色固定是白色
+          callback: (t) => { token = t; needTick = false; },
+          'before-interactive-callback': () => { needTick = true; if (waiting) msg.textContent = TICK; },
           'expired-callback': () => { token = null; },
           'error-callback': () => { token = null; },
         });
@@ -74,8 +76,13 @@
   form.addEventListener('focusin', () => { prepareBot().catch(() => {}); }, { once: true });
   async function takeToken() {
     await prepareBot();
-    const end = Date.now() + 20000;
-    while (!token && Date.now() < end) await new Promise((r) => setTimeout(r, 200));
+    waiting = true;
+    if (needTick && !token) msg.textContent = TICK;
+    // 需要申請人自己勾選時多等一下（2 分鐘），其他情況等 20 秒
+    const start = Date.now();
+    while (!token && Date.now() - start < (needTick ? 120000 : 20000)) await new Promise((r) => setTimeout(r, 200));
+    waiting = false;
+    msg.textContent = '';
     const t = token;
     token = null;
     try { window.turnstile.reset(widget); } catch (e) {}   // 驗證碼只能用一次
