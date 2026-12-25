@@ -178,6 +178,7 @@ img{display:block;max-width:100%;height:auto}
 .end{background:linear-gradient(var(--deep),#0D5C74);color:#fff;padding-bottom:0}
 .ask{display:grid;gap:36px}
 .end .lead{color:#DCEBF0}
+.end .lead a{color:#fff;font-weight:700;white-space:nowrap}
 .sheet{--ink:#1F2329;--muted:#5B6068;background:#fff;color:var(--ink);border-radius:20px;padding:clamp(22px,3vw,36px);box-shadow:0 18px 50px rgba(0,0,0,.22)}
 .sheet form{display:grid;gap:18px 20px}
 .sheet form[hidden]{display:none}
@@ -338,22 +339,23 @@ img{display:block;max-width:100%;height:auto}
 <section class="sec end" id="contact"><div class="in ask">
   <div>
     <h2>申請免費試用</h2>
-    <p class="lead">留下資料，我們會用 Email 跟你確認課程時間，再把班級連結寄給你。</p>
+    <p class="lead">留下資料，我們會用 Email 與您進一步聯繫，或是您也可以直接寄信至 <a href="mailto:hello@lumineerlab.com">hello@lumineerlab.com</a> 與我們聯絡。</p>
     <ul class="ticks"><li>試用免費</li><li>課程時間還沒定也可以填</li></ul>
   </div>
   <div class="sheet">
     <form id="trial-form" novalidate>
       <div class="f"><label for="t-name">姓名或稱呼</label><input id="t-name" name="name" autocomplete="name" maxlength="60" required aria-describedby="t-name-err"><p class="err" id="t-name-err"></p></div>
       <div class="f"><label for="t-email">Email</label><input id="t-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required aria-describedby="t-email-err"><p class="err" id="t-email-err"></p></div>
-      <div class="f wide"><label for="t-org">學校、公司或單位 <small>選填</small></label><input id="t-org" name="org" autocomplete="organization" maxlength="80" aria-describedby="t-org-err"><p class="err" id="t-org-err"></p></div>
+      <div class="f"><label for="t-phone">電話號碼 <small>選填</small></label><input id="t-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" aria-describedby="t-phone-err"><p class="err" id="t-phone-err"></p></div>
+      <div class="f"><label for="t-org">學校、公司或單位 <small>選填</small></label><input id="t-org" name="org" autocomplete="organization" maxlength="80" aria-describedby="t-org-err"><p class="err" id="t-org-err"></p></div>
       <div class="f"><label for="t-when">課程時間 <small>選填</small></label><input id="t-when" name="when" placeholder="例如 3 月中" maxlength="60" aria-describedby="t-when-err"><p class="err" id="t-when-err"></p></div>
-      <div class="f"><label for="t-size">大概人數 <small>選填</small></label><select id="t-size" name="size"><option value="">還不確定</option><option value="1-30">30 人以內</option><option value="31-60">31–60 人</option><option value="61-200">61–200 人</option><option value="200+">超過 200 人</option></select></div>
-      <div class="f wide"><label for="t-message">想先讓我們知道的事 <small>選填</small></label><textarea id="t-message" name="message" rows="3" placeholder="例如學員是大學生、想看哪個功能" maxlength="500" aria-describedby="t-message-err"></textarea><p class="err" id="t-message-err"></p></div>
+      <div class="f"><label for="t-size">預計人數 <small>選填</small></label><select id="t-size" name="size"><option value="">還不確定</option><option value="1-30">30 人以內</option><option value="31-60">31–60 人</option><option value="61-200">61–200 人</option><option value="200+">超過 200 人</option></select></div>
+      <div class="f wide"><label for="t-message">其他想說的話 <small>選填</small></label><textarea id="t-message" name="message" rows="3" placeholder="例如學員是大學生、想看哪個功能" maxlength="500" aria-describedby="t-message-err"></textarea><p class="err" id="t-message-err"></p></div>
       <div class="wide"><div id="t-bot"></div><button class="btn" id="t-send" type="submit">送出申請</button>
         <p class="msg" id="t-msg" role="alert"></p>
         <p class="use">這些資料只用來回覆申請、安排試用和詢問使用心得。想查詢或刪除，請看<a href="privacy.html">隱私說明</a>。</p></div>
     </form>
-    <div id="trial-done" tabindex="-1" hidden><h3>收到你的申請了</h3><p>我們會回信到 <b id="t-sent-to"></b>，跟你確認課程時間。沒收到的話，請看一下垃圾郵件匣。</p></div>
+    <div id="trial-done" tabindex="-1" hidden><h3>收到您的申請了</h3><p>我們會寄信到 <b id="t-sent-to"></b> 與您進一步聯繫。沒收到的話，請看一下垃圾郵件匣。</p></div>
   </div>
 </div>
 <svg class="crowd" viewBox="0 0 1680 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g><use href="#p1" x="-70" y="24" width="138" height="187" fill="url(#pat-C)"/><use href="#p0" x="66" y="24" width="138" height="187" fill="url(#pat-C)"/><use href="#p3" x="202" y="24" width="138" height="187" fill="url(#pat-I)"/><use href="#p2" x="338" y="24" width="138" height="187" fill="url(#pat-S)"/><use href="#p1" x="474" y="24" width="138" height="187" fill="url(#pat-I)"/><use href="#p0" x="610" y="24" width="138" height="187" fill="url(#pat-D)"/><use href="#p3" x="746" y="24" width="138" height="187" fill="url(#pat-D)"/><use href="#p2" x="882" y="24" width="138" height="187" fill="url(#pat-S)"/><use href="#p1" x="1018" y="24" width="138" height="187" fill="url(#pat-I)"/><use href="#p0" x="1154" y="24" width="138" height="187" fill="url(#pat-C)"/><use href="#p3" x="1290" y="24" width="138" height="187" fill="url(#pat-I)"/><use href="#p2" x="1426" y="24" width="138" height="187" fill="url(#pat-S)"/><use href="#p1" x="1562" y="24" width="138" height="187" fill="url(#pat-C)"/><rect x="0" y="0" width="1680" height="240" fill="#083A4C" opacity=".0"/></g><g><use href="#p2" x="-30" y="66" width="190" height="258" fill="url(#pat-I)"/><use href="#p1" x="146" y="66" width="190" height="258" fill="url(#pat-S)"/><use href="#arm" x="304" y="92" width="62" height="115" fill="url(#pat-S)"/><use href="#p0" x="322" y="66" width="190" height="258" fill="url(#pat-C)"/><use href="#p3" x="498" y="66" width="190" height="258" fill="url(#pat-D)"/><use href="#p2" x="674" y="66" width="190" height="258" fill="url(#pat-I)"/><use href="#arm" x="832" y="92" width="62" height="115" fill="url(#pat-I)"/><use href="#p1" x="850" y="66" width="190" height="258" fill="url(#pat-S)"/><use href="#p0" x="1026" y="66" width="190" height="258" fill="url(#pat-I)"/><use href="#arm" x="1184" y="92" width="62" height="115" fill="url(#pat-I)"/><use href="#p3" x="1202" y="66" width="190" height="258" fill="url(#pat-C)"/><use href="#p2" x="1378" y="66" width="190" height="258" fill="url(#pat-D)"/><use href="#arm" x="1536" y="92" width="62" height="115" fill="url(#pat-D)"/><use href="#p1" x="1554" y="66" width="190" height="258" fill="url(#pat-S)"/></g></svg>

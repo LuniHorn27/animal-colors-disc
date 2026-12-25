@@ -273,6 +273,7 @@
     return h('div', { class: 'card' },
       h('h3', null, t.name),
       h('p', null, h('a', { href: 'mailto:' + encodeURIComponent(t.email).replace('%40', '@') }, t.email)),
+      t.phone ? h('p', null, h('a', { href: 'tel:' + t.phone.replace(/[^\d+]/g, '') }, t.phone)) : null,
       facts ? h('p', null, facts) : null,
       t.message ? h('p', { style: 'white-space:pre-wrap' }, t.message) : null,
       h('div', { class: 'note-row' },

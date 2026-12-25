@@ -1,19 +1,22 @@
 /* 講師產品頁的「申請免費試用」表單。
    資料送到 Supabase Edge Function trial-submit，存進 trial_requests；只有管理者在後台看得到。
-   check() 和 backend 的 validate() 規則要一致（字數、信箱格式、人數選項）。 */
+   check() 和 backend 的 validate() 規則要一致（字數、信箱和電話格式、人數選項）。 */
 (function () {
   'use strict';
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  const MAX = { name: 60, email: 254, org: 80, when: 60, message: 500 };
+  const MAX = { name: 60, email: 254, phone: 30, org: 80, when: 60, message: 500 };
+  // 電話選填：數字加上 + - ( ) # 空白、「轉」或 ext，至少 6 個數字
+  const PHONE_RE = /^(?=(?:\D*\d){6})[\d\s()+#\-.轉ext]+$/i;
   const SIZES = ['1-30', '31-60', '61-200', '200+'];
   const len = (s) => [...s].length;
 
   // 回傳有問題的欄位和提示；沒問題回傳空物件
   function check(v) {
     const e = {};
-    if (!v.name) e.name = '請填你的姓名或稱呼。';
-    if (!v.email) e.email = '請填 Email，我們會用它回覆你。';
+    if (!v.name) e.name = '請填您的姓名或稱呼。';
+    if (!v.email) e.email = '請填 Email，我們會用它與您聯繫。';
     else if (!EMAIL_RE.test(v.email) || len(v.email) > MAX.email) e.email = 'Email 格式好像不對，例如 name@example.com。';
+    if (v.phone && (!PHONE_RE.test(v.phone) || len(v.phone) > MAX.phone)) e.phone = '電話號碼格式好像不對，例如 0912-345-678。';
     for (const k of ['name', 'org', 'when', 'message']) if (len(v[k] || '') > MAX[k]) e[k] = `最多 ${MAX[k]} 字，請縮短一點。`;
     return e;
   }
@@ -27,7 +30,7 @@
   const CFG = window.DISC_CONFIG || {};
   const enabled = !!(CFG.supabaseUrl && CFG.supabaseAnonKey && CFG.turnstileSiteKey);
   const send = document.getElementById('t-send'), msg = document.getElementById('t-msg');
-  const FIELDS = ['name', 'email', 'org', 'when', 'size', 'message'];
+  const FIELDS = ['name', 'email', 'phone', 'org', 'when', 'size', 'message'];
   const input = (k) => form.elements[k];
   let sid = newSid(), token = null, widget = null, loading = null;
 
@@ -108,7 +111,7 @@
         const res = await fetch(CFG.supabaseUrl + '/functions/v1/trial-submit', {
           method: 'POST',
           headers: { apikey: CFG.supabaseAnonKey, Authorization: 'Bearer ' + CFG.supabaseAnonKey, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ sid, name: v.name, email: v.email, org: v.org || null, when: v.when || null, size: v.size || null, message: v.message || null, turnstile_token: t }),
+          body: JSON.stringify({ sid, name: v.name, email: v.email, phone: v.phone || null, org: v.org || null, when: v.when || null, size: v.size || null, message: v.message || null, turnstile_token: t }),
         });
         status = res.status;
       }
@@ -118,6 +121,6 @@
     send.removeAttribute('aria-disabled');
     if (status === 200) { done(v); return; }
     // 填的內容都留著；再按一次會用同一個號碼牌，不會存成兩筆
-    msg.textContent = '沒有送出成功，你填的內容還在，請再按一次。一直不行的話，請寄信到 hello@lumineerlab.com。';
+    msg.textContent = '沒有送出成功，您填的內容還在，請再按一次。一直不行的話，請寄信到 hello@lumineerlab.com。';
   });
 })();
