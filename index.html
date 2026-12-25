@@ -29,9 +29,12 @@
 <style>
 /* 顏色、字型變數統一來自 brand/tokens.css（和 privacy.html、teacher.html 共用），這裡不再另外定義。
    Dark mode: neutral near-black (#0F0F0F, not pure black, to avoid text halation) with brighter animal colors.
-   Layout: a full-width site bar on top, then one reading column (max 800px) on every screen, including results — no side-by-side text columns.
+   Layout: a full-width site bar on top, then one content column of width --col: 800px, and from 1100px up 80vw (max 1280px) with side-by-side cards.
    Brand 動物本色 (brand/tokens.css): neutral 霧白 ground so the four animal colors stay equal; buttons use ink, never an animal color. */
 *{box-sizing:border-box}
+/* 內容欄寬：頂欄、分頁列、各畫面、右下角按鈕共用，改這裡就會一起對齊 */
+:root{--col:800px}
+@media (min-width:1100px){:root{--col:min(80vw,1280px)}}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:16px;line-height:1.75;margin:0;min-height:100vh;display:flex;flex-direction:column}
 .wrap{width:100%;padding-inline:clamp(16px,4vw,48px);padding-block:28px 64px}
@@ -39,7 +42,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-siz
 .site-footer a{color:inherit;font-size:inherit;text-decoration:none;margin:0 4px}
 .site-footer a:hover{text-decoration:underline}
 @media (max-width:480px){.site-footer{font-size:12px;padding-inline:4px;white-space:normal}.site-footer a{margin-inline:2px}}
-#s-home,#s-quiz,#s-info,#s-blind,#s-result,#s-history{max-width:800px;margin-inline:auto}
+#s-home,#s-quiz,#s-info,#s-blind,#s-result,#s-history{max-width:var(--col);margin-inline:auto}
 .home-col{display:flex;flex-direction:column;gap:16px;padding-block:clamp(8px,3vh,32px)}
 .home-col h1{font-size:clamp(34px,5vw,52px);margin-bottom:4px}
 .home-col .types{margin:8px 0}
@@ -107,7 +110,7 @@ details ul{margin:10px 0 0;padding-left:20px;font-size:14px;color:var(--muted)}
 }
 /* 電腦寬度的測驗頁：欄寬加到 1100px，題目字與選項格放大（手機不受影響） */
 @media (min-width:768px){
-  #s-quiz{max-width:1100px}
+  #s-quiz{max-width:max(1100px,var(--col))}
   #s-quiz .q{font-size:clamp(26px,2.6vw,32px)}
   .opts .opt{min-height:128px;padding:26px 8px 18px}
   .opts{gap:14px}
@@ -298,7 +301,7 @@ select{font:inherit;color:var(--ink);background-color:var(--surface);border:1px 
 .ptabs{background:var(--surface);border-bottom:1px solid var(--line);padding-inline:clamp(16px,4vw,48px);position:sticky;top:0;z-index:9}
 /* 往下捲時頁首捲走，只有分頁列留在最上面；捲到某張卡片時留出分頁列的高度 */
 html:has(#ptabs:not([hidden])){scroll-padding-top:56px}
-.ptabs-in{max-width:800px;margin-inline:auto;display:flex}
+.ptabs-in{max-width:var(--col);margin-inline:auto;display:flex}
 .ptabs a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;margin-bottom:-1px;border-bottom:3px solid transparent;color:var(--muted);font-size:16px;font-weight:600;text-decoration:none}
 .ptabs a:hover{color:var(--ink)}
 .ptabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--ink)}
@@ -316,7 +319,7 @@ html:has(#ptabs:not([hidden])){scroll-padding-top:56px}
 body.on-quiz .site-bar{position:sticky;top:0;z-index:10}
 body.on-quiz .quiz-head{top:calc(61px + env(safe-area-inset-top,0px))}
 body.on-quiz .qi{scroll-margin-top:calc(125px + env(safe-area-inset-top,0px))}
-.bar-in{max-width:800px;margin-inline:auto;min-height:60px;display:flex;align-items:center;gap:16px}
+.bar-in{max-width:var(--col);margin-inline:auto;min-height:60px;display:flex;align-items:center;gap:16px}
 .bar-brand{display:flex;align-items:center;gap:10px;min-height:44px;min-width:0;font-family:var(--font-round);font-size:18px;line-height:1.3;color:var(--ink);text-decoration:none;flex:0 1 auto}
 .bar-brand svg{width:28px;height:28px;flex:none}
 /* 品牌字太窄要換行時，只在「測出你的｜動物本色」中間斷（字串裡有零寬空格，其他地方不斷） */
@@ -442,7 +445,7 @@ body.on-quiz .qi{scroll-margin-top:calc(125px + env(safe-area-inset-top,0px))}
 @media (max-width:767.98px){body.dock-on .toast{bottom:calc(88px + env(safe-area-inset-bottom,0px))}}
 /* 電腦版：改成內容欄右下角的圓角小按鈕，不橫跨整個畫面 */
 @media (min-width:768px){
-  .share-dock{left:auto;right:max(clamp(16px,4vw,48px), calc((100vw - 800px) / 2));bottom:24px;padding:0;background:none;border:0}
+  .share-dock{left:auto;right:max(clamp(16px,4vw,48px), calc((100vw - var(--col)) / 2));bottom:24px;padding:0;background:none;border:0}
   .share-dock .btn{width:auto;border-radius:999px;padding:0 22px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
   body.dock-on .toast{bottom:88px}
 }
@@ -603,6 +606,33 @@ dialog .actions{margin-top:20px;justify-content:flex-end}
 /* 結果標題下的小字連結：捲到「換個角度看自己」卡片 */
 .peer-teaser{align-self:flex-start;font-size:15px;color:var(--ink);text-underline-offset:4px;text-decoration-color:var(--faint);min-height:44px;margin-block:-6px;display:inline-flex;align-items:center}
 .view-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+/* ===== 電腦寬螢幕（1100px 以上）：左右並排，少留白、少捲動。手機和平板不受影響 ===== */
+@media (min-width:1100px){
+  /* 首頁：左邊介紹，右邊花和開始作答 */
+  .home-col{display:grid;grid-template-columns:minmax(0,1fr) clamp(380px,34%,440px);column-gap:clamp(40px,5vw,72px);row-gap:16px;grid-template-rows:auto auto auto auto auto 1fr;padding-block:clamp(16px,5vh,56px)}
+  .home-hero{display:contents}
+  .home-hero>.stack{grid-column:1;grid-row:1;align-self:center}
+  .home-hero .flower{grid-column:2;grid-row:1;width:min(100%,280px);justify-self:center}
+  .home-col>.types,.home-col>p{grid-column:1}
+  .home-col>.types{margin-block:8px}
+  .home-col .start-card{grid-column:2;grid-row:2/-1;align-self:start}
+  .home-col .start-card .btn{flex:1 1 auto}
+  /* 直覺題：四段描述排成兩欄 */
+  .blind{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  /* 結果頁：兩張圖表並排、解析兩欄、下面的卡片兩兩並排 */
+  .report .side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .report .side>.seg,.report .side>.card:only-child{grid-column:1/-1}
+  .donut-side{grid-template-columns:minmax(130px,180px) minmax(150px,1fr);column-gap:24px}
+  .report .main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .report .main>*{grid-column:1/-1}
+  .report .main>#save-card,.report .main>#peer-card{grid-column:auto}
+  .pair{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+  .fold.open{padding:28px}
+  .fold-body:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fold-body>:last-child:nth-child(odd){grid-column:1/-1}
+  /* 歷次結果：兩欄 */
+  .hist:has(>li+li){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+}
 /* 最窄的手機（320px）：四種動物的名稱不拆成兩行 */
 @media (max-width:359px){.types{gap:6px}:lang(zh) .type{padding-inline:2px}:lang(zh) .type b{font-size:15px;white-space:nowrap}:lang(zh) .type .tx small{font-size:12px;white-space:nowrap}}
 /* 最窄的手機（320px）：圓和比例左右放不下，改成上下排 */

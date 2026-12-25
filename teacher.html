@@ -100,6 +100,8 @@ section h2{font-size:clamp(24px,2.4vw,32px);margin-bottom:6px}
 }
 @media (max-width:359px){.labels{font-size:14px;column-gap:8px;grid-template-columns:max-content minmax(32px,1fr) max-content}.lname{gap:6px}.lnum small{font-size:12px}}
 @media (prefers-reduced-motion:reduce){.ltrack i,.split span,.quality summary::before{transition:none}}
+/* 大螢幕投影：內容跟著放寬 */
+@media (min-width:1500px){.bar-in,main{max-width:min(82vw,1600px)}}
 </style>
 </head>
 <body>

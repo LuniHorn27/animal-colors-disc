@@ -35,7 +35,10 @@ h1,h2,h3{font-family:var(--font-round);font-weight:400;font-synthesis:none;line-
 h1{font-size:clamp(28px,4vw,36px)} h2{font-size:22px} h3{font-size:18px}
 p{margin:0}
 a{color:inherit}
-.wrap{max-width:800px;margin-inline:auto;padding-inline:clamp(16px,4vw,48px);padding-block:28px 64px;box-sizing:content-box}
+/* 內容欄寬：頂欄、分頁列、內容共用。作答和填資料維持 800px；看結果時電腦寬螢幕放寬成和主測驗一樣 */
+:root{--col:800px}
+@media (min-width:1100px){:root:has(#app .gaps,#app #fold-body){--col:min(80vw,1280px)}}
+.wrap{max-width:var(--col);margin-inline:auto;padding-inline:clamp(16px,4vw,48px);padding-block:28px 64px;box-sizing:content-box}
 .stack{display:flex;flex-direction:column;gap:20px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
 .muted{color:var(--muted)} .small{font-size:15px} .note{font-size:14px;color:var(--muted)}
@@ -80,7 +83,7 @@ ul.dots{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
 .badge .ghost{border:2.5px dashed var(--faint);background:var(--sunk);display:flex;align-items:center;justify-content:center;font-family:var(--font-round);font-size:28px;color:var(--muted)}
 /* 頁首（同 index.html） */
 .site-bar{background:var(--surface);border-bottom:1px solid var(--line);padding-inline:clamp(16px,4vw,48px);padding-top:env(safe-area-inset-top,0px)}
-.bar-in{max-width:800px;margin-inline:auto;min-height:60px;display:flex;align-items:center;gap:16px}
+.bar-in{max-width:var(--col);margin-inline:auto;min-height:60px;display:flex;align-items:center;gap:16px}
 .bar-brand{display:flex;align-items:center;gap:10px;min-height:44px;min-width:0;font-family:var(--font-round);font-size:18px;line-height:1.3;color:var(--ink);text-decoration:none;flex:0 1 auto}
 .bar-brand svg{width:28px;height:28px;flex:none}
 /* 品牌字太窄要換行時，只在「測出你的｜動物本色」中間斷（字串裡有零寬空格，其他地方不斷） */
@@ -197,7 +200,7 @@ ul.dots{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
 .ptabs{background:var(--surface);border-bottom:1px solid var(--line);padding-inline:clamp(16px,4vw,48px);position:sticky;top:0;z-index:9}
 /* 往下捲時頁首捲走，只有分頁列留在最上面；捲到某張卡片時留出分頁列的高度 */
 html:has(#ptabs:not([hidden])){scroll-padding-top:56px}
-.ptabs-in{max-width:800px;margin-inline:auto;display:flex}
+.ptabs-in{max-width:var(--col);margin-inline:auto;display:flex}
 .ptabs a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;margin-bottom:-1px;border-bottom:3px solid transparent;color:var(--muted);font-size:16px;font-weight:600;text-decoration:none}
 .ptabs a:hover{color:var(--ink)}
 .ptabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--ink)}
@@ -275,6 +278,20 @@ html:has(#ptabs:not([hidden])){scroll-padding-top:56px}
 .donut-legend svg.pat{width:18px;height:18px;border-radius:50%;flex:none}
 .crown{width:24px;height:21px;flex:none;margin-left:-1px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
 @media (max-width:767.98px){.crown{width:18px;height:16px}}
+/* ===== 電腦寬螢幕（1100px 以上）：左右並排。手機和平板不受影響 ===== */
+@media (min-width:1100px){
+  .fold-body:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fold-body>:last-child:nth-child(odd){grid-column:1/-1}
+  /* 對照結果頁：結論和兩邊對照並排、落差卡片並排、名單和再邀請並排 */
+  .stack:has(>.gaps){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+  .stack:has(>.gaps)>*{grid-column:1/-1}
+  .stack:has(>.gaps)>.hero,.stack:has(>.gaps)>.hero+.card,.stack:has(>.gaps)>.named:has(~#more-box),.stack:has(>.gaps)>.named~#more-box{grid-column:auto}
+  .stack:has(>.gaps)>.hero{align-self:center}
+  .stack:has(>.gaps)>#more-box{align-self:start}
+  .stack:has(>.gaps)>.note{order:1}
+  .stack:has(>.gaps)>.settings{order:2}
+  .gaps:has(>.gap+.gap){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+}
 /* 最窄的手機（320px）：四種動物的名稱不拆成兩行 */
 @media (max-width:359px){.types{gap:6px}:lang(zh) .type{padding-inline:2px}:lang(zh) .type b{font-size:15px;white-space:nowrap}:lang(zh) .type .tx small{font-size:12px;white-space:nowrap}}
 /* 最窄的手機（320px）：圓和比例左右放不下，改成上下排 */
@@ -284,7 +301,7 @@ html:has(#ptabs:not([hidden])){scroll-padding-top:56px}
 @media (max-width:400px){:is(:lang(id),:lang(ms)) .donut-side{grid-template-columns:minmax(86px,1fr) auto;column-gap:10px} :is(:lang(id),:lang(ms)) .donut-legend{font-size:13px} :is(:lang(id),:lang(ms)) .donut-legend li{gap:5px} :is(:lang(id),:lang(ms)) .donut-legend svg.pat{width:14px;height:14px}}
 .donut-side .notes{grid-area:notes;margin:0;padding-left:18px;font-size:15px;color:var(--muted);display:grid;gap:4px}
 @media (min-width:768px){
-  .cta-dock{left:auto;right:max(clamp(16px,4vw,48px), calc((100vw - 800px) / 2));bottom:24px;padding:0;background:none;border:0}
+  .cta-dock{left:auto;right:max(clamp(16px,4vw,48px), calc((100vw - var(--col)) / 2));bottom:24px;padding:0;background:none;border:0}
   .cta-dock .btn{width:auto;border-radius:999px;padding:0 22px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
 }
 /* 送出後的確認列：小小一條，讓結果標題當主角 */

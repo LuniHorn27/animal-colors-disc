@@ -14,6 +14,8 @@
 <script>try{const t=localStorage.getItem('disc-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
 <style>
 *{box-sizing:border-box}
+:root{--col:800px}
+@media (min-width:1100px){:root{--col:min(88vw,1312px)}}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:var(--font-round);font-weight:400;line-height:1.3;margin:0}
@@ -26,10 +28,10 @@ a{color:var(--ink)}
 [hidden]{display:none!important}
 
 .site-bar{background:var(--surface);border-bottom:1px solid var(--line)}
-.bar-in{max-width:800px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;font-family:var(--font-round);font-size:18px}
+.bar-in{max-width:var(--col);margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;font-family:var(--font-round);font-size:18px}
 .bar-in img{width:28px;height:28px}
 .bar-in .sp{flex:1}
-main{max-width:800px;margin:0 auto;padding:20px 16px 64px;display:grid;gap:16px}
+main{max-width:var(--col);margin:0 auto;padding:20px 16px 64px;display:grid;gap:16px}
 main>*{min-width:0}
 
 .btn{min-height:44px;padding:8px 16px;border:1px solid var(--ink);border-radius:var(--radius-ctrl);background:var(--surface);color:var(--ink);font:inherit;font-size:16px;font-weight:500;line-height:1.35;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
@@ -94,6 +96,13 @@ textarea.input{resize:vertical;line-height:1.6}
   .login{margin-top:80px}
   .tile b{font-size:30px}
   .link-line{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+}
+/* 電腦寬螢幕：班級卡片兩欄；建立班級的表單不拉太寬 */
+@media (min-width:1100px){
+  main:has(>article){grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  main:has(>article)>*{grid-column:1/-1}
+  main:has(>article)>article{grid-column:auto}
+  main>form.card{width:100%;max-width:800px}
 }
 </style>
 </head>
