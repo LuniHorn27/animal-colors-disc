@@ -24,7 +24,7 @@ window.DISC_LANG_MS = {
  },
  "ui": {
   "site.title": "Apakah Haiwan dalam Diri Anda? | Ujian Gaya Tingkah Laku DISC",
-  "site.desc": "Setiap orang ada Harimau, Merak, Koala dan Burung Hantu dalam diri, cuma kadarnya berbeza. 46 soalan, kira-kira 5–10 minit, untuk mengenali haiwan dalam diri anda.",
+  "site.desc": "Setiap orang ada Harimau, Merak, Koala dan Burung Hantu dalam diri, cuma kadarnya berbeza. 27 soalan, kira-kira 5–10 minit, untuk mengenali haiwan dalam diri anda.",
   "bar.brand": "Apakah Haiwan dalam Diri Anda?",
   "bar.nav": "Navigasi laman",
   "bar.disc": "Tentang Ujian Gaya Tingkah Laku DISC",
@@ -74,7 +74,11 @@ window.DISC_LANG_MS = {
   "home.tcode.S": "S Kestabilan",
   "home.tcode.C": "C Ketelitian",
   "home.p1": "Keempat-empat haiwan ini ada dalam diri setiap orang, cuma kadarnya berbeza. Tiada jenis yang lebih baik; masing-masing ada kekuatan dan titik buta.",
-  "home.p2": "46 soalan, kira-kira 5–10 minit. Ikut gerak hati dan pilih yang paling sesuai dengan diri anda, bukan yang anda harapkan.",
+  "home.p2": "27 soalan, kira-kira 5–10 minit. Setiap soalan ialah situasi kecil seharian. Ikut gerak hati dan pilih apa yang biasanya anda lakukan, bukan apa yang anda rasa patut dilakukan.",
+  "sc.hint": "Pilih yang biasanya anda buat",
+  "sc.kbd": "Boleh juga menjawab dengan kekunci nombor 1–4",
+  "sc.aria": "Pilih yang paling mirip dengan anda",
+  "vs.fixed": "Skor ialah peratusan kekerapan anda memilih cara bertindak haiwan itu. Jumlah keempat-empatnya kira-kira 100, jadi purata setiap orang ialah 25. Skor menunjukkan bahagian empat haiwan dalam diri anda, bukan kebolehan, dan bukan soal baik atau buruk.",
   "home.p3": "Selepas selesai, anda akan mendapat laporan peribadi percuma: haiwan dalam diri anda, carta empat kecenderungan, serta cadangan komunikasi dan kerjaya.",
   "home.note": "Nota: Keputusan ini untuk rujukan sahaja dan bukan markah kebolehan anda. Jawapan anda akan disimpan untuk menambah baik ujian dan sistem, dan tidak digunakan untuk tujuan lain. ",
   "home.see": "Lihat ",
@@ -206,7 +210,7 @@ window.DISC_LANG_MS = {
   "sync.retry": "Hantar semula",
   "sync.retrying": "Menghantar…",
   "warn.mid": "Anda memilih \"Neutral\" untuk kebanyakan soalan, jadi keputusan ini kurang boleh dipercayai. Untuk keputusan yang lebih tepat, anda boleh menjawab semula ujian dan lebih banyak memilih \"Agak sesuai\" atau \"Kurang sesuai\".",
-  "warn.fast": "Kali ini anda menjawab agak pantas, atau memilih jawapan yang sama berkali-kali, jadi keputusannya mungkin tidak tepat.",
+  "warn.fast": "Kali ini anda menjawab agak pantas, atau memilih jawapan atau kedudukan yang sama berkali-kali berturut-turut, jadi keputusannya mungkin tidak tepat.",
   "again": "Mula semula",
   "again.confirm": "Jika mula semula, keputusan ini akan dipadam dan tidak boleh dikembalikan. Kami cadangkan anda simpan imej keputusan dahulu.",
   "again.keep": "Simpan keputusan saya",
@@ -550,6 +554,246 @@ window.DISC_LANG_MS = {
    "Saya menghargai ketepatan dan kualiti, dan mengumpul maklumat sebelum membuat keputusan.",
    "Saya teratur, memberi perhatian kepada butiran, dan suka persekitaran dengan piawaian yang jelas."
   ]
+ },
+ "sc": {
+  "L01": {
+   "stem": "Anda dan tiga rakan merancang untuk keluar hujung minggu ini. Sudah tiga hari berbual dalam kumpulan, tempatnya belum juga diputuskan.",
+   "D": "Pilih satu tempat dan terus tanya, \"Di sini saja, boleh?\"",
+   "I": "Hantar beberapa gambar cantik sampai semua teringin pergi",
+   "S": "Tanya mereka yang belum bersuara mahu ke mana",
+   "C": "Semak jarak, kos dan cuaca, lalu senaraikan untuk dibandingkan"
+  },
+  "L02": {
+   "stem": "Anda makan bersama rakan. Selepas empat puluh minit, hidangan yang sampai pula salah, sedangkan rakan-rakan sudah mula makan.",
+   "D": "Panggil pelayan dan minta hidangan yang anda pesan",
+   "I": "Jadikan bahan gurauan dengan rakan, kemudian beritahu pelayan sambil tersenyum",
+   "S": "Makan sajalah kerana masih elok dan tidak mahu orang lain menunggu",
+   "C": "Lihat slip pesanan dahulu untuk pastikan di mana silapnya"
+  },
+  "L03": {
+   "stem": "Pagi hari anda hendak bersiar-siar, hujan turun dengan lebat. Rancangan asal tidak dapat diteruskan.",
+   "D": "Terus tukar ke tempat dalam bangunan dan ajak semua bertolak",
+   "I": "Kata hujan pun ada keseronokannya, dan ceriakan semua orang",
+   "S": "Tanya sama ada mereka masih mahu keluar, kemudian putuskan bersama",
+   "C": "Semak bila hujan akan berhenti dan susun semula jadual"
+  },
+  "L04": {
+   "stem": "Seorang kawan baik tiba-tiba berkata dia mahu berhenti kerja dan membuka kafe. Dia bertanya pendapat anda.",
+   "D": "Beritahu dengan jelas sama ada anda rasa rancangan itu boleh berjaya",
+   "I": "Turut teruja dan mula memikirkan nama kafenya",
+   "S": "Dengar ceritanya dan tanya sama ada dia penat dengan kerja sekarang",
+   "C": "Tanya sama ada modal, sewa dan bakal pelanggan sudah dikira"
+  },
+  "L05": {
+   "stem": "Keluarga tidak bersetuju dengan keputusan anda, dan hal itu timbul lagi semasa makan malam.",
+   "D": "Kata perkara itu sudah diputuskan dan tidak perlu dibincangkan lagi",
+   "I": "Bercakap dengan santai sampai mereka pun rasa ia bagus",
+   "S": "Dengar apa yang mereka risaukan tanpa tergesa-gesa membantah",
+   "C": "Terangkan satu demi satu sebab yang telah anda pertimbangkan"
+  },
+  "L06": {
+   "stem": "Anda menyertai satu acara buat kali pertama. Apabila tiba, tiada siapa memberitahu apa yang perlu dibuat.",
+   "D": "Cari penganjur, tanya sampai jelas, kemudian terus bertindak",
+   "I": "Berbual dengan orang di sebelah dan cepat mesra",
+   "S": "Ikut apa yang orang lain buat dan biasakan diri perlahan-lahan",
+   "C": "Baca dahulu penerangan dan jadual acara"
+  },
+  "L07": {
+   "stem": "Anda membeli almari yang perlu dipasang sendiri. Apabila dibuka, banyak betul bahagiannya.",
+   "D": "Tengok gambar sekali imbas dan terus pasang; kalau tersekat, fikir kemudian",
+   "I": "Ajak seseorang pasang bersama sambil berbual, baru seronok",
+   "S": "Pilih petang yang lapang dan pasang perlahan-lahan",
+   "C": "Kira semua bahagian dahulu, kemudian ikut manual langkah demi langkah"
+  },
+  "L08": {
+   "stem": "Kawan yang baru putus cinta menelefon anda pada waktu malam.",
+   "D": "Bantu dia fikirkan langkah seterusnya supaya ada sesuatu untuk dibuat",
+   "I": "Ajak dia keluar dan cari jalan untuk buat dia ketawa",
+   "S": "Dengar dengan tenang selama mana dia mahu bercerita",
+   "C": "Temani dia meneliti semula dari awal untuk lihat di mana masalahnya"
+  },
+  "L09": {
+   "stem": "Anda tersilap masa dan membuat kawan menunggu setengah jam di restoran.",
+   "D": "Minta maaf ringkas, kata anda belanja, dan cepat-cepat buat pesanan",
+   "I": "Minta maaf dengan gaya berlebihan sampai kawan ketawa",
+   "S": "Tanya sama ada dia penat menunggu, dan jaga perasaannya sepanjang malam",
+   "C": "Terangkan di mana silapnya dan tetapkan peringatan untuk lain kali"
+  },
+  "L10": {
+   "stem": "Kawan minta tolong pindah rumah hujung minggu ini, tetapi anda sudah ada rancangan.",
+   "D": "Kata minggu ini tidak boleh dan cadangkan hari lain",
+   "I": "Ajak ramai-ramai dalam kumpulan supaya pergi membantunya",
+   "S": "Cuba alihkan rancangan sendiri supaya dapat membantu",
+   "C": "Tanya banyak mana barangnya dan berapa lama, kemudian lihat sempat atau tidak"
+  },
+  "L11": {
+   "stem": "Giliran ahli keluarga membasuh pinggan, tetapi pinggan sudah dua hari dibiarkan.",
+   "D": "Suruh dia basuh sekarang juga",
+   "I": "Ingatkan dia sambil bergurau",
+   "S": "Tolong basuh saja kerana tidak mahu bermasam muka",
+   "C": "Cadangkan jadual kerja rumah yang jelas, siapa buat apa"
+  },
+  "L12": {
+   "stem": "Kawan memberitahu bahawa kata-kata anda tempoh hari membuatnya kurang selesa.",
+   "D": "Tanya kata-kata yang mana dan selesaikan pada masa itu juga",
+   "I": "Cepat-cepat kata anda tidak bermaksud begitu dan ceriakan dia",
+   "S": "Minta maaf dan lebih berhati-hati apabila bercakap dengannya",
+   "C": "Ingat semula apa yang dikatakan dan fahami mengapa dia tidak selesa"
+  },
+  "L13": {
+   "stem": "Telefon anda rosak dan anda perlu membeli yang baharu.",
+   "D": "Pergi ke kedai, beli yang berkenan, selesai hari itu juga",
+   "I": "Tanya kawan guna yang mana dan buat keputusan sambil berbual",
+   "S": "Beli yang lebih kurang sama dengan yang lama kerana sudah biasa",
+   "C": "Bandingkan spesifikasi dan harga sebelum membuat keputusan"
+  },
+  "L14": {
+   "stem": "Anda tiba di restoran popular, dan ada empat puluh kumpulan lagi sedang menunggu giliran di hadapan anda.",
+   "D": "Tidak perlu tunggu, terus ke tempat lain",
+   "I": "Berbual dan bergambar dengan kawan kerana beratur pun boleh jadi seronok",
+   "S": "Kalau kawan mahu makan di situ, temani mereka menunggu dengan tenang",
+   "C": "Anggarkan berapa lama perlu menunggu, kemudian putuskan berbaloi atau tidak"
+  },
+  "L15": {
+   "stem": "Rancangan anda dibatalkan, dan tiba-tiba hari Sabtu kosong sepanjang hari.",
+   "D": "Habiskan sekali gus perkara yang sudah lama mahu disiapkan",
+   "I": "Terus ajak orang keluar berjalan",
+   "S": "Duduk di rumah dan berehat mengikut rentak biasa",
+   "C": "Kemaskan bilik dan senarai perkara yang perlu dibuat"
+  },
+  "L16": {
+   "stem": "Anda mahu memujuk keluarga untuk menyambut perayaan di tempat lain tahun ini.",
+   "D": "Nyatakan kemahuan anda dan minta semua buat keputusan minggu ini",
+   "I": "Ceritakan betapa seronoknya di sana sampai semua makin teringin pergi",
+   "S": "Tanya seorang demi seorang apa yang penting bagi mereka dan bincang perlahan-lahan",
+   "C": "Susun jadual dan kos dahulu, kemudian tunjukkan kepada semua"
+  },
+  "W01": {
+   "stem": "Kumpulan anda sudah bermesyuarat sejam, tetapi caranya belum juga diputuskan.",
+   "D": "Kata, \"Kita buat yang ini dahulu, kalau ada masalah baru ubah\"",
+   "I": "Ceritakan contoh yang hidup supaya semua berminat semula",
+   "S": "Minta mereka yang belum bercakap berkongsi pendapat",
+   "C": "Tulis kebaikan dan keburukan setiap cara, lalu bandingkan satu demi satu"
+  },
+  "W02": {
+   "stem": "Fail daripada rakan sekerja ada beberapa angka yang salah, sedangkan anda perlukannya petang ini.",
+   "D": "Telefon dia dan minta dibetulkan dalam masa sejam",
+   "I": "Hantar mesej santai dan minta dibetulkan sambil bergurau",
+   "S": "Betulkan sendiri dahulu secara senyap, kemudian beritahu dia pada masa lain",
+   "C": "Tandakan kesilapan satu demi satu dan minta dia menyemaknya"
+  },
+  "W03": {
+   "stem": "Ada kerja yang perlu dihantar esok pagi, tetapi baru petang ini anda diberitahu hala tujunya berubah.",
+   "D": "Putuskan segera apa yang dikekalkan dan dibuang, lalu mula bekerja",
+   "I": "Berbual dengan rakan sepasukan sampai timbul idea baharu",
+   "S": "Tanya sama ada yang lain lapang malam ini, kemudian susun semula tugas",
+   "C": "Jelaskan dahulu keperluan baharu dan senaraikan apa yang perlu diubah"
+  },
+  "W04": {
+   "stem": "Rakan sekerja mencadangkan cara baharu yang belum pernah dicuba dan meminta pendapat anda.",
+   "D": "Kalau rasa boleh, kata, \"Kita cuba saja minggu ini\"",
+   "I": "Makin lama makin teruja dan fikirkan cara supaya semua turut suka",
+   "S": "Berterima kasih atas cadangannya dan tanya bantuan apa yang diperlukan",
+   "C": "Tanya sama ada pernah dibuat dan apa yang mungkin bermasalah"
+  },
+  "W05": {
+   "stem": "Dalam mesyuarat, ada orang terus membantah cadangan anda.",
+   "D": "Jawab pada masa itu juga dan tegaskan pendirian anda",
+   "I": "Guna satu contoh untuk memulihkan suasana dan meraih sokongan",
+   "S": "Dengar kebimbangannya sampai habis dan cari jalan yang baik untuk kedua-dua pihak",
+   "C": "Tunjukkan data dan jawab persoalannya satu demi satu"
+  },
+  "W06": {
+   "stem": "Hari pertama di unit baharu. Ketua sedang bermesyuarat dan belum ada sesiapa membimbing anda.",
+   "D": "Cari sendiri sesuatu untuk dibuat dan mula bergerak",
+   "I": "Bertegur sapa dan berkenalan dengan rakan sekerja yang berdekatan",
+   "S": "Perhatikan cara orang lain bekerja tanpa mengganggu",
+   "C": "Baca dahulu dokumen dan peraturan yang diberikan"
+  },
+  "W07": {
+   "stem": "Syarikat bertukar kepada sistem baharu, dan mulai minggu depan semua perlu menggunakannya.",
+   "D": "Buka dan terus guna, belajar sambil buat",
+   "I": "Cuba bersama rakan sekerja dan berkongsi fungsi yang menarik",
+   "S": "Padankan dengan cara lama dan beralih sedikit demi sedikit",
+   "C": "Baca panduan sampai habis dahulu dan catat langkahnya"
+  },
+  "W08": {
+   "stem": "Rakan sekerja baru dimarahi ketua dan kembali ke mejanya dengan muram.",
+   "D": "Kata yang penting ialah cara membaikinya, dan bantu dia uruskan segera",
+   "I": "Buat lawak sedikit dan ajak dia pergi beli minuman",
+   "S": "Hantar mesej bertanya khabar supaya dia tahu ada orang yang peduli",
+   "C": "Bantu dia lihat di mana silapnya dan cara mengelakkannya lain kali"
+  },
+  "W09": {
+   "stem": "Anda sedar fail yang baru dihantar kepada pelanggan ialah versi lama.",
+   "D": "Segera hantar semula yang betul dengan penjelasan satu ayat",
+   "I": "Telefon pelanggan dan jelaskan dengan nada santai",
+   "S": "Maklumkan rakan yang turut membuat kerja ini supaya mereka tidak terjejas",
+   "C": "Semak dahulu beza versi lama dan baharu, kemudian tulis e-mel penjelasan"
+  },
+  "W10": {
+   "stem": "Anda sedang mengejar kerja apabila rakan sekerja datang meminta bantuan.",
+   "D": "Kata sekarang tidak sempat, tunggu selepas siap",
+   "I": "Berbual sekejap sambil bantu dia fikirkan siapa yang boleh diminta tolong",
+   "S": "Hentikan kerja sekejap dan tolong tengokkan",
+   "C": "Tanya apa yang perlu dibuat dan segera atau tidak, kemudian masukkan dalam giliran kerja"
+  },
+  "W11": {
+   "stem": "Ada seorang dalam kumpulan yang belum juga menghantar bahagiannya.",
+   "D": "Jumpa dia dan tetapkan tarikh akhir untuk menghantarnya",
+   "I": "Ajak dia berbual dan beri semangat supaya dia mahu bermula",
+   "S": "Tanya sama ada dia menghadapi kesukaran, dan ambil sebahagian jika perlu",
+   "C": "Senaraikan kemajuan dan tarikh akhir supaya semua dapat melihatnya"
+  },
+  "W12": {
+   "stem": "Ketua berkata laporan yang anda hantar \"boleh jadi lebih baik\".",
+   "D": "Tanya bahagian mana yang paling perlu diubah, betulkan dan terus hantar",
+   "I": "Berbual lebih lanjut sambil berkongsi idea baharu anda",
+   "S": "Kata baiklah, dan betulkan perlahan-lahan mengikut kehendaknya",
+   "C": "Minta dia jelaskan standardnya, kemudian semak semula setiap perkara"
+  },
+  "W13": {
+   "stem": "Anda perlu memilih pembekal untuk syarikat.",
+   "D": "Pilih yang paling dapat mengejar jadual dan cepat-cepat tandatangani kontrak",
+   "I": "Ajak berjumpa dan berbual untuk lihat serasi atau tidak",
+   "S": "Utamakan yang pernah bekerjasama dan boleh dipercayai",
+   "C": "Senaraikan kriteria, beri markah dan pilih yang paling tinggi"
+  },
+  "W14": {
+   "stem": "Maklumat yang dijanjikan jabatan lain belum juga sampai selepas dua hari.",
+   "D": "Telefon untuk mendesak dan minta masa yang pasti",
+   "I": "Pergi berbual dengan mereka dan sebut hal itu sambil lalu",
+   "S": "Tunggu sehari lagi, mungkin mereka pun sibuk",
+   "C": "Semak tarikh yang dipersetujui, kemudian e-mel bertanya bersama rekodnya"
+  },
+  "W15": {
+   "stem": "Kerja hari ini siap awal, dan ada dua jam lagi sebelum waktu balik.",
+   "D": "Terus mulakan tugas penting yang seterusnya",
+   "I": "Berbual dengan rakan sekerja tentang idea baharu",
+   "S": "Lihat kalau ada yang tidak menang tangan dan hulurkan bantuan",
+   "C": "Semak semula kerja hari ini dan kemaskan fail"
+  },
+  "W16": {
+   "stem": "Anda ada idea baharu dan mahu ketua bersetuju.",
+   "D": "Nyatakan kesimpulan dan manfaatnya dahulu, kemudian minta keputusan pada masa itu juga",
+   "I": "Ceritakan dengan hidup supaya dia turut teruja",
+   "S": "Berbincang dengan rakan sekerja secara peribadi dahulu dan dapatkan sokongan mereka",
+   "C": "Sediakan data dan kemungkinan risiko sebelum membentangkannya"
+  },
+  "Q03": {
+   "stem": "Ini soalan semakan. Sila pilih \"Biru\".",
+   "D": "Biru",
+   "I": "Kuning",
+   "S": "Merah",
+   "C": "Hijau"
+  },
+  "Q04": {
+   "stem": "Ini juga soalan semakan. Sila pilih \"Rabu\".",
+   "D": "Isnin",
+   "I": "Jumaat",
+   "S": "Rabu",
+   "C": "Sabtu"
+  }
  },
  "R": {
   "D": {

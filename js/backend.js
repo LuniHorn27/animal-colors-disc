@@ -24,7 +24,7 @@
 (function () {
   'use strict';
   const CFG = window.DISC_CONFIG || {};
-  const BANK_VERSION = 'v0.4';
+  const BANK_VERSION = 'v0.4';          // 1–5 分的舊題；情境題的版本在 js/scenario-bank.js
   const SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
   const SUPABASE_SRI = 'sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o';
   const TURNSTILE_JS = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
@@ -174,7 +174,7 @@
     const name = (info.name || '').trim().slice(0, 40), email = (info.email || '').trim();
     const p = {
       sid: st.sid,                             // 號碼牌：重送時伺服器靠它辨認，不會多存一筆
-      bank_version: BANK_VERSION,
+      bank_version: st.orders ? window.ScenarioBank.BANK_VERSION : BANK_VERSION,
       seq: st.seq,
       answers: st.answers,
       times: Object.fromEntries(st.seq.map((id) => [id, Math.min(MAX_MS, Math.max(0, Math.round((st.times || {})[id] || 0)))])),
@@ -184,6 +184,7 @@
       blind: st.blind || null,
       blind2: st.blind2 || null,
     };
+    if (st.orders) p.orders = st.orders;       // 情境題：每題四個做法的顯示順序
     if (name || email) p.contact = { name, email };
     // 勾選「想進一步了解」才送；電話、LINE ID 可以是空字串
     if (info.followup) p.followup = { phone: info.followup.phone || '', line: info.followup.line || '' };

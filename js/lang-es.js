@@ -24,7 +24,7 @@ window.DISC_LANG_ES = {
  },
  "ui": {
   "site.title": "¿Qué animal llevas dentro? | Test DISC de estilos de comportamiento",
-  "site.desc": "Todos llevamos dentro un tigre, un pavo real, un koala y un búho, en distinta medida. Haz el test DISC: 46 preguntas, unos 5–10 minutos, y descubre cuál es el tuyo.",
+  "site.desc": "Todos llevamos dentro un tigre, un pavo real, un koala y un búho, en distinta medida. Haz el test DISC: 27 preguntas, unos 5–10 minutos, y descubre cuál es el tuyo.",
   "bar.brand": "¿Qué animal llevas dentro?",
   "bar.nav": "Navegación del sitio",
   "bar.disc": "Qué es el test DISC",
@@ -74,7 +74,11 @@ window.DISC_LANG_ES = {
   "home.tcode.S": "S Serenidad",
   "home.tcode.C": "C Cumplimiento",
   "home.p1": "Todos llevamos dentro los cuatro animales, en distinta medida. Ningún tipo es mejor que otro: cada uno tiene sus puntos fuertes y sus puntos ciegos.",
-  "home.p2": "Son 46 preguntas y lleva unos 5–10 minutos. Déjate guiar por tu primera impresión y elige lo que mejor te describe hoy, no cómo te gustaría ser.",
+  "home.p2": "Son 27 preguntas y lleva unos 5–10 minutos. Cada una es una pequeña situación cotidiana. Déjate guiar por tu primera impresión y elige lo que sueles hacer, no lo que crees que deberías hacer.",
+  "sc.hint": "Elige lo que harías de verdad",
+  "sc.kbd": "También puedes responder con las teclas 1–4",
+  "sc.aria": "Elige lo que más se parece a ti",
+  "vs.fixed": "Cada puntuación es la proporción de veces que elegiste la forma de actuar de ese animal. Las cuatro suman alrededor de 100, así que la media de todo el mundo es 25. Indican cuánto pesa cada animal en ti, no tu capacidad ni si es bueno o malo.",
   "home.p3": "Al terminar recibirás gratis un informe personal con tu animal interior, los gráficos de tus cuatro tendencias y sugerencias sobre comunicación y profesión.",
   "home.note": "Nota: el resultado es solo orientativo y no mide tus capacidades. Guardaremos tus respuestas para mejorar el test y el sistema, y no las usaremos para ningún otro fin. ",
   "home.see": "Consulta nuestra ",
@@ -206,7 +210,7 @@ window.DISC_LANG_ES = {
   "sync.retry": "Enviar de nuevo",
   "sync.retrying": "Enviando…",
   "warn.mid": "Has elegido \"Ni sí ni no\" en la mayoría de las preguntas, así que este resultado es menos fiable. Para afinarlo, puedes repetir el test y elegir más a menudo \"Me describe bastante\" o \"Me describe poco\".",
-  "warn.fast": "Esta vez has respondido muy rápido, o has elegido la misma respuesta muchas veces seguidas, así que el resultado puede no ser preciso.",
+  "warn.fast": "Esta vez has respondido muy rápido, o has elegido la misma respuesta o posición muchas veces seguidas, así que el resultado puede no ser preciso.",
   "again": "Empezar de nuevo",
   "again.confirm": "Si empiezas de nuevo, se borrará este resultado y no se puede deshacer. Te recomendamos guardar antes la imagen.",
   "again.keep": "Conservar mi resultado",
@@ -550,6 +554,246 @@ window.DISC_LANG_ES = {
    "Valoro la precisión y la calidad, y reúno información antes de decidir.",
    "Trabajo con método, cuido los detalles y me gustan los entornos con normas claras."
   ]
+ },
+ "sc": {
+  "L01": {
+   "stem": "Has hecho planes con tres amigos para el fin de semana. Después de tres días de mensajes, aún no hay sitio elegido.",
+   "D": "Elegir un sitio y preguntar: \"¿Vamos aquí?\"",
+   "I": "Mandar unas fotos bonitas y contagiar las ganas de ir",
+   "S": "Preguntar adónde quieren ir a quienes aún no han dicho nada",
+   "C": "Mirar trayecto, precio y tiempo, y hacer una lista para comparar"
+  },
+  "L02": {
+   "stem": "Cenas con amigos. Tras cuarenta minutos llega tu plato, pero no es el que pediste, y los demás ya están comiendo.",
+   "D": "Llamar al camarero y pedir que traiga lo que habías pedido",
+   "I": "Bromear con tus amigos y luego decírselo al camarero con una sonrisa",
+   "S": "Comértelo igualmente: está bien y no quieres hacer esperar a nadie",
+   "C": "Mirar primero la nota del pedido para ver dónde estuvo el error"
+  },
+  "L03": {
+   "stem": "La mañana de la excursión llueve a cántaros y el plan original ya no sirve.",
+   "D": "Cambiar enseguida a un sitio cubierto y poner a todos en marcha",
+   "I": "Decir que con lluvia también se pasa bien y animar al grupo",
+   "S": "Preguntar si aún les apetece salir y decidirlo juntos",
+   "C": "Mirar cuándo parará de llover y rehacer el plan"
+  },
+  "L04": {
+   "stem": "Un buen amigo te dice de repente que quiere dejar el trabajo y abrir una cafetería. Te pregunta qué te parece.",
+   "D": "Decirle claramente si lo ves viable o no",
+   "I": "Entusiasmarte con él y empezar a pensar nombres para el local",
+   "S": "Dejar que hable y preguntarle si el trabajo le está agotando",
+   "C": "Preguntarle si ha calculado el dinero, el alquiler y la clientela"
+  },
+  "L05": {
+   "stem": "Tu familia no está de acuerdo con una decisión tuya y el tema vuelve a salir en la cena.",
+   "D": "Decir que ya está decidido y que no hay más que hablar",
+   "I": "Contarlo con buen humor para que también les acabe gustando",
+   "S": "Escuchar qué les preocupa, sin prisa por rebatirlo",
+   "C": "Explicar una por una las razones que has tenido en cuenta"
+  },
+  "L06": {
+   "stem": "Vas a una actividad por primera vez. Llegas y nadie te dice qué hay que hacer.",
+   "D": "Buscar a quien organiza, aclararlo y ponerte en marcha",
+   "I": "Charlar con quien tienes al lado y hacer amigos enseguida",
+   "S": "Hacer lo que hacen los demás y adaptarte poco a poco",
+   "C": "Leer primero los carteles y el programa"
+  },
+  "L07": {
+   "stem": "Has comprado un armario para montar en casa. Abres la caja y hay muchísimas piezas.",
+   "D": "Mirar la foto y empezar; si te atascas, ya lo resolverás",
+   "I": "Buscar a alguien para montarlo juntos, que es más divertido",
+   "S": "Elegir una tarde sin prisas y montarlo con calma",
+   "C": "Contar primero las piezas y seguir las instrucciones paso a paso"
+  },
+  "L08": {
+   "stem": "Una amiga que acaba de romper con su pareja te llama por la noche.",
+   "D": "Ayudarla a pensar qué hacer ahora, para que tenga en qué ocuparse",
+   "I": "Invitarla a dar una vuelta y buscar la forma de hacerla reír",
+   "S": "Escucharla en silencio todo el tiempo que quiera hablar",
+   "C": "Repasar con ella lo ocurrido desde el principio para ver qué falló"
+  },
+  "L09": {
+   "stem": "Te equivocaste de hora y un amigo te ha esperado media hora en el restaurante.",
+   "D": "Pedir perdón en una frase, decir que invitas tú y pedir ya la comida",
+   "I": "Disculparte de forma exagerada y divertida hasta que se ría",
+   "S": "Preguntarle si se le ha hecho pesado y estar pendiente de él toda la noche",
+   "C": "Explicar en qué te confundiste y poner un aviso la próxima vez"
+  },
+  "L10": {
+   "stem": "Una amiga te pide ayuda con su mudanza este fin de semana, pero ya tienes planes.",
+   "D": "Decirle que este fin de semana no puedes y proponer otro día",
+   "I": "Animar a la gente en el grupo para que vayan varios a ayudarla",
+   "S": "Buscar la manera de mover tus planes para ir a ayudarla",
+   "C": "Preguntar cuánto hay y cuánto se tardará, y ver si te encaja"
+  },
+  "L11": {
+   "stem": "Le toca lavar los platos a alguien de tu familia, pero llevan dos días ahí.",
+   "D": "Decirle que los lave ahora mismo",
+   "I": "Recordárselo con una broma",
+   "S": "Lavarlos tú, que no vale la pena enfadarse por eso",
+   "C": "Proponer una tabla de tareas que diga quién hace qué"
+  },
+  "L12": {
+   "stem": "Un amigo te cuenta que algo que dijiste la última vez le molestó.",
+   "D": "Preguntar qué frase fue y aclararlo en ese momento",
+   "I": "Decir enseguida que no iba con esa intención y animarle",
+   "S": "Pedirle perdón y tener más cuidado al hablar con él",
+   "C": "Repasar lo que dijiste y entender por qué le molestó"
+  },
+  "L13": {
+   "stem": "Se te ha roto el teléfono y necesitas uno nuevo.",
+   "D": "Ir a la tienda, comprar el que te guste y resolverlo ese mismo día",
+   "I": "Preguntar a tus amigos cuál usan y decidir charlando",
+   "S": "Comprar uno parecido al que tenías, porque ya te resulta cómodo",
+   "C": "Comparar características y precios antes de decidir"
+  },
+  "L14": {
+   "stem": "Llegas a un restaurante de moda y hay cuarenta grupos delante.",
+   "D": "No esperar e ir enseguida a otro sitio",
+   "I": "Charlar y hacer fotos; hacer cola también puede ser divertido",
+   "S": "Si a tus amigos les apetece, esperar con ellos sin prisa",
+   "C": "Calcular cuánto habrá que esperar y decidir si merece la pena"
+  },
+  "L15": {
+   "stem": "Se cancela tu plan y de repente tienes todo el sábado libre.",
+   "D": "Terminar de una vez algo que llevas tiempo queriendo hacer",
+   "I": "Buscar enseguida a alguien para salir",
+   "S": "Quedarte en casa y descansar a tu ritmo de siempre",
+   "C": "Ordenar la habitación y repasar tu lista de pendientes"
+  },
+  "L16": {
+   "stem": "Quieres convencer a tu familia de pasar las fiestas en otro lugar este año.",
+   "D": "Decir lo que quieres y pedir que se decida esta semana",
+   "I": "Contar lo divertido que es aquello hasta que todos quieran ir",
+   "S": "Preguntar a cada uno qué le importa y hablarlo con calma",
+   "C": "Preparar el plan y los gastos, y luego enseñárselo a todos"
+  },
+  "W01": {
+   "stem": "Tu grupo lleva una hora reunido y todavía no ha decidido cómo hacerlo.",
+   "D": "Decir: \"Empecemos así y, si hay problemas, lo cambiamos\"",
+   "I": "Contar un ejemplo muy visual para recuperar el interés de todos",
+   "S": "Invitar a dar su opinión a quienes aún no han hablado",
+   "C": "Escribir los pros y contras de cada opción y compararlos uno a uno"
+  },
+  "W02": {
+   "stem": "El archivo que te ha mandado un compañero tiene cifras mal, y lo necesitas esta tarde.",
+   "D": "Llamarle y pedirle que lo corrija en menos de una hora",
+   "I": "Mandarle un mensaje simpático y pedirle los cambios entre bromas",
+   "S": "Corregirlo tú sin decir nada y comentárselo en otro momento",
+   "C": "Marcar los errores uno por uno y pedirle que los revise"
+  },
+  "W03": {
+   "stem": "Hay que entregar algo mañana temprano y esta tarde te avisan de que cambia el enfoque.",
+   "D": "Decidir al momento qué se queda y qué se quita, y ponerte a ello",
+   "I": "Hablarlo con alguien del equipo y dejar que salgan ideas nuevas",
+   "S": "Preguntar a los demás si pueden esta noche y reajustar el reparto",
+   "C": "Aclarar primero los nuevos requisitos y listar lo que hay que cambiar"
+  },
+  "W04": {
+   "stem": "Una compañera propone una forma nueva que nadie ha probado y te pide tu opinión.",
+   "D": "Si te parece bien, decir: \"Pues probémoslo esta semana\"",
+   "I": "Entusiasmarte cada vez más y pensar cómo hacer que guste a todos",
+   "S": "Agradecerle que lo proponga y preguntarle qué ayuda necesita",
+   "C": "Preguntar si hay precedentes y qué podría salir mal"
+  },
+  "W05": {
+   "stem": "En una reunión, alguien se opone abiertamente a tu propuesta.",
+   "D": "Responder en el momento y dejar clara tu postura",
+   "I": "Usar un ejemplo para mejorar el ambiente y ganar apoyos",
+   "S": "Escuchar sus dudas y buscar algo que sirva a las dos partes",
+   "C": "Sacar los datos y responder a sus objeciones punto por punto"
+  },
+  "W06": {
+   "stem": "Es tu primer día en un equipo nuevo. Tu jefe está reunido y nadie te ha explicado nada aún.",
+   "D": "Buscar por tu cuenta algo que hacer y empezar",
+   "I": "Ir saludando y conocer a la gente que tienes cerca",
+   "S": "Observar cómo trabajan los demás sin molestar",
+   "C": "Leer primero los documentos y las normas que te han dado"
+  },
+  "W07": {
+   "stem": "Tu empresa cambia de sistema y todos tendrán que usarlo desde la semana que viene.",
+   "D": "Abrirlo y aprender sobre la marcha",
+   "I": "Probarlo con alguien del trabajo y compartir las funciones divertidas",
+   "S": "Compararlo con tu forma habitual de trabajar y cambiar poco a poco",
+   "C": "Leer antes las instrucciones y anotar los pasos"
+  },
+  "W08": {
+   "stem": "El jefe acaba de regañar a un compañero, que vuelve a su mesa muy desanimado.",
+   "D": "Decirle que lo importante es arreglarlo y ayudarle a hacerlo ya",
+   "I": "Hacerle un par de bromas y llevártelo a tomar algo",
+   "S": "Escribirle para saber cómo está, que sepa que cuenta con alguien",
+   "C": "Ayudarle a ver dónde estuvo el fallo y cómo evitarlo otra vez"
+  },
+  "W09": {
+   "stem": "Te das cuenta de que el archivo que acabas de enviar a un cliente es una versión antigua.",
+   "D": "Reenviar enseguida el correcto con una frase de explicación",
+   "I": "Llamar al cliente y explicárselo en tono distendido",
+   "S": "Avisar a quienes trabajan contigo en esto para que no les afecte",
+   "C": "Comprobar en qué se diferencian las versiones y escribir para explicarlo"
+  },
+  "W10": {
+   "stem": "Vas con prisa para terminar algo y una compañera viene a pedirte ayuda.",
+   "D": "Decirle que ahora no puedes, que mejor cuando termines",
+   "I": "Charlar un momento y ayudarla a pensar a quién más acudir",
+   "S": "Dejar lo que estás haciendo y echarle un vistazo",
+   "C": "Preguntar qué es y si es urgente, y darle un turno en tu lista"
+  },
+  "W11": {
+   "stem": "Una persona del grupo sigue sin entregar su parte.",
+   "D": "Hablar con ella y fijar una fecha límite",
+   "I": "Charlar con ella y animarla para que le entren ganas de empezar",
+   "S": "Preguntarle si tiene dificultades y, si hace falta, asumir una parte",
+   "C": "Poner el avance y los plazos por escrito, a la vista de todos"
+  },
+  "W12": {
+   "stem": "Tu jefa dice que el informe que entregaste \"podría estar mejor\".",
+   "D": "Preguntarle qué es lo que más quiere cambiar, corregirlo y entregarlo ya",
+   "I": "Hablar un poco más con ella y contarle tus nuevas ideas",
+   "S": "Decir que sí e ir haciendo los cambios que pide",
+   "C": "Pedirle que explique el criterio y revisar otra vez punto por punto"
+  },
+  "W13": {
+   "stem": "Tienes que elegir un proveedor para tu empresa.",
+   "D": "Elegir al que mejor cumpla los plazos y firmar cuanto antes",
+   "I": "Reunirte para charlar y ver si hay buena sintonía",
+   "S": "Buscar primero entre los que ya conoces y te dan confianza",
+   "C": "Listar los criterios, puntuar a cada uno y elegir al de más puntos"
+  },
+  "W14": {
+   "stem": "Otro departamento prometió unos datos, pero han pasado dos días y no han llegado.",
+   "D": "Llamar para reclamarlos y pedir una hora concreta",
+   "I": "Acercarte a charlar un rato y mencionarlo de paso",
+   "S": "Esperar un día más; seguramente también tienen mucho trabajo",
+   "C": "Buscar la fecha acordada y escribirles adjuntando el registro"
+  },
+  "W15": {
+   "stem": "Has terminado pronto el trabajo de hoy y quedan dos horas de jornada.",
+   "D": "Empezar ya la siguiente tarea importante",
+   "I": "Charlar con tus compañeros sobre ideas recientes",
+   "S": "Ver si alguien va con el agua al cuello y echarle una mano",
+   "C": "Repasar lo que has hecho hoy y ordenar tus archivos"
+  },
+  "W16": {
+   "stem": "Tienes una idea nueva y quieres que tu jefe diga que sí.",
+   "D": "Empezar por la conclusión y las ventajas, y pedirle que decida ya",
+   "I": "Contarle una historia con vida para que también se entusiasme",
+   "S": "Hablarlo antes en privado con tus compañeros y lograr su apoyo",
+   "C": "Preparar los datos y los posibles riesgos antes de presentarla"
+  },
+  "Q03": {
+   "stem": "Esta es una pregunta de control. Elige \"Azul\".",
+   "D": "Azul",
+   "I": "Amarillo",
+   "S": "Rojo",
+   "C": "Verde"
+  },
+  "Q04": {
+   "stem": "Esta también es una pregunta de control. Elige \"Miércoles\".",
+   "D": "Lunes",
+   "I": "Viernes",
+   "S": "Miércoles",
+   "C": "Sábado"
+  }
  },
  "R": {
   "D": {

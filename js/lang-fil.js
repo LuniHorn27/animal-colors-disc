@@ -24,7 +24,7 @@ window.DISC_LANG_FIL = {
  },
  "ui": {
   "site.title": "Anong Hayop ang Nasa Loob Mo? | DISC Behavioral Style Test",
-  "site.desc": "May Tigre, Paboreal, Koala, at Kuwago sa loob ng bawat isa, magkakaiba lang ang dami. 46 na tanong, mga 5–10 minuto, para malaman kung anong hayop ang nasa loob mo.",
+  "site.desc": "May Tigre, Paboreal, Koala, at Kuwago sa loob ng bawat isa, magkakaiba lang ang dami. 27 na tanong, mga 5–10 minuto, para malaman kung anong hayop ang nasa loob mo.",
   "bar.brand": "Anong Hayop ang Nasa Loob Mo?",
   "bar.nav": "Navigation ng site",
   "bar.disc": "Tungkol sa DISC Behavioral Style Test",
@@ -74,7 +74,11 @@ window.DISC_LANG_FIL = {
   "home.tcode.S": "S Steadiness",
   "home.tcode.C": "C Conscientiousness",
   "home.p1": "Nasa loob ng bawat isa ang apat na hayop, magkakaiba lang ang dami. Walang uri na mas magaling sa iba; may kani-kaniyang lakas at blind spot ang bawat isa.",
-  "home.p2": "46 na tanong, mga 5–10 minuto. Sundin ang unang pakiramdam at piliin ang pinakatugma sa iyo, hindi ang gusto mong maging.",
+  "home.p2": "27 na tanong, mga 5–10 minuto. Bawat isa ay maliit na sitwasyon sa araw-araw. Sundin ang unang pakiramdam at piliin ang karaniwan mong gagawin, hindi ang sa tingin mo ay dapat gawin.",
+  "sc.hint": "Piliin ang talagang gagawin mo",
+  "sc.kbd": "Puwede ring sumagot gamit ang number keys 1–4",
+  "sc.aria": "Piliin ang pinakakatulad mo",
+  "vs.fixed": "Ang score ay porsiyento ng beses na pinili mo ang paraan ng pagkilos ng hayop na iyon. Mga 100 ang kabuuan ng apat, kaya 25 ang average ng lahat. Ipinapakita nito kung gaano kalaki ang bahagi ng bawat hayop sa iyo, hindi ang kakayahan, o kung mabuti o masama.",
   "home.p3": "Pagkatapos, makakakuha ka ng libreng personal na report: ang hayop sa loob mo, mga chart ng apat na tendensiya mo, at mga mungkahi sa pakikipag-usap at career.",
   "home.note": "Paalala: Gabay lang ang result at hindi ito score ng kakayahan mo. Ise-save ang mga sagot mo para mapahusay ang test at ang system, at hindi gagamitin sa ibang layunin. ",
   "home.see": "Basahin ang aming ",
@@ -206,7 +210,7 @@ window.DISC_LANG_FIL = {
   "sync.retry": "Ipadala ulit",
   "sync.retrying": "Ipinapadala…",
   "warn.mid": "\"Katamtaman\" ang pinili mo sa karamihan ng tanong, kaya hindi gaanong maaasahan ang result na ito. Para sa mas tumpak na result, puwede kang mag-test ulit at subukang piliin ang \"Medyo tugma\" o \"Medyo hindi tugma.\"",
-  "warn.fast": "Medyo mabilis ang pagsagot mo ngayon, o maraming beses na magkakasunod na pareho ang pinili mo, kaya baka hindi tumpak ang result.",
+  "warn.fast": "Medyo mabilis ang pagsagot mo ngayon, o maraming beses na magkakasunod na pareho ang pinili mong sagot o puwesto, kaya baka hindi tumpak ang result.",
   "again": "Magsimula ulit",
   "again.confirm": "Kapag nagsimula ka ulit, mabubura ang result na ito at hindi na mababawi. Mas mabuting i-save muna ang larawan ng result.",
   "again.keep": "Itago ang result ko",
@@ -550,6 +554,246 @@ window.DISC_LANG_FIL = {
    "Mahalaga sa akin ang katumpakan at kalidad, at nangangalap ako ng impormasyon bago magdesisyon.",
    "Organisado ako, mapagbigay-pansin sa detalye, at gusto ko ang kapaligirang may malinaw na pamantayan."
   ]
+ },
+ "sc": {
+  "L01": {
+   "stem": "Balak ninyong apat na magkakaibigan na lumabas ngayong weekend. Tatlong araw na kayong nag-uusap sa group chat, wala pa ring napiling lugar.",
+   "D": "Pumili ng isang lugar at magtanong agad, \"Dito na lang, okay ba?\"",
+   "I": "Mag-send ng magagandang picture hanggang gustong-gusto na ng lahat na umalis",
+   "S": "Tanungin ang mga hindi pa nagsasalita kung saan nila gustong pumunta",
+   "C": "Alamin ang biyahe, gastos, at panahon, at ilista para maikumpara"
+  },
+  "L02": {
+   "stem": "Kumakain kayo ng mga kaibigan mo. Pagkatapos ng apatnapung minuto, maling pagkain ang dumating sa iyo, at kumakain na ang lahat.",
+   "D": "Tawagin ang waiter at ipapalit sa talagang inorder mo",
+   "I": "Gawing biro kasama ang mga kaibigan, saka sabihin sa waiter nang nakangiti",
+   "S": "Kainin na lang dahil ayos naman, at ayaw mong maghintay ang iba",
+   "C": "Tingnan muna ang order slip para malaman kung saan nagkamali"
+  },
+  "L03": {
+   "stem": "Umaga ng lakad ninyo, bumuhos ang malakas na ulan. Hindi na matutuloy ang orihinal na plano.",
+   "D": "Lumipat agad sa indoor na lugar at yayain nang umalis ang lahat",
+   "I": "Sabihing masaya rin kahit umuulan, at pasayahin ang grupo",
+   "S": "Tanungin kung gusto pa nilang lumabas, saka magdesisyon nang sama-sama",
+   "C": "Alamin kung kailan titigil ang ulan at ayusin ulit ang schedule"
+  },
+  "L04": {
+   "stem": "Biglang sinabi ng matalik mong kaibigan na gusto niyang mag-resign at magbukas ng café. Tinanong niya kung ano sa tingin mo.",
+   "D": "Sabihin nang diretso kung sa tingin mo ay uubra ito o hindi",
+   "I": "Ma-excite kasama niya at mag-isip na ng pangalan ng café",
+   "S": "Makinig sa kuwento niya at itanong kung napapagod na ba siya sa trabaho",
+   "C": "Itanong kung nakuwenta na niya ang puhunan, upa, at mga customer"
+  },
+  "L05": {
+   "stem": "Hindi sang-ayon ang pamilya mo sa isang desisyon mo, at napag-usapan na naman ito sa hapunan.",
+   "D": "Sabihing nakapagdesisyon ka na at hindi na kailangang pag-usapan",
+   "I": "Idaan sa magaan na usapan hanggang magustuhan din nila",
+   "S": "Pakinggan ang inaalala nila nang hindi agad kumokontra",
+   "C": "Ipaliwanag isa-isa ang mga dahilang pinag-isipan mo"
+  },
+  "L06": {
+   "stem": "Unang beses mong sumali sa isang event. Pagdating mo, walang nagsasabi kung ano ang dapat gawin.",
+   "D": "Hanapin ang organizer, linawin ang gagawin, at kumilos na",
+   "I": "Makipagkuwentuhan sa katabi at makipagkaibigan agad",
+   "S": "Sumabay sa ginagawa ng iba at unti-unting masanay",
+   "C": "Basahin muna ang mga paalala at ang programa"
+  },
+  "L07": {
+   "stem": "Bumili ka ng cabinet na ikaw mismo ang magbubuo. Pagbukas mo, ang dami palang piyesa.",
+   "D": "Sulyapan ang picture at simulan na; saka na ang problema",
+   "I": "Magyaya ng kasama dahil mas masayang magbuo habang nagkukuwentuhan",
+   "S": "Pumili ng hapong walang hinahabol at buuin nang dahan-dahan",
+   "C": "Bilangin muna ang mga piyesa, saka sundin ang manual nang paisa-isa"
+  },
+  "L08": {
+   "stem": "Tumawag sa iyo isang gabi ang kaibigan mong kahihiwalay lang sa karelasyon.",
+   "D": "Tulungan siyang isipin ang susunod na gagawin para may mapagkaabalahan",
+   "I": "Yayain siyang lumabas at humanap ng paraan para mapatawa siya",
+   "S": "Tahimik na makinig hanggang gusto niyang magkuwento",
+   "C": "Samahan siyang balikan ang nangyari mula simula para makita ang problema"
+  },
+  "L09": {
+   "stem": "Nagkamali ka ng oras kaya naghintay ang kaibigan mo sa restaurant nang kalahating oras.",
+   "D": "Mag-sorry nang maikli, sabihing sagot mo na, at umorder agad",
+   "I": "Mag-sorry nang napaka-OA hanggang matawa siya",
+   "S": "Itanong kung napagod siya sa paghihintay, at alagaan ang mood niya buong gabi",
+   "C": "Ipaliwanag kung saan ka nagkamali, at mag-set ng reminder sa susunod"
+  },
+  "L10": {
+   "stem": "Nagpapatulong ang kaibigan mo sa paglipat ng bahay ngayong weekend, pero may lakad ka na.",
+   "D": "Sabihing hindi ka puwede ngayong linggo at mag-alok ng ibang araw",
+   "I": "Magyaya sa group chat para marami ang tumulong sa kaniya",
+   "S": "Gawan ng paraang mailipat ang sarili mong lakad para makatulong",
+   "C": "Itanong muna kung gaano karami at katagal, saka tingnan kung kaya sa oras"
+  },
+  "L11": {
+   "stem": "Kapamilya mo ang nakatokang maghugas ng pinggan, pero dalawang araw na itong nakatambak.",
+   "D": "Sabihan siyang hugasan na ngayon din",
+   "I": "Ipaalala sa kaniya nang pabiro",
+   "S": "Ikaw na ang maghugas para walang samaan ng loob",
+   "C": "Magmungkahi ng listahan ng gawaing-bahay kung sino ang gagawa ng ano"
+  },
+  "L12": {
+   "stem": "Sinabi ng kaibigan mo na hindi niya nagustuhan ang isang sinabi mo noong nakaraan.",
+   "D": "Itanong kung alin doon at linawin agad",
+   "I": "Sabihin agad na hindi iyon ang ibig mong sabihin, at pasayahin siya",
+   "S": "Humingi ng tawad at mas mag-ingat sa pakikipag-usap sa kaniya",
+   "C": "Balikan ang sinabi mo at unawain kung bakit siya nasaktan"
+  },
+  "L13": {
+   "stem": "Nasira ang phone mo at kailangan mong bumili ng bago.",
+   "D": "Pumunta sa tindahan, bilhin ang magustuhan, tapos agad sa araw na iyon",
+   "I": "Itanong sa mga kaibigan kung ano ang gamit nila at magdesisyon habang nagkukuwentuhan",
+   "S": "Bumili ng halos kapareho ng dati dahil sanay ka na",
+   "C": "Ikumpara ang specs at presyo bago magdesisyon"
+  },
+  "L14": {
+   "stem": "Dumating kayo sa sikat na restaurant, at apatnapung grupo pa ang nauuna sa pila.",
+   "D": "Huwag nang maghintay at lumipat agad sa iba",
+   "I": "Magkuwentuhan at mag-picture dahil puwede ring maging masaya ang pagpila",
+   "S": "Kung gusto ng mga kaibigan mong kumain doon, samahan silang maghintay",
+   "C": "Tantiyahin kung gaano katagal, saka magpasya kung sulit"
+  },
+  "L15": {
+   "stem": "Nakansela ang lakad mo, at bigla kang nagkaroon ng isang buong libreng Sabado.",
+   "D": "Tapusin nang isang bagsakan ang matagal mo nang gustong matapos",
+   "I": "Magyaya agad ng makakasamang lumabas",
+   "S": "Manatili sa bahay at magpahinga nang walang pagmamadali",
+   "C": "Ayusin ang kuwarto at ang listahan ng mga gagawin"
+  },
+  "L16": {
+   "stem": "Gusto mong kumbinsihin ang pamilya mo na sa ibang lugar magdiwang ng holidays ngayong taon.",
+   "D": "Sabihin ang gusto mo at hilinging magdesisyon ang lahat ngayong linggo",
+   "I": "Ikuwento kung gaano kasaya roon hanggang gustong-gusto na nilang pumunta",
+   "S": "Tanungin ang bawat isa kung ano ang mahalaga sa kanila at pag-usapan nang dahan-dahan",
+   "C": "Ayusin muna ang plano at gastos, saka ipakita sa lahat"
+  },
+  "W01": {
+   "stem": "Isang oras nang nagmi-meeting ang grupo ninyo, pero wala pa ring napagkakasunduang paraan.",
+   "D": "Sabihing, \"Ito na muna ang gawin natin, baguhin na lang kung may problema\"",
+   "I": "Magkuwento ng buhay na halimbawa para maging interesado ulit ang lahat",
+   "S": "Hingin ang opinyon ng mga hindi pa nagsasalita",
+   "C": "Isulat ang pros at cons ng bawat paraan at pagkumparahin isa-isa"
+  },
+  "W02": {
+   "stem": "May ilang maling numero sa file na ipinadala ng katrabaho mo, at kailangan mo ito mamayang hapon.",
+   "D": "Tawagan siya at ipaayos ito sa loob ng isang oras",
+   "I": "Mag-message nang magaan at ipaayos ito habang nagbibiro",
+   "S": "Ayusin muna nang tahimik, saka na lang banggitin sa kaniya",
+   "C": "Markahan isa-isa ang mga mali at ipa-check sa kaniya"
+  },
+  "W03": {
+   "stem": "May ipapasa bukas ng umaga, pero ngayong hapon lang sinabing babaguhin ang direksiyon.",
+   "D": "Magpasya agad kung ano ang ititira at aalisin, at simulan na",
+   "I": "Makipagkuwentuhan sa kasama hanggang may lumabas na bagong ideya",
+   "S": "Itanong kung puwede ang mga kasama ngayong gabi, saka ayusin ang hatian",
+   "C": "Linawin muna ang bagong hinihingi at ilista ang mga kailangang baguhin"
+  },
+  "W04": {
+   "stem": "Nagmungkahi ang katrabaho mo ng bagong paraang wala pang sumusubok, at hiningi ang opinyon mo.",
+   "D": "Kung mukhang puwede, sabihing, \"Sige, subukan natin ngayong linggo\"",
+   "I": "Lalong ma-excite at mag-isip kung paano ito magugustuhan ng lahat",
+   "S": "Magpasalamat sa mungkahi niya at itanong kung anong tulong ang kailangan",
+   "C": "Itanong kung may nakagawa na nito at kung ano ang puwedeng magkaproblema"
+  },
+  "W05": {
+   "stem": "Sa meeting, may tahasang kumontra sa proposal mo.",
+   "D": "Sumagot agad at linawin ang paninindigan mo",
+   "I": "Gumamit ng halimbawa para gumaan ang usapan at makuha ang suporta ng lahat",
+   "S": "Pakinggan nang buo ang alalahanin niya at humanap ng paraang mabuti sa dalawang panig",
+   "C": "Ilabas ang data at sagutin isa-isa ang mga tanong niya"
+  },
+  "W06": {
+   "stem": "Unang araw mo sa bagong team. Nasa meeting ang boss mo at wala pang gumagabay sa iyo.",
+   "D": "Humanap ng magagawa at magsimula na",
+   "I": "Bumati sa mga tao at kilalanin ang mga katrabahong malapit sa iyo",
+   "S": "Panoorin kung paano magtrabaho ang iba nang hindi nakakaabala",
+   "C": "Basahin muna ang mga dokumento at patakarang ibinigay sa iyo"
+  },
+  "W07": {
+   "stem": "Nagpalit ng system ang kompanya, at gagamitin na ito ng lahat simula sa susunod na linggo.",
+   "D": "Buksan agad at matuto habang ginagamit",
+   "I": "Subukan kasama ang katrabaho at magbahagian ng nakakatuwang feature",
+   "S": "Itapat sa dating nakasanayan at unti-unting lumipat",
+   "C": "Basahin muna nang buo ang instructions at isulat ang mga hakbang"
+  },
+  "W08": {
+   "stem": "Kakapagalit lang ng boss sa katrabaho mo, at malungkot siyang bumalik sa mesa niya.",
+   "D": "Sabihing ang mahalaga ay kung paano ito aayusin, at tulungan siya agad",
+   "I": "Magpatawa nang kaunti at yayain siyang bumili ng inumin",
+   "S": "I-message siya para kumustahin, para alam niyang may karamay siya",
+   "C": "Tulungan siyang makita kung saan nagkamali at kung paano ito maiiwasan"
+  },
+  "W09": {
+   "stem": "Napansin mong lumang version pala ang file na kakapadala mo lang sa kliyente.",
+   "D": "Ipadala agad ang tama na may isang pangungusap na paliwanag",
+   "I": "Tawagan ang kliyente at ipaliwanag sa magaan na tono",
+   "S": "Sabihan ang mga katrabahong kasama rito para hindi sila maapektuhan",
+   "C": "Tingnan muna kung ano ang pinagkaiba ng dalawang version, saka mag-email ng paliwanag"
+  },
+  "W10": {
+   "stem": "May hinahabol kang gawain nang lumapit ang katrabaho mo para magpatulong.",
+   "D": "Sabihing hindi ka puwede ngayon, pagkatapos mo na lang",
+   "I": "Makipagkuwentuhan sandali at tulungan siyang mag-isip kung kanino puwedeng lumapit",
+   "S": "Itigil muna ang ginagawa mo at tingnan ang kailangan niya",
+   "C": "Itanong kung ano ito at gaano ka-urgent, saka isingit sa pagkakasunod-sunod ng gawain"
+  },
+  "W11": {
+   "stem": "May isa sa grupo na hindi pa rin nagpapasa ng parte niya.",
+   "D": "Kausapin siya at magtakda ng huling araw ng pagpapasa",
+   "I": "Makipagkuwentuhan at palakasin ang loob niya para ganahan siyang magsimula",
+   "S": "Itanong kung nahihirapan siya, at saluhin ang ilan kung kailangan",
+   "C": "Ilista ang progress at mga deadline para makita ng lahat"
+  },
+  "W12": {
+   "stem": "Sabi ng boss mo, \"puwede pang pagandahin\" ang report na ipinasa mo.",
+   "D": "Itanong kung ano ang pinakagusto niyang baguhin, ayusin, at ipasa agad",
+   "I": "Makipagkuwentuhan pa nang kaunti at ibahagi ang mga bago mong ideya",
+   "S": "Sumang-ayon at unti-unting ayusin ayon sa gusto niya",
+   "C": "Ipalinaw ang pamantayan niya, saka i-check ulit ang bawat punto"
+  },
+  "W13": {
+   "stem": "Kailangan mong pumili ng supplier para sa kompanya.",
+   "D": "Piliin ang pinakakayang humabol sa schedule at pumirma agad",
+   "I": "Makipagkita at makipagkuwentuhan para makita kung magkakasundo kayo",
+   "S": "Unahin ang mga nakatrabaho na at pinagkakatiwalaan",
+   "C": "Ilista ang mga pamantayan, bigyan ng score, at piliin ang pinakamataas"
+  },
+  "W14": {
+   "stem": "May ipinangakong impormasyon ang ibang department, pero dalawang araw na ay wala pa rin.",
+   "D": "Tumawag para mag-follow up at humingi ng tiyak na oras",
+   "I": "Puntahan sila para makipagkuwentuhan at banggitin na rin ito",
+   "S": "Maghintay pa ng isang araw, baka busy rin sila",
+   "C": "Tingnan ang napagkasunduang petsa at mag-email kasama ang record"
+  },
+  "W15": {
+   "stem": "Maaga mong natapos ang trabaho ngayong araw, at may dalawang oras pa bago mag-uwian.",
+   "D": "Simulan na ang susunod na mahalagang gawain",
+   "I": "Makipagkuwentuhan sa mga katrabaho tungkol sa mga bagong ideya",
+   "S": "Tingnan kung may natatambakan ng trabaho at tumulong",
+   "C": "Balikan ang ginawa ngayong araw at ayusin ang mga file"
+  },
+  "W16": {
+   "stem": "May bago kang ideya at gusto mong pumayag ang boss mo.",
+   "D": "Unahin ang konklusyon at benepisyo, at hingin agad ang desisyon niya",
+   "I": "Magkuwento nang buhay na buhay para ma-excite din siya",
+   "S": "Kausapin muna nang pribado ang mga katrabaho at kunin ang suporta nila",
+   "C": "Ihanda ang data at mga posibleng risk bago ito i-present"
+  },
+  "Q03": {
+   "stem": "Tanong ito para sa pag-check. Piliin ang \"Asul.\"",
+   "D": "Asul",
+   "I": "Dilaw",
+   "S": "Pula",
+   "C": "Berde"
+  },
+  "Q04": {
+   "stem": "Tanong din ito para sa pag-check. Piliin ang \"Miyerkoles.\"",
+   "D": "Lunes",
+   "I": "Biyernes",
+   "S": "Miyerkoles",
+   "C": "Sabado"
+  }
  },
  "R": {
   "D": {

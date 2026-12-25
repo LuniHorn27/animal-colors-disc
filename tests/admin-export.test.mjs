@@ -103,3 +103,27 @@ test('沒收名字的班級：同一台裝置算同一位，並列出重複的�
   assert.match(text, /共 5 份作答（4 位學生）/);
   assert.match(text, /同一台裝置（1、2）作答超過一次/);
 });
+
+test('情境題：總表公式不讀舊題欄位，答案另外放一張工作表，新舊題可以同一班', () => {
+  const b = api.parseBank(html), wb = fakeBook(), extra = {}, notes = [];
+  wb.addWorksheet = (n) => (wb.sheets[n] = extra[n] = fakeSheet());
+  wb.sheets.說明.addRow = (v) => { notes.push(v); return { eachCell() {} }; };
+  const answers = { L01: 'D', L02: 'D', W01: 'S', W02: 'S', Q03: 'D' };
+  api.fillWorkbook(wb, { code: 'demo', name: '示範班', closes_at: null, rows: [row(), row({ no: 2, sid: 'b', answers, orders: { L01: 'SDCI' }, ms: 90000 })] }, b, new Date('2026-12-25T08:00:00Z'));
+  const s = wb.sheets.作答總表.cells, a = extra.情境題答案.cells;
+  assert.match(s['3:13'].value.formula, /每題答案/);
+  assert.equal(s['4:13'].value.formula, 'ROUND((AVERAGE(I4:L4)-1)*25,0)');
+  assert.equal(s['4:14'].value.formula, 'ROUND((I4-1)*25,0)');
+  assert.equal(s['4:20'].value, 0);
+  assert.equal(s['4:21'].value.formula, 'IF(R4<75,"是","否")');
+  assert.equal(wb.sheets.每題答案.cells['3:3']?.value ?? null, null);
+  assert.equal(a['2:1'].value, 2);
+  assert.equal(a['2:3'].value, 'D');
+  assert.match(a['1:3'].value, /^L01 四個朋友/);
+  assert.equal(a['2:37'].value, 'L01:SDCI');
+  assert.equal(notes.length, 4);
+});
+test('只有舊題的班級，匯出內容和以前一樣，沒有多一張工作表', () => {
+  const wb = fakeBook(); wb.addWorksheet = () => assert.fail('不應該新增工作表');
+  api.fillWorkbook(wb, { code: 'demo', name: '示範班', closes_at: null, rows: [row()] }, api.parseBank(html), new Date());
+});
