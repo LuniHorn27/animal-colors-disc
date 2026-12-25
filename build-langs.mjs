@@ -56,6 +56,8 @@ export function homePage(src, code) {
     const o = JSON.parse(j); Object.assign(o, { name: T('site.title'), url, description: T('site.desc'), inLanguage: lang.html });
     return `<script type="application/ld+json">${JSON.stringify(o)}</script>`;
   }, 'ld+json');
+  // 只有中文的介紹（.zh-intro）不放進其他語言的頁面
+  s = s.replace(/\s*(?:<!--(?:(?!-->)[\s\S])*-->\s*)?<section class="zh-intro"[\s\S]*?<\/section>/, '');
   // 固定文字
   s = s.replace(/(data-i18n="([\w.]+)"[^>]*>)([^<]*)(?=<)/g, (m, a, k) => a + esc(T(k)));
   s = s.replace(/(data-i18n-animal="([DISC])"[^>]*>)([^<]*)(?=<)/g, (m, a, k) => a + esc(D.animal[k]));
