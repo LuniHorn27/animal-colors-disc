@@ -1,7 +1,7 @@
 {
  "main": {
   "ui.site.title": "b2a32635",
-  "ui.site.desc": "3caca57f",
+  "ui.site.desc": "3dfcb57b",
   "ui.bar.brand": "64cad067",
   "ui.bar.nav": "99c16d75",
   "ui.bar.disc": "8c477859",
@@ -99,7 +99,7 @@
   "ui.home.tcode.S": "05c12668",
   "ui.home.tcode.C": "4417b4a0",
   "ui.home.p1": "0f625f6c",
-  "ui.home.p2": "9d3934bd",
+  "ui.home.p2": "1666b4bb",
   "ui.home.p3": "1c950ace",
   "ui.home.note": "7f5e6f8c",
   "ui.home.see": "b61ea710",
@@ -233,7 +233,7 @@
   "ui.sync.retry": "ab5bc724",
   "ui.sync.retrying": "f329d8eb",
   "ui.warn.mid": "b2de693c",
-  "ui.warn.fast": "f477cf06",
+  "ui.warn.fast": "cc3f77be",
   "ui.again": "36971023",
   "ui.again.confirm": "a010c7d1",
   "ui.again.keep": "2d5c5ea7",

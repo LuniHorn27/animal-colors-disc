@@ -24,7 +24,7 @@ window.DISC_LANG_ES = {
  },
  "ui": {
   "site.title": "¿Qué animal llevas dentro? | Test DISC de estilos de comportamiento",
-  "site.desc": "Todos llevamos dentro un tigre, un pavo real, un koala y un búho, en distinta medida. Haz el test DISC: 27 preguntas, unos 5–10 minutos, y descubre cuál es el tuyo.",
+  "site.desc": "Todos llevamos dentro un tigre, un pavo real, un koala y un búho, en distinta medida. Haz el test DISC: 46 preguntas, unos 5–10 minutos, y descubre cuál es el tuyo.",
   "bar.brand": "¿Qué animal llevas dentro?",
   "bar.nav": "Navegación del sitio",
   "bar.disc": "Qué es el test DISC",
@@ -74,7 +74,7 @@ window.DISC_LANG_ES = {
   "home.tcode.S": "S Serenidad",
   "home.tcode.C": "C Cumplimiento",
   "home.p1": "Todos llevamos dentro los cuatro animales, en distinta medida. Ningún tipo es mejor que otro: cada uno tiene sus puntos fuertes y sus puntos ciegos.",
-  "home.p2": "Son 27 preguntas y lleva unos 5–10 minutos. Cada una es una pequeña situación cotidiana. Déjate guiar por tu primera impresión y elige lo que sueles hacer, no lo que crees que deberías hacer.",
+  "home.p2": "Son 46 preguntas y lleva unos 5–10 minutos. Déjate guiar por tu primera impresión y elige lo que mejor te describe hoy, no cómo te gustaría ser.",
   "sc.hint": "Elige lo que harías de verdad",
   "sc.kbd": "También puedes responder con las teclas 1–4",
   "sc.aria": "Elige lo que más se parece a ti",
@@ -210,7 +210,7 @@ window.DISC_LANG_ES = {
   "sync.retry": "Enviar de nuevo",
   "sync.retrying": "Enviando…",
   "warn.mid": "Has elegido \"Ni sí ni no\" en la mayoría de las preguntas, así que este resultado es menos fiable. Para afinarlo, puedes repetir el test y elegir más a menudo \"Me describe bastante\" o \"Me describe poco\".",
-  "warn.fast": "Esta vez has respondido muy rápido, o has elegido la misma respuesta o posición muchas veces seguidas, así que el resultado puede no ser preciso.",
+  "warn.fast": "Esta vez has respondido muy rápido, o has elegido la misma respuesta muchas veces seguidas, así que el resultado puede no ser preciso.",
   "again": "Empezar de nuevo",
   "again.confirm": "Si empiezas de nuevo, se borrará este resultado y no se puede deshacer. Te recomendamos guardar antes la imagen.",
   "again.keep": "Conservar mi resultado",
@@ -436,7 +436,7 @@ window.DISC_LANG_ES = {
   "I05": "Muchas veces logro convencer a los demás.",
   "I06": "Mi entusiasmo suele contagiarse a quienes me rodean.",
   "I07": "Cuando comparto ideas, suelo usar historias o ejemplos para despertar interés.",
-  "I08": "La gente suele animarse a probar cosas nuevas gracias a mí.",
+  "I08": "Muchas personas se atreven a probar cosas nuevas porque yo las animo.",
   "I09": "Cuando pasa algo, suelo fijarme en el lado positivo.",
   "I10": "Hago reír a menudo a las personas que me rodean.",
   "I11": "Cuando tengo un plan nuevo, suelo sentir emoción e ilusión.",
@@ -458,7 +458,7 @@ window.DISC_LANG_ES = {
   "S11": "Cuando otros hablan, suelo escuchar con paciencia hasta que terminan.",
   "S12": "La gente suele sentirse tranquila a mi lado.",
   "S13": "Para mantener la armonía, muchas veces me guardo mis desacuerdos.",
-  "S14": "No quiero que los demás piensen que impongo mi voluntad.",
+  "S14": "No quiero que los demás piensen que soy demasiado dominante.",
   "S15": "Para que todos se lleven bien, suelo adaptarme a la forma de hacer de los demás.",
   "S16": "Cuando me piden mi opinión, suelo decir: \"Por mí, cualquier cosa está bien\".",
   "C01": "Cuando hago algo, intento que quede lo más perfecto posible.",
@@ -467,7 +467,7 @@ window.DISC_LANG_ES = {
   "C04": "Para mí, hacer las cosas bien es más importante que hacerlas rápido.",
   "C05": "Suelo seguir los procedimientos establecidos cuando hago algo.",
   "C06": "Suelo hacer las cosas en orden, un paso detrás de otro.",
-  "C07": "Me gusta tener mis cosas limpias y bien ordenadas.",
+  "C07": "Me gusta tener mis cosas ordenadas y en su sitio.",
   "C08": "Siento más tranquilidad cuando hay reglas claras que seguir.",
   "C09": "Antes de tomar una decisión, investigo a fondo.",
   "C10": "Confío más en los datos y las pruebas que en las sensaciones.",
@@ -479,17 +479,17 @@ window.DISC_LANG_ES = {
   "C16": "Cuando algo es incierto, prefiero ir con cautela."
  },
  "pairs": {
-  "R01": "Cuando hablo, suelo llegar a lo importante con rodeos, sin decirlo de entrada.",
+  "R01": "Cuando hablo, suelo preparar el terreno con tacto antes de llegar a lo importante.",
   "R02": "Suelo necesitar mucho tiempo para entrar en confianza con personas que acabo de conocer.",
   "R03": "Prefiero actuar según las ideas del momento que seguir planes hechos con antelación.",
   "R04": "Suelo hacer las cosas sin un orden concreto, según se me van ocurriendo."
  },
  "attn": {
   "Q01": "En esta pregunta, elige \"Me describe bastante\".",
-  "Q02": "En esta pregunta, elige \"Me describe muy poco\"."
+  "Q02": "En esta pregunta, elige \"No me describe nada\"."
  },
  "scale": [
-  "Me describe muy poco",
+  "No me describe nada",
   "Me describe poco",
   "Ni sí ni no",
   "Me describe bastante",
@@ -497,8 +497,8 @@ window.DISC_LANG_ES = {
  ],
  "scaleL": [
   [
-   "Me describe",
-   "muy poco"
+   "No me describe",
+   "nada"
   ],
   [
    "Me describe",
@@ -518,8 +518,8 @@ window.DISC_LANG_ES = {
  ],
  "scaleT": [
   [
-   "Me describe",
-   "muy poco"
+   "No me describe",
+   "nada"
   ],
   [
    "Me describe",

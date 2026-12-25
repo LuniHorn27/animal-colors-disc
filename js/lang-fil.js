@@ -24,7 +24,7 @@ window.DISC_LANG_FIL = {
  },
  "ui": {
   "site.title": "Anong Hayop ang Nasa Loob Mo? | DISC Behavioral Style Test",
-  "site.desc": "May Tigre, Paboreal, Koala, at Kuwago sa loob ng bawat isa, magkakaiba lang ang dami. 27 na tanong, mga 5–10 minuto, para malaman kung anong hayop ang nasa loob mo.",
+  "site.desc": "May Tigre, Paboreal, Koala, at Kuwago sa loob ng bawat isa, magkakaiba lang ang dami. 46 na tanong, mga 5–10 minuto, para malaman kung anong hayop ang nasa loob mo.",
   "bar.brand": "Anong Hayop ang Nasa Loob Mo?",
   "bar.nav": "Navigation ng site",
   "bar.disc": "Tungkol sa DISC Behavioral Style Test",
@@ -74,7 +74,7 @@ window.DISC_LANG_FIL = {
   "home.tcode.S": "S Steadiness",
   "home.tcode.C": "C Conscientiousness",
   "home.p1": "Nasa loob ng bawat isa ang apat na hayop, magkakaiba lang ang dami. Walang uri na mas magaling sa iba; may kani-kaniyang lakas at blind spot ang bawat isa.",
-  "home.p2": "27 na tanong, mga 5–10 minuto. Bawat isa ay maliit na sitwasyon sa araw-araw. Sundin ang unang pakiramdam at piliin ang karaniwan mong gagawin, hindi ang sa tingin mo ay dapat gawin.",
+  "home.p2": "46 na tanong, mga 5–10 minuto. Sundin ang unang pakiramdam at piliin ang pinakatugma sa iyo, hindi ang gusto mong maging.",
   "sc.hint": "Piliin ang talagang gagawin mo",
   "sc.kbd": "Puwede ring sumagot gamit ang number keys 1–4",
   "sc.aria": "Piliin ang pinakakatulad mo",
@@ -209,8 +209,8 @@ window.DISC_LANG_FIL = {
   "sync.bannerSent": "Naipadala na ang mga sagot mo. Salamat.",
   "sync.retry": "Ipadala ulit",
   "sync.retrying": "Ipinapadala…",
-  "warn.mid": "\"Katamtaman\" ang pinili mo sa karamihan ng tanong, kaya hindi gaanong maaasahan ang result na ito. Para sa mas tumpak na result, puwede kang mag-test ulit at subukang piliin ang \"Medyo tugma\" o \"Medyo hindi tugma.\"",
-  "warn.fast": "Medyo mabilis ang pagsagot mo ngayon, o maraming beses na magkakasunod na pareho ang pinili mong sagot o puwesto, kaya baka hindi tumpak ang result.",
+  "warn.mid": "\"Neutral\" ang pinili mo sa karamihan ng tanong, kaya hindi gaanong maaasahan ang result na ito. Para sa mas tumpak na result, puwede kang mag-test ulit at subukang piliin ang \"Medyo tugma\" o \"Medyo hindi tugma.\"",
+  "warn.fast": "Medyo mabilis ang pagsagot mo ngayon, o maraming beses na magkakasunod na pareho ang pinili mo, kaya baka hindi tumpak ang result.",
   "again": "Magsimula ulit",
   "again.confirm": "Kapag nagsimula ka ulit, mabubura ang result na ito at hindi na mababawi. Mas mabuting i-save muna ang larawan ng result.",
   "again.keep": "Itago ang result ko",
@@ -424,7 +424,7 @@ window.DISC_LANG_FIL = {
   "D09": "Kapag mas mahirap ang gawain, mas ginaganahan akong gawin ito.",
   "D10": "Kapag may kompetisyon, gustong-gusto kong manalo.",
   "D11": "Kapag may hadlang, sinusubukan kong lampasan ito sa halip na iwasan.",
-  "D12": "Kung may pagkakataong gumanda ang resulta, handa akong sumugal.",
+  "D12": "Kung may pagkakataong gumanda ang resulta, handa akong makipagsapalaran.",
   "D13": "Sinasabi ko nang diretso ang iniisip ko, kahit baka ayaw itong marinig ng kausap ko.",
   "D14": "Kapag hindi ako sang-ayon sa isang tao, harapan ko itong kinakausap.",
   "D15": "Kapag nagsasalita ako, karaniwang diretso ako sa punto.",
@@ -439,8 +439,8 @@ window.DISC_LANG_FIL = {
   "I08": "Madalas handang sumubok ng bago ang mga tao dahil hinihikayat ko sila.",
   "I09": "Kapag may nangyari, karaniwang sa positibong bahagi ako tumitingin.",
   "I10": "Madalas kong napapatawa ang mga taong nasa paligid ko.",
-  "I11": "Kapag may bago akong plano, madalas akong nasasabik.",
-  "I12": "Gusto kong gawin agad ang mga bagay kapag pumasok sa isip ko.",
+  "I11": "Kapag may bago akong plano, madalas akong nasasabik at inaabangan ko ito.",
+  "I12": "Gusto kong maging spontaneous at gawin agad ang pumapasok sa isip ko.",
   "I13": "Gusto kong magbahagi ng ideya o kuwento sa harap ng maraming tao.",
   "I14": "Komportable ako kapag nasa akin ang atensiyon ng lahat.",
   "I15": "Kapag nagsasalita ako, gumagamit ako ng maraming ekspresyon ng mukha at kumpas ng kamay.",
@@ -461,13 +461,13 @@ window.DISC_LANG_FIL = {
   "S14": "Ayaw kong isipin ng mga tao na masyado akong mapilit.",
   "S15": "Para magkasundo ang lahat, madalas akong sumasabay sa gusto ng iba.",
   "S16": "Kapag tinatanong ang opinyon ko, madalas kong sabihin, \"Kahit ano, ayos lang sa akin.\"",
-  "C01": "Kapag may ginagawa ako, sinisikap kong gawin itong halos perpekto.",
+  "C01": "Kapag may ginagawa ako, sinisikap kong gawin itong perpekto hangga't kaya ko.",
   "C02": "Bago ko ipasa ang gawa ko, ilang beses ko itong sinusuri.",
   "C03": "Madalas kong napapansin ang mga detalyeng hindi nakikita ng iba.",
   "C04": "Para sa akin, mas mahalagang gawin nang tama ang mga bagay kaysa gawin nang mabilis.",
   "C05": "Karaniwang sumusunod ako sa itinakdang proseso kapag may ginagawa.",
   "C06": "Karaniwang ginagawa ko ang mga bagay ayon sa pagkakasunod-sunod, isang hakbang bawat pagkakataon.",
-  "C07": "Gusto kong malinis at maayos ang pagkakaayos ng mga gamit ko.",
+  "C07": "Gusto kong nakaayos at nasa tamang lugar ang mga gamit ko.",
   "C08": "Mas panatag ako kapag may malinaw na mga patakarang susundin.",
   "C09": "Bago magdesisyon, masusi muna akong nananaliksik.",
   "C10": "Mas nagtitiwala ako sa datos at ebidensiya kaysa sa damdamin.",
@@ -491,7 +491,7 @@ window.DISC_LANG_FIL = {
  "scale": [
   "Hindi talaga tugma",
   "Medyo hindi tugma",
-  "Katamtaman",
+  "Neutral",
   "Medyo tugma",
   "Tugmang-tugma"
  ],
@@ -505,7 +505,7 @@ window.DISC_LANG_FIL = {
    "hindi tugma"
   ],
   [
-   "Katamtaman"
+   "Neutral"
   ],
   [
    "Medyo",
@@ -526,7 +526,7 @@ window.DISC_LANG_FIL = {
    "hindi tugma"
   ],
   [
-   "Katamtaman"
+   "Neutral"
   ],
   [
    "Medyo",

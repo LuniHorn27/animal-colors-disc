@@ -73,7 +73,7 @@ export function homePage(src, code) {
   s = s.replace(/(<button class="btn primary" id="start" disabled>)[^<]*/, (m, a) => a + esc(T('home.start')));
   // 程式開始執行後才會換掉的預設文字
   const V = (k, v) => esc(T(k).replace(/\{(\w+)\}/g, (m, n) => v[n]));
-  const fill = { qcount: V('quiz.count', { n: 1, total: 27 }), qpct: V('quiz.pct', { p: 0 }), qtime: V('quiz.time', { t: '00:00' }), 'blind-step': V('quiz.count', { n: 26, total: 27 }), 'blind-pct': V('quiz.pct', { p: 96 }), 'hd-desc': V('hd.progress', {}), 'hd-stay': V('hd.progressStay', {}), 'm-theme-v': V('menu.off', {}) };
+  const fill = { qcount: V('quiz.count', { n: 1, total: 46 }), qpct: V('quiz.pct', { p: 0 }), qtime: V('quiz.time', { t: '00:00' }), 'blind-step': V('quiz.count', { n: 45, total: 46 }), 'blind-pct': V('quiz.pct', { p: 96 }), 'hd-desc': V('hd.progress', {}), 'hd-stay': V('hd.progressStay', {}), 'm-theme-v': V('menu.off', {}) };
   for (const [id, v] of Object.entries(fill)) s = once(s, new RegExp(`(id="${id}"[^>]*>)[^<]*`), (m, a) => a + v, id);
   s = s.replace(/([>"])尋光引路實驗室 LumineerLab(?=[<"])/g, (m, a) => a + esc(T('footer.lab')));
   // 路徑：這一頁在下一層資料夾
