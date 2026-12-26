@@ -555,6 +555,15 @@ dialog{border:0;border-radius:16px;padding:24px;max-width:min(440px,calc(100vw -
 dialog::backdrop{background:rgba(20,22,26,.45)}
 dialog h2{margin-bottom:8px}
 dialog .actions{margin-top:20px;justify-content:flex-end}
+/* 確認視窗：和背後的卡片分開（深色模式底色較亮、有框線），手機上按鈕上下排滿 */
+#home-dialog,#restart-dialog{--panel:var(--surface);--edge:var(--line);background:var(--panel);border:1px solid var(--edge);box-shadow:0 16px 48px rgba(0,0,0,.28)}
+:root[data-theme="dark"] :is(#home-dialog,#restart-dialog){--panel:#262626;--edge:#505050}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(#home-dialog,#restart-dialog){--panel:#262626;--edge:#505050}}
+:is(#home-dialog,#restart-dialog)::backdrop{background:rgba(0,0,0,.62)}
+:is(#home-dialog,#restart-dialog) .btn:not(.primary){background:transparent;border-color:var(--edge)}
+:is(#home-dialog,#restart-dialog) .btn{flex:1 1 auto}
+#restart-dialog #rd-ok{color:var(--err)}  /* 清除後無法復原 */
+@media (max-width:480px){:is(#home-dialog,#restart-dialog) .actions{flex-direction:column;align-items:stretch}}
 /* 會員：保存這次結果、我的歷次結果 */
 .account{display:flex;flex-direction:column;gap:12px}
 .account a,.hist-page a{color:inherit;text-underline-offset:3px}
@@ -839,7 +848,7 @@ dialog .actions{margin-top:20px;justify-content:flex-end}
 <dialog id="restart-dialog" aria-labelledby="rd-title" aria-describedby="rd-desc">
   <h2 id="rd-title" data-i18n="rd.title">要重新作答嗎？</h2>
   <p id="rd-desc" class="muted"></p>
-  <div class="actions"><button class="btn" id="rd-keep" autofocus></button><button class="btn primary" id="rd-ok" data-i18n="again.ok">清除並重新作答</button></div>
+  <div class="actions"><button class="btn primary" id="rd-keep" autofocus></button><button class="btn" id="rd-ok" data-i18n="again.ok">清除並重新作答</button></div>
 </dialog>
 <!-- 頁首「選單」：手機從下方滑出，電腦在右上角往下打開 -->
 <dialog id="menu" class="menu" aria-label="選單" data-i18n-attr="aria-label:menu.btn">
