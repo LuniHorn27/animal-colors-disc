@@ -85,6 +85,7 @@ window.DISC_LANG_ES = {
   "home.privacy": "política de privacidad",
   "home.end": ".",
   "home.consent": "Entiendo que el resultado es solo orientativo y acepto que se guarden mis respuestas.",
+  "home.needAgree": "Marca primero la casilla de arriba y vuelve a pulsar el botón.",
   "home.start": "Empezar el test",
   "home.resume": "Continuar donde lo dejé",
   "home.viewResult": "Ver mi resultado",

@@ -85,6 +85,7 @@ window.DISC_LANG_ID = {
   "home.privacy": "Kebijakan Privasi",
   "home.end": ".",
   "home.consent": "Saya mengerti bahwa hasil ini hanya untuk referensi, dan saya setuju jawaban saya disimpan.",
+  "home.needAgree": "Centang dulu kotak di atas, lalu ketuk tombolnya lagi.",
   "home.start": "Mulai tes",
   "home.resume": "Lanjutkan yang tadi",
   "home.viewResult": "Lihat hasil saya",

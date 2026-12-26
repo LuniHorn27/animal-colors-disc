@@ -81,6 +81,9 @@ summary{cursor:pointer;color:var(--btn);font-weight:500}
 details ul{margin:10px 0 0;padding-left:20px;font-size:14px;color:var(--muted)}
 .consent{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:12px;background:var(--selected);cursor:pointer}
 .consent input{width:22px;height:22px;margin-top:3px;accent-color:var(--btn);flex:none}
+.consent.need{box-shadow:0 0 0 2px var(--err)}
+.start-card .field-err{margin:-6px 0 0}
+.consent input{scroll-margin:80px}
 .consent:has(input:disabled){opacity:.5;cursor:not-allowed}
 /* quiz */
 .bar-top{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -700,7 +703,8 @@ dialog .actions{margin-top:20px;justify-content:flex-end}
     <p class="small muted"><span id="home-note" data-i18n="home.note">小提醒：測驗結果僅供參考，非能力評分。你的作答會保存下來，以利優化測驗及系統，將不會挪作其他用途，</span><span data-i18n="home.see">詳見</span><a href="privacy.html" style="color:inherit" data-i18n="home.privacy">隱私說明</a><span data-i18n="home.end">。</span></p>
     <div class="start-card">
     <p id="class-note" hidden></p>
-    <label class="consent" for="agree"><input type="checkbox" id="agree"><span data-i18n="home.consent">我了解結果僅供參考，也同意保存我的作答。</span></label>
+    <label class="consent" for="agree"><input type="checkbox" id="agree" aria-describedby="agree-err"><span data-i18n="home.consent">我了解結果僅供參考，也同意保存我的作答。</span></label>
+    <p class="field-err" id="agree-err" role="alert" data-i18n="home.needAgree" hidden>請先勾選上面這一格，再按一次。</p>
     <div style="display:flex;gap:12px;flex-wrap:wrap">
       <button class="btn primary" id="resume" hidden data-i18n="home.resume">繼續上次的作答</button>
       <button class="btn primary" id="view-result" hidden data-i18n="home.viewResult">查看我的結果</button>
@@ -1028,7 +1032,7 @@ const ZH = {code:'zh', cjk:true, htmlLang:'zh-Hant-TW', locale:'zh-TW', dateOpts
   'home.p3':'完成後可以免費獲得一份個人報告書，包括：你的動物本色、四種傾向的分布圖，以及溝通和職涯的參考建議。',
   'home.note':'小提醒：測驗結果僅供參考，非能力評分。你的作答會保存下來，以利優化測驗及系統，將不會挪作其他用途，',
   'home.see':'詳見', 'home.privacy':'隱私說明', 'home.end':'。',
-  'home.consent':'我了解結果僅供參考，也同意保存我的作答。',
+  'home.consent':'我了解結果僅供參考，也同意保存我的作答。', 'home.needAgree':'請先勾選上面這一格，再按一次。',
   'home.start':'開始作答', 'home.resume':'繼續上次的作答', 'home.viewResult':'查看我的結果', 'home.myResults':'我的歷次結果',
   'class.ok':'班級：{name}', 'class.notOpen':'這個活動還沒開始，請等老師通知再作答。',
   'class.closed':'這個活動已經結束。如果還需要作答，請向老師確認。', 'class.bad':'活動連結有誤，請向老師確認。',
@@ -1499,7 +1503,10 @@ syncHomeButtons();
 /* 班級連結：開始作答前確認班級代碼是管理者建好的班級，而且在開放時間內。
    連不上伺服器時不擋，送出時伺服器還會再檢查一次班級是否存在 */
 let classBlocked = false, classInfo = null;
-const syncStart = () => { $('#start').disabled = !$('#agree').checked || classBlocked; };
+/* 還沒勾選同意時按鈕不變灰（使用者會以為壞了）：按了就提示要先勾選，並標出勾選框。只有班級連結不能用時才停用 */
+const markAgree = on => { $('#agree-err').hidden = !on; $('.consent').classList.toggle('need', on); on ? $('#agree').setAttribute('aria-invalid','true') : $('#agree').removeAttribute('aria-invalid'); };
+const syncStart = () => { $('#start').disabled = classBlocked; if ($('#agree').checked || classBlocked) markAgree(false); };
+syncStart();
 /* 班級提示：切換語言時也會重新顯示 */
 function renderClassNote(){
   const note = $('#class-note'), r = classInfo;
@@ -1525,6 +1532,7 @@ function beginQuiz(){
 }
 const restartDialog = $('#restart-dialog');
 $('#start').addEventListener('click', ()=>{
+  if (!$('#agree').checked){ markAgree(false); markAgree(true); $('#agree').focus({preventScroll:true}); $('.consent').scrollIntoView({block:'nearest'}); return; }
   const has = homeState();
   if (!has){ beginQuiz(); return; }
   if (has==='progress'){
@@ -2358,7 +2366,7 @@ function renderResult(){
   /* 結果會保存在這個瀏覽器裡，首頁可以按「查看我的結果」再打開，所以不用再確認 */
   $('#go-home').addEventListener('click', goHome);
   $('#again-cancel').addEventListener('click', ()=>{ $('#again-confirm').hidden=true; $('#again').focus(); });
-  $('#again-ok').addEventListener('click', ()=>{ clear(); st=null; lastImage=null; $('#agree').checked=false; $('#start').disabled=true; $('#resume').hidden=true; $('#view-result').hidden=true; syncHomeButtons(); show('s-home'); });
+  $('#again-ok').addEventListener('click', ()=>{ clear(); st=null; lastImage=null; $('#agree').checked=false; syncStart(); $('#resume').hidden=true; $('#view-result').hidden=true; syncHomeButtons(); show('s-home'); });
   resultExtras(r);
   const rb = $('#sync-retry');
   if (rb){ rb.addEventListener('click', ()=>{ if (BK.flush) BK.flush().catch(()=>{}); }); syncBanner(); }

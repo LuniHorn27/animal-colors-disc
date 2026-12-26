@@ -85,6 +85,7 @@ window.DISC_LANG_MS = {
   "home.privacy": "Dasar Privasi",
   "home.end": ".",
   "home.consent": "Saya faham keputusan ini untuk rujukan sahaja, dan saya bersetuju jawapan saya disimpan.",
+  "home.needAgree": "Tandakan dahulu kotak di atas, kemudian tekan butang sekali lagi.",
   "home.start": "Mula ujian",
   "home.resume": "Sambung yang tadi",
   "home.viewResult": "Lihat keputusan saya",

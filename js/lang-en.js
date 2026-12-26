@@ -81,6 +81,7 @@ window.DISC_LANG_EN = {
   "home.privacy": "Privacy Policy",
   "home.end": ".",
   "home.consent": "I understand the result is for reference only, and I agree to have my answers saved.",
+  "home.needAgree": "Please tick the box above first, then tap the button again.",
   "home.start": "Start the test",
   "home.resume": "Continue where I left off",
   "home.viewResult": "View my result",

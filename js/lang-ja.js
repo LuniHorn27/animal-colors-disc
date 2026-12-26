@@ -86,6 +86,7 @@ window.DISC_LANG_JA = {
   "home.privacy": "プライバシーポリシー",
   "home.end": "。",
   "home.consent": "結果が参考用であることを理解し、回答の保存に同意します。",
+  "home.needAgree": "先に上のチェックボックスにチェックを入れてから、もう一度押してください。",
   "home.start": "診断を始める",
   "home.resume": "続きから始める",
   "home.viewResult": "結果を見る",

@@ -85,6 +85,7 @@ window.DISC_LANG_FIL = {
   "home.privacy": "Privacy Policy",
   "home.end": ".",
   "home.consent": "Naiintindihan kong gabay lang ang result, at pumapayag akong i-save ang mga sagot ko.",
+  "home.needAgree": "I-check muna ang kahon sa itaas, saka pindutin ulit ang button.",
   "home.start": "Simulan ang test",
   "home.resume": "Ituloy kung saan ako huminto",
   "home.viewResult": "Tingnan ang result ko",

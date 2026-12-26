@@ -140,6 +140,7 @@ window.DISC_LANG_ZH_HANS = {
   "home.privacy": "隐私说明",
   "home.end": "。",
   "home.consent": "我了解结果仅供参考，也同意保存我的答题。",
+  "home.needAgree": "请先勾选上面这一格，再按一次。",
   "home.start": "开始答题",
   "home.resume": "继续上次的答题",
   "home.viewResult": "查看我的结果",

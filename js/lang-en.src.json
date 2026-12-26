@@ -484,6 +484,7 @@
  "ui.home.privacy": "隱私說明",
  "ui.home.end": "。",
  "ui.home.consent": "我了解結果僅供參考，也同意保存我的作答。",
+ "ui.home.needAgree": "請先勾選上面這一格，再按一次。",
  "ui.home.start": "開始作答",
  "ui.home.resume": "繼續上次的作答",
  "ui.home.viewResult": "查看我的結果",
