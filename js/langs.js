@@ -18,8 +18,8 @@
     { code: 'fil', name: 'Filipino', html: 'fil', dir: 'fil/', art: 'fil/disc{x}.html', cjk: false, ga: true },
     { code: 'th', name: 'ไทย', html: 'th', dir: 'th/', art: 'th/disc{x}.html', cjk: false, ga: true },
   ];
-  // 收件程式和資料庫升級到 v23（多收 zh-Hans、es、ja、id、ms、fil、th）之後才能改成 true；改之前送出新代碼會被退回 400，作答會遺失
-  const BACKEND_V23 = false;
+  // 收件程式和資料庫已在 2026-12-25 升級到 v23，會收 zh-Hans、es、ja、id、ms、fil、th。再加新語言時，要先升級後台再上線，否則作答會被退回 400 而遺失
+  const BACKEND_V23 = true;
   const SERVER = { zh: 'zh-TW', en: 'en', 'zh-hans': 'zh-Hans', es: 'es', ja: 'ja', id: 'id', ms: 'ms', fil: 'fil', th: 'th' };
 
   const get = (code) => LIST.find((l) => l.code === code) || LIST[0];
