@@ -620,7 +620,7 @@ dialog .actions{margin-top:20px;justify-content:flex-end}
 /* ===== 電腦寬螢幕（1100px 以上）：左右並排，少留白、少捲動。手機和平板不受影響 ===== */
 @media (min-width:1100px){
   /* 首頁：和手機一樣由上往下一欄（使用者 2026-12-26 指定，不要分成左右兩欄），作答框在介紹文字下面；
-     內容用滿欄寬：動物卡片放大，勾選和按鈕排在同一列 */
+     動物卡片放大用滿欄寬 */
   .home-col{gap:18px;font-size:18px;padding-block:clamp(8px,4vh,56px)}
   .home-col h1{font-size:clamp(52px,4.6vw,68px)}
   .home-col p{text-wrap:pretty}
@@ -630,12 +630,11 @@ dialog .actions{margin-top:20px;justify-content:flex-end}
   .home-col .type{padding:18px 20px;gap:14px}
   .home-col .type .pat{width:48px;height:48px}
   .home-col .type b{font-size:20px}
-  .home-col .start-card{margin-top:8px;padding:20px;flex-flow:row wrap;align-items:center;gap:14px 20px}
-  .start-card #class-note{flex:1 0 100%}
-  .start-card .consent{flex:1 1 340px;align-items:center}
+  /* 作答框和介紹文字同寬、靠左，按鈕在勾選正下方（和手機一樣），不要推到最右邊 */
+  .home-col .start-card{margin-top:8px;padding:20px;width:min(100%,680px);gap:14px}
+  .start-card .consent{align-items:center}
   .start-card .consent input{margin-top:0}
-  .start-card .field-err{order:1;flex:1 0 100%;margin:0}
-  .home-col .start-card .btn{min-height:56px;padding-inline:32px}
+  .home-col .start-card .btn{flex:1 1 auto;min-height:56px;padding-inline:32px}
   /* 直覺題：四段描述排成兩欄 */
   .blind{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   /* 結果頁：兩張圖表並排、解析兩欄、下面的卡片兩兩並排 */
@@ -659,7 +658,7 @@ dialog .actions{margin-top:20px;justify-content:flex-end}
   .home-hero{grid-template-columns:minmax(0,1fr) 170px}
   .home-col .types{margin:0}
   .home-col .type{padding:12px 16px}
-  .home-col .start-card{margin-top:4px;padding:14px}
+  .home-col .start-card{margin-top:4px;padding:14px;gap:10px}
 }
 /* 最窄的手機（320px）：四種動物的名稱不拆成兩行 */
 @media (max-width:359px){.types{gap:6px}:lang(zh) .type{padding-inline:2px}:lang(zh) .type b{font-size:15px;white-space:nowrap}:lang(zh) .type .tx small{font-size:12px;white-space:nowrap}}
