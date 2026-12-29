@@ -620,17 +620,7 @@ dialog .actions{margin-top:20px;justify-content:flex-end}
 .view-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 /* ===== 電腦寬螢幕（1100px 以上）的首頁。手機和平板不受影響 ===== */
 @media (min-width:1100px){
-  /* 首頁：和手機一樣由上往下一欄（使用者 2026-12-26 指定，不要分成左右兩欄），作答框在介紹文字下面；
-     動物卡片放大用滿欄寬 */
-  .home-col{gap:18px;font-size:18px;padding-block:clamp(8px,4vh,56px)}
-  .home-col h1{font-size:clamp(52px,4.6vw,68px)}
-  .home-col p{text-wrap:pretty}
-  .home-hero{grid-template-columns:minmax(0,1fr) clamp(210px,20vw,270px);gap:48px}
-  .home-hero p{max-width:40em}
-  .home-col .types{gap:16px}
-  .home-col .type{padding:18px 20px;gap:14px}
-  .home-col .type .pat{width:48px;height:48px}
-  .home-col .type b{font-size:20px}
+  /* 首頁：和手機一樣由上往下一欄（使用者 2026-12-26 指定，不要分成左右兩欄），作答框在介紹文字下面 */
   /* 作答框和介紹文字同寬、靠左，按鈕在勾選正下方（和手機一樣），不要推到最右邊 */
   .home-col .start-card{margin-top:8px;padding:20px;width:min(100%,680px);gap:14px}
   .start-card .consent{align-items:center}
