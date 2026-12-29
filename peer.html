@@ -55,6 +55,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 label.f{display:flex;flex-direction:column;gap:6px;font-weight:500}
 .input{min-height:48px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--surface);font:inherit;color:var(--ink);width:100%}
 .input::placeholder{color:var(--faint)}
+/* 按鈕不變灰：還缺東西時按了，提示變紅、標出要填的地方 */
+.input[aria-invalid=true]{border-color:var(--err);box-shadow:0 0 0 1px var(--err)}
+.chips.need .chip{border-color:var(--err)}
+.q-hint.need{color:var(--err);font-weight:500}
 .link-box{font-family:ui-monospace,Menlo,monospace;font-size:14px;background:var(--sunk);border-radius:10px;padding:10px 12px;word-break:break-all;user-select:all}
 .warn .link-box{background:var(--surface);color:var(--ink)}
 .lead{font-size:18px;line-height:1.65}
@@ -682,8 +686,8 @@ async function renderInvite(my, from = null) {
       </label>
       <p class="note" id="nick-hint">${T('inv.nickHint')}</p>
     </form>
-    <p class="err" id="inv-err" hidden></p>
-    <button class="btn primary block" id="inv-go" form="inv-form" disabled>${T('inv.go')}</button>
+    <p class="err" id="inv-err" role="alert" hidden></p>
+    <button class="btn primary block" id="inv-go" form="inv-form">${T('inv.go')}</button>
     <ul class="dots small muted">
       <li>${T('inv.tip1')}</li>
       <li>${T('inv.tip2')}</li>
@@ -693,13 +697,13 @@ async function renderInvite(my, from = null) {
   const nick = $('#nick'), go = $('#inv-go');
   nick.addEventListener('input', () => {
     const v = nick.value.trim();
-    go.disabled = !v;
+    if (v){ nick.removeAttribute('aria-invalid'); $('#inv-err').hidden = true; }
     $('#nick-hint').textContent = v ? T('inv.nickHint2', { v }) : T('inv.nickHint');
   });
   $('#inv-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const v = nick.value.trim();
-    if (!v) return;
+    if (!v) { $('#inv-err').textContent = T('inv.need'); $('#inv-err').hidden = false; nick.setAttribute('aria-invalid', 'true'); nick.focus(); return; }
     go.disabled = true; go.textContent = T('inv.going');
     try {
       const out = await P.createInvite(v, from);
@@ -823,8 +827,8 @@ async function renderRate(code, my) {
       <p class="note" id="rname-n">${T('rs.nameNote')}</p>
     </div>
     <div class="stack" style="gap:6px">
-      <p class="q-hint" id="r-hint">${T('rs.hint', { nm })}</p>
-      <button class="btn primary block" id="r-start" disabled aria-describedby="r-hint">${T('rs.start')}</button>
+      <p class="q-hint" id="r-hint" role="status">${T('rs.hint', { nm })}</p>
+      <button class="btn primary block" id="r-start" aria-describedby="r-hint">${T('rs.start')}</button>
     </div>
   </div>`);
   let relation = null;
@@ -832,8 +836,10 @@ async function renderRate(code, my) {
   const note = () => $('#rnote').value.trim();
   const ready = () => !!relation && (relation !== '其他' || !!note());
   const sync = () => {
-    $('#r-start').disabled = !ready();
+    if (relation) $('.chips.rel').classList.remove('need');
+    if (ready() || relation !== '其他') $('#rnote').removeAttribute('aria-invalid');
     $('#r-hint').hidden = !!relation;
+    $('#r-hint').classList.remove('need');
   };
   app.querySelectorAll('[data-rel]').forEach((b) => b.addEventListener('click', () => {
     relation = b.dataset.rel;
@@ -845,7 +851,13 @@ async function renderRate(code, my) {
   }));
   $('#rnote').addEventListener('input', sync);
   $('#r-start').addEventListener('click', () => {
-    if (!ready()) return;
+    if (!ready()) {   // 還沒選關係，或選了「其他」還沒填：說明還缺什麼
+      const h = $('#r-hint');
+      if (relation) { h.textContent = T('rs.needOther'); $('#rnote').setAttribute('aria-invalid', 'true'); $('#rnote').focus(); }
+      else { $('.chips.rel').classList.add('need'); $('.chips.rel').scrollIntoView({ block: 'nearest' }); }
+      h.classList.add('need'); h.hidden = false;
+      return;
+    }
     P.prepareBot();
     runQuiz(code, inv.nickname, relation, $('#rname').value.trim(), relation === '其他' ? note() : null);
   });
@@ -886,6 +898,8 @@ function runQuiz(code, nick, relation, name, relationNote, d = null) {
     if (!p.most) return T('q.h2');
     return T(last ? 'q.h3last' : 'q.h3');
   }
+  // 還沒選完就按下一題：把「還差什麼」的提示變成紅字
+  const need = () => { const h = app.querySelector('.q-hint'); h.classList.add('need'); h.scrollIntoView({ block: 'nearest' }); };
   // focus：重畫後要把焦點放回去的按鈕 [敘述, most|least]；同一題重畫時不捲動
   function draw(focus = null) {
     const it = seq[idx], key = B.itemKey(it.i), p = picks[key] || {};
@@ -900,19 +914,19 @@ function runQuiz(code, nick, relation, name, relationNote, d = null) {
         <button type="button" class="pick most" aria-pressed="${p.most === w}" data-w="${w}" data-k="most" aria-label="${esc(T('q.aMost', { w: wordOf(w) }))}"${locked ? ' disabled' : ''}>${ICON_CHECK}</button>
         <button type="button" class="pick least" aria-pressed="${p.least === w}" data-w="${w}" data-k="least" aria-label="${esc(T('q.aLeast', { w: wordOf(w) }))}"${locked ? ' disabled' : ''}>${ICON_X}</button>
       </div>`).join('')}</div>
-      <p class="q-hint">${hint(p, last)}</p>
+      <p class="q-hint" role="status">${hint(p, last)}</p>
       <p class="err" id="q-err" hidden></p>
       <div class="btns">
         <button class="btn" id="q-prev" ${idx === 0 || locked ? 'disabled' : ''}>${T('q.prev')}</button>
-        ${last ? `<button class="btn primary" id="q-send" ${complete ? '' : 'disabled'}>${T('q.send')}</button>`
-               : `<button class="btn primary" id="q-next" ${complete ? '' : 'disabled'}>${T('q.next')}</button>`}
+        ${last ? `<button class="btn primary" id="q-send">${T('q.send')}</button>`
+               : `<button class="btn primary" id="q-next">${T('q.next')}</button>`}
       </div>
     </div>`, !!focus);
     app.querySelectorAll('.pick').forEach((b) => b.addEventListener('click', () => choose(b.dataset.w, b.dataset.k)));
     if (focus) { const f = app.querySelector(`.pick[data-w="${focus[0]}"][data-k="${focus[1]}"]`); if (f) f.focus({ preventScroll: true }); }
     $('#q-prev').addEventListener('click', () => go(-1));
-    const nx = $('#q-next'); if (nx) nx.addEventListener('click', () => go(1));
-    const sd = $('#q-send'); if (sd) sd.addEventListener('click', send);
+    const nx = $('#q-next'); if (nx) nx.addEventListener('click', () => (complete ? go(1) : need()));
+    const sd = $('#q-send'); if (sd) sd.addEventListener('click', () => (complete ? send() : need()));
   }
   function choose(w, kind) {
     if (locked) return;

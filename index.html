@@ -84,6 +84,15 @@ details ul{margin:10px 0 0;padding-left:20px;font-size:14px;color:var(--muted)}
 .consent.need{box-shadow:0 0 0 2px var(--err)}
 .start-card .field-err{margin:-6px 0 0}
 .start-card{scroll-margin:80px 0 16px}
+/* 班級連結＋這台裝置有別的作答：首頁只留班級名稱、說明和作答框 */
+.gate{display:flex;flex-direction:column;gap:12px}
+.gate[hidden]{display:none}
+.gate h1{font-size:clamp(28px,3.4vw,44px);line-height:1.35;margin:0;overflow-wrap:anywhere;text-wrap:wrap}
+.gate p{margin:0}
+.gate .warn{max-width:680px;box-sizing:border-box}
+.home-col.gated .gate{order:-1}
+@media (max-width:599.98px){.home-col.gated .start-card .btn{flex:1 1 100%}}
+.home-col.gated>.home-hero,.home-col.gated>.types,.home-col.gated>p[data-i18n],.home-col.gated #class-note.muted{display:none}
 .consent:has(input:disabled){opacity:.5;cursor:not-allowed}
 /* quiz */
 .bar-top{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -433,6 +442,7 @@ body.on-quiz .qi{scroll-margin-top:calc(125px + env(safe-area-inset-top,0px))}
 .fb-email label span{font-weight:400;color:var(--muted);font-size:15px}
 .fb-email .fb-hint{margin:0 0 8px}
 .fb-go{width:100%;margin-top:20px;min-height:52px}
+#fb-ta[aria-invalid=true]{box-shadow:0 0 0 2px var(--err)}
 .fb-dialog .fb-go.btn.primary{background:var(--fb-accent);border-color:var(--fb-accent);color:var(--fb-accent-ink)}
 .fb-thanks{text-align:center;padding-top:48px}
 .fb-tick{width:64px;height:64px;border-radius:50%;background:var(--ink);color:var(--bg);display:inline-flex;align-items:center;justify-content:center;margin-bottom:16px}
@@ -711,6 +721,12 @@ dialog .actions{margin-top:20px;justify-content:flex-end}
     <p data-i18n="home.p2">共 46 題，約 5–10 分鐘。請依直覺選擇最符合的模樣，而非希望成為的樣子。</p>
     <p data-i18n="home.p3">完成後可以免費獲得一份個人報告書，包括：你的動物本色、四種傾向的分布圖，以及溝通和職涯的參考建議。</p>
     <p class="small muted"><span id="home-note" data-i18n="home.note">小提醒：測驗結果僅供參考，非能力評分。你的作答會保存下來，以利優化測驗及系統，將不會挪作其他用途，</span><span data-i18n="home.see">詳見</span><a href="privacy.html" style="color:inherit" data-i18n="home.privacy">隱私說明</a><span data-i18n="home.end">。</span></p>
+    <div class="gate" id="gate" hidden>
+      <p class="muted" data-i18n="gate.label">你要加入的班級</p>
+      <h1 id="gate-name" hidden></h1>
+      <p class="warn" id="gate-why"></p>
+      <p data-i18n="gate.keep">共 46 題，約 5–10 分鐘。之前的作答還會留著。</p>
+    </div>
     <div class="start-card">
     <p id="class-note" hidden></p>
     <label class="consent" for="agree"><input type="checkbox" id="agree" aria-describedby="agree-err"><span data-i18n="home.consent">我了解結果僅供參考，也同意保存我的作答。</span></label>
@@ -719,6 +735,8 @@ dialog .actions{margin-top:20px;justify-content:flex-end}
       <button class="btn primary" id="resume" hidden data-i18n="home.resume">繼續上次的作答</button>
       <button class="btn primary" id="view-result" hidden data-i18n="home.viewResult">查看我的結果</button>
       <button class="btn primary" id="start" disabled>開始作答</button>
+      <button class="btn" id="gate-old" hidden></button>
+      <button class="btn" id="other" hidden></button>
       <button class="btn" id="my-results" hidden data-i18n="home.myResults">我的歷次結果</button>
     </div>
     </div>
@@ -1024,7 +1042,7 @@ const ZH = {code:'zh', cjk:true, htmlLang:'zh-Hant-TW', locale:'zh-TW', dateOpts
   'fb.rec.q':'你會推薦朋友做這個測驗嗎？', 'fb.rec.aria':'推薦意願，1 到 10 分', 'fb.rec.lo':'1　非常不推薦', 'fb.rec.hi':'非常推薦　10', 'fb.rec.hint':'左右拉一下選分數',
   'fb.msg.q':'想說的話', 'fb.opt':'（選填）', 'fb.msg.hint':'哪裡覺得很讚、哪裡好像有點怪、想許願什麼功能，都可以回饋給我們',
   'fb.email.q':'信箱', 'fb.email.hint':'想被回覆或是未來想收到其他心理測驗，歡迎留聯絡方式', 'fb.email.placeholder':'請輸入 Email（選填）',
-  'fb.send':'送出', 'fb.sending':'正在送出…', 'fb.fail':'沒有送出去，請稍後再試一次。',
+  'fb.send':'送出', 'fb.sending':'正在送出…', 'fb.fail':'沒有送出去，請稍後再試一次。', 'fb.need':'請先寫幾句話或留下信箱，再送出。',
   'fb.thanks.h':'收到了，謝謝你寶貴的回饋！', 'fb.thanks.p':'我們將參考你的意見，持續優化測驗',
   'bar.lang':'語言 Language',
   'lang.fail':'這個語言暫時無法使用，先顯示中文。／This language is unavailable right now. Showing Chinese.',
@@ -1044,6 +1062,12 @@ const ZH = {code:'zh', cjk:true, htmlLang:'zh-Hant-TW', locale:'zh-TW', dateOpts
   'home.see':'詳見', 'home.privacy':'隱私說明', 'home.end':'。',
   'home.consent':'我了解結果僅供參考，也同意保存我的作答。', 'home.needAgree':'請先勾選上面這一格，再按一次。',
   'home.start':'開始作答', 'home.resume':'繼續上次的作答', 'home.viewResult':'查看我的結果', 'home.myResults':'我的歷次結果',
+  'home.other':'查看另一份結果', 'home.otherGo':'繼續另一份作答',
+  'gate.label':'你要加入的班級',
+  'gate.result':'你在這台裝置上做過測驗。之前的結果<b>不會算進這堂課</b>，請為這堂課重新作答。',
+  'gate.progress':'你在這台裝置上有一份還沒做完的測驗，那份<b>不會算進這堂課</b>，請為這堂課從頭作答。',
+  'gate.keep':'共 46 題，約 5–10 分鐘。之前的作答還會留著。',
+  'gate.start':'開始這個班級的作答', 'gate.old':'只看我之前的結果', 'gate.resume':'繼續之前的作答',
   'class.ok':'班級：{name}', 'class.notOpen':'這個活動還沒開始，請等老師通知再作答。',
   'class.closed':'這個活動已經結束。如果還需要作答，請向老師確認。', 'class.bad':'活動連結有誤，請向老師確認。',
   'rd.title':'要重新作答嗎？', 'rd.progress':'你上次已經答了 {n} 題。重新作答會清除這些作答，從第 1 題開始，清除後無法復原。',
@@ -1455,6 +1479,19 @@ let st = null;
 const save = () => { if (st && st.viewOnly) return; try{ localStorage.setItem(STORE, JSON.stringify(st)); }catch(e){} };
 const load = () => { try{ return JSON.parse(localStorage.getItem(STORE)); }catch(e){ return null; } };
 const clear = () => { try{ localStorage.removeItem(STORE); }catch(e){} };
+/* 其他作答：掃班級連結時，這台裝置上不屬於這個班級的作答先收到這裡（最多 5 份），首頁可以換回來看。
+   STORE 一直是「目前這一份」，其他程式不用知道有這份清單 */
+const OTHERS='disc-others-v1';
+const others = () => { try{ const a = JSON.parse(localStorage.getItem(OTHERS)); return Array.isArray(a) ? a.filter(x=>x && x.seq) : []; }catch(e){ return []; } };
+const setOthers = a => { try{ a.length ? localStorage.setItem(OTHERS, JSON.stringify(a.slice(-5))) : localStorage.removeItem(OTHERS); }catch(e){} };
+/* 把清單裡的第 i 份換成目前這一份，原本那一份收到清單最後面 */
+function swapIn(i){
+  const a = others(), next = a.splice(i, 1)[0], cur = load(); if (!next) return null;
+  if (cur && cur.seq) a.push(cur);
+  if (next.sync && next.sync!=='sent' && next.sync!=='rejected' && BK.enabled && !BK.isQueued(next.sid)) next.sync = 'sent';
+  st = next; save(); setOthers(a);
+  return next;
+}
 /* 班級代碼：網址加上 ?c=A101，這份作答就會記錄班級（名字、年齡層、性別、就業狀態、學校、科系皆必填，個人與班級相同） */
 const COHORT = (()=>{ const c=new URLSearchParams(location.search).get('c'); return c && /^[A-Za-z0-9_-]{1,32}$/.test(c) ? c : null; })();
 const newSid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36)+Math.random().toString(36).slice(2));
@@ -1499,20 +1536,30 @@ const onTabEntry = () => !!(history.state && history.state.tabBack);
 
 /* home */
 document.getElementById('home-flower').outerHTML = flowerSVG({D:82,I:64,S:44,C:56},{id:'home-flower'});
+/* 班級連結：這個班級的作答如果收在清單裡，先換回來；目前這一份不是這個班級的，就請對方為這堂課作答（gateOn） */
+if (COHORT){ const c = load(); if (!(c && c.cohort===COHORT)){ const i = others().findIndex(x=>x.cohort===COHORT); if (i>=0) swapIn(i); } }
 const saved = load();
+let classBlocked = false, classInfo = null;   // 班級還沒開放、已結束或連結有誤時 classBlocked＝true，不請對方重新作答
+const gateOn = () => { if (!COHORT || classBlocked) return false; const s = load(); return !!(s && s.seq && s.cohort!==COHORT); };
 if (saved && saved.seq && !saved.done) $('#resume').hidden=false;
 /* 首頁按鈕：有作答進度或結果時，「開始作答」改成「重新作答」，按了先確認（避免不小心清掉），
    「繼續上次的作答」或「查看我的結果」改成主要按鈕 */
 const homeState = () => { const s = (st && st.seq && !st.viewOnly) ? st : load(); return !(s && s.seq) ? null : s.done ? 'result' : 'progress'; };
 function syncHomeButtons(){
-  const has = homeState();
-  $('#start').textContent = has ? t('again') : t('home.start');
-  $('#start').classList.toggle('primary', !has);
+  const has = homeState(), gate = gateOn(), more = others()[0];
+  $('#start').textContent = gate ? t('gate.start') : has ? t('again') : t('home.start');
+  $('#start').classList.toggle('primary', gate || !has);
+  $('.home-col').classList.toggle('gated', gate); $('#gate').hidden = !gate;
+  $('#gate-old').hidden = !gate; $('#other').hidden = gate || !more;
+  if (more) $('#other').textContent = t(more.done ? 'home.other' : 'home.otherGo');
+  if (!gate) return;
+  $('#resume').hidden = $('#view-result').hidden = true;
+  $('#gate-why').innerHTML = t(has==='progress' ? 'gate.progress' : 'gate.result');
+  $('#gate-old').textContent = t(has==='progress' ? 'gate.resume' : 'gate.old');
 }
 syncHomeButtons();
 /* 班級連結：開始作答前確認班級代碼是管理者建好的班級，而且在開放時間內。
    連不上伺服器時不擋，送出時伺服器還會再檢查一次班級是否存在 */
-let classBlocked = false, classInfo = null;
 /* 還沒勾選同意時按鈕不變灰（使用者會以為壞了）：按了就提示要先勾選，並標出勾選框。只有班級連結不能用時才停用 */
 const markAgree = on => { $('#agree-err').hidden = !on; $('.consent').classList.toggle('need', on); on ? $('#agree').setAttribute('aria-invalid','true') : $('#agree').removeAttribute('aria-invalid'); };
 const syncStart = () => { $('#start').disabled = classBlocked; if ($('#agree').checked || classBlocked) markAgree(false); };
@@ -1520,6 +1567,7 @@ syncStart();
 /* 班級提示：切換語言時也會重新顯示 */
 function renderClassNote(){
   const note = $('#class-note'), r = classInfo;
+  $('#gate-name').hidden = !(r && r.ok); $('#gate-name').textContent = r && r.ok ? r.name : '';
   if (r && r.ok){ note.className='small muted'; note.textContent=t('class.ok', {name:r.name}); note.hidden=false; }
   else if (r && r.reason){
     note.className = 'warn';
@@ -1530,7 +1578,7 @@ function renderClassNote(){
 if (COHORT && BK.enabled && BK.checkClass){
   BK.checkClass(COHORT).then(r=>{
     classInfo = r; renderClassNote();
-    if (r && !r.ok && r.reason){ classBlocked = true; $('#agree').disabled = true; syncStart(); }
+    if (r && !r.ok && r.reason){ const g = gateOn(); classBlocked = true; $('#agree').disabled = true; syncStart(); if (g && !$('#s-home').hidden){ st = load(); goHome(); } }
   }).catch(()=>{});
 }
 $('#agree').addEventListener('change', syncStart);
@@ -1544,6 +1592,7 @@ const restartDialog = $('#restart-dialog');
 $('#start').addEventListener('click', ()=>{
   if (!$('#agree').checked){ markAgree(false); markAgree(true); $('#agree').focus({preventScroll:true}); $('.start-card').scrollIntoView({block:'nearest'}); return; }
   const has = homeState();
+  if (gateOn()){ setOthers([...others(), load()]); clear(); st = null; lastImage = null; beginQuiz(); return; }   // 之前的作答收起來，不清掉
   if (!has){ beginQuiz(); return; }
   if (has==='progress'){
     const s = (st && st.seq && !st.done) ? st : load(), n = s.seq.filter(id=>s.answers[id]).length;
@@ -1561,6 +1610,9 @@ $('#rd-keep').addEventListener('click', ()=>{
   if (homeState()==='progress') $('#resume').click();
 });
 $('#rd-ok').addEventListener('click', ()=>{ restartDialog.close(); clear(); beginQuiz(); });
+const openCurrent = () => { if (st.done){ renderResult(); show('s-result'); } else $('#resume').click(); };
+$('#gate-old').addEventListener('click', ()=>{ st = load(); if (st) openCurrent(); });
+$('#other').addEventListener('click', ()=>{ lastImage = null; if (swapIn(0)) openCurrent(); });
 /* 繼續上次的作答：題目沒答完回到題目；答完了就接著直覺題或最後幾個問題 */
 $('#resume').addEventListener('click', ()=>{
   const s0 = st && !st.done ? st : load(); if (!s0) return; st=s0;
@@ -2003,6 +2055,7 @@ function renderFeedback(){
     ${fbRating()}
     <div class="fb-msg"><label for="fb-ta">${t('fb.msg.q')} <span>${t('fb.opt')}</span></label><textarea id="fb-ta" maxlength="500" placeholder="${t('fb.msg.hint')}">${esc(FB.msg)}</textarea></div>
     <div class="fb-email"><label for="fb-email">${t('fb.email.q')} <span>${t('fb.opt')}</span></label><p class="fb-hint">${t('fb.email.hint')}</p><input id="fb-email" type="email" autocomplete="email" maxlength="254" placeholder="${t('fb.email.placeholder')}" value="${esc(FB.email)}"></div>
+    <p class="field-err" id="fb-need" role="alert" style="margin:14px 0 0" hidden>${t('fb.need')}</p>
     <button type="submit" class="btn primary fb-go" id="fb-go">${t('fb.send')}</button>
   </form>`;
   fbSync();
@@ -2012,10 +2065,11 @@ function fbRating(){
   const L = [1,2,3,4,5].map(v=>t('rate.'+v));
   return `<div class="fb-rating"><h3 class="fb-qh">${t('rate.h')}</h3><div class="card fb-rate"><div class="rate" id="fb-ratebox" role="group" aria-label="${t('rate.h')}">${[1,2,3,4,5].map(v=>`<button type="button" class="opt" data-v="${v}" aria-pressed="${r.rating===v}" aria-label="${v} ${L[v-1]}">${v}</button>`).join('')}</div><div class="rate-ends"><span aria-hidden="true">${L[0]}</span><span></span><span aria-hidden="true">${L[4]}</span></div></div></div>`;
 }
-/* 有評分、文字或信箱資料時才可送出 */
+/* 有評分、文字或信箱資料時才可送出。還沒填時按鈕不變灰，按了提示要先填什麼 */
+const fbFilled = () => { const r = fbResult(); return !!(FB.rated || (r && r.rating) || FB.msg.trim() || FB.email.trim()); };
 function fbSync(){
-  const r = fbResult();
-  $('#fb-go').disabled = fbSending || !(FB.rated || (r && r.rating) || FB.msg.trim() || FB.email.trim());
+  $('#fb-go').disabled = fbSending;
+  if (fbFilled()){ $('#fb-need').hidden = true; $('#fb-ta').removeAttribute('aria-invalid'); }
 }
 $('#s-feedback').addEventListener('click', e=>{
   if (e.target.closest('#fb-back, #fb-close')) return fbLeave();
@@ -2035,7 +2089,9 @@ $('#s-feedback').addEventListener('input', e=>{
 });
 $('#s-feedback').addEventListener('submit', async e=>{
   e.preventDefault();
-  if (fbSending || $('#fb-go').disabled || !e.target.reportValidity()) return;
+  if (fbSending) return;
+  if (!fbFilled()){ $('#fb-need').hidden = false; $('#fb-ta').setAttribute('aria-invalid', 'true'); $('#fb-ta').focus(); return; }
+  if (!e.target.reportValidity()) return;
   const body = {sid:FB.sid, favs:[], helps:[], recommend:null, message:FB.msg.trim()||null, email:FB.email.trim()||null, lang:DiscLangs.feedback(LANG)};
   fbSending = true; $('#fb-go').textContent = t('fb.sending'); fbSync();
   let ok = false;
@@ -2977,7 +3033,7 @@ if (BK.enabled && BK.hasSession()){
 /* 只有從「換個角度」頁明確點選回饋入口，才消耗一次性的開窗交接旗標 */
 const WANT_FB = (()=>{ try{ const v=sessionStorage.getItem('disc-open-feedback'); sessionStorage.removeItem('disc-open-feedback'); return v==='1'; }catch(e){ return false; } })();
 $('#inapp-home').innerHTML = inAppNoteHTML('home');
-if (saved && saved.done){ st=saved; renderResult(); show('s-result'); }
+if (saved && saved.done && !gateOn()){ st=saved; renderResult(); show('s-result'); }
 else if (onTabEntry()) showNone();
 if (WANT_FB && BK.enabled) openFeedback(null);
 
