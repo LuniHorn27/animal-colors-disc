@@ -35,9 +35,8 @@ h1,h2,h3{font-family:var(--font-round);font-weight:400;font-synthesis:none;line-
 h1{font-size:clamp(28px,4vw,36px)} h2{font-size:22px} h3{font-size:18px}
 p{margin:0}
 a{color:inherit}
-/* 內容欄寬：頂欄、分頁列、內容共用。作答和填資料維持 800px；看結果時電腦寬螢幕放寬成和主測驗一樣 */
+/* 內容欄寬：頂欄、分頁列、內容共用，和主測驗一樣是 800px */
 :root{--col:800px}
-@media (min-width:1100px){:root:has(#app .gaps,#app #fold-body){--col:min(80vw,1280px)}}
 .wrap{max-width:var(--col);margin-inline:auto;padding-inline:clamp(16px,4vw,48px);padding-block:28px 64px;box-sizing:content-box}
 .stack{display:flex;flex-direction:column;gap:20px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
