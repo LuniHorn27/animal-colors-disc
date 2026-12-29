@@ -618,7 +618,7 @@ dialog .actions{margin-top:20px;justify-content:flex-end}
 /* 結果標題下的小字連結：捲到「換個角度看自己」卡片 */
 .peer-teaser{align-self:flex-start;font-size:15px;color:var(--ink);text-underline-offset:4px;text-decoration-color:var(--faint);min-height:44px;margin-block:-6px;display:inline-flex;align-items:center}
 .view-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
-/* ===== 電腦寬螢幕（1100px 以上）：左右並排，少留白、少捲動。手機和平板不受影響 ===== */
+/* ===== 電腦寬螢幕（1100px 以上）的首頁。手機和平板不受影響 ===== */
 @media (min-width:1100px){
   /* 首頁：和手機一樣由上往下一欄（使用者 2026-12-26 指定，不要分成左右兩欄），作答框在介紹文字下面；
      動物卡片放大用滿欄寬 */
@@ -636,21 +636,6 @@ dialog .actions{margin-top:20px;justify-content:flex-end}
   .start-card .consent{align-items:center}
   .start-card .consent input{margin-top:0}
   .home-col .start-card .btn{flex:1 1 auto;min-height:56px;padding-inline:32px}
-  /* 直覺題：四段描述排成兩欄 */
-  .blind{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-  /* 結果頁：兩張圖表並排、解析兩欄、下面的卡片兩兩並排 */
-  .report .side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .report .side>.seg,.report .side>.card:only-child{grid-column:1/-1}
-  .donut-side{grid-template-columns:minmax(130px,180px) minmax(150px,1fr);column-gap:24px}
-  .report .main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .report .main>*{grid-column:1/-1}
-  .report .main>#save-card,.report .main>#peer-card{grid-column:auto}
-  .pair{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
-  .fold.open{padding:28px}
-  .fold-body:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .fold-body>:last-child:nth-child(odd){grid-column:1/-1}
-  /* 歷次結果：兩欄 */
-  .hist:has(>li+li){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
 }
 /* 視窗不高的筆電：字級和間距收窄，盡量不用捲就看得到「開始作答」 */
 @media (min-width:1100px) and (max-height:880px){
