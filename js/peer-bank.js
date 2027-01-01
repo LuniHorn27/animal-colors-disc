@@ -73,7 +73,7 @@
     return s;
   }
 
-  // 判定順序和 index.html score() 相同；四型全為 0 判為變色龍
+  // 判定順序和 js/app/scoring.js 的 score() 相同；四型全為 0 判為變色龍
   function classify(scores, nItems = ITEM_COUNT) {
     const g = GATES[nItems];
     if (!g) throw new Error('沒有 ' + nItems + ' 題的門檻');

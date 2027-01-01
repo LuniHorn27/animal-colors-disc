@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
-import { load } from './load.mjs';
+import { load, scriptsOf } from './load.mjs';
 const root = new URL('../', import.meta.url);
 const req = createRequire(import.meta.url);
 const I = req('../js/peer-i18n.js'), B = req('../js/peer-bank.js'), R = req('../js/peer-report.js');
@@ -12,7 +12,7 @@ const win = {};
 new Function('window', fs.readFileSync(new URL('js/peer-lang-en.js', root), 'utf8'))(win);
 const EN = win.PEER_LANG_EN;
 const src = JSON.parse(fs.readFileSync(new URL('js/peer-lang-en.src.json', root), 'utf8'));
-const peerHtml = fs.readFileSync(new URL('peer.html', root), 'utf8');
+const peerHtml = fs.readFileSync(new URL('peer.html', root), 'utf8') + scriptsOf('peer.html', 'peer');
 const CJK = /[一-鿿]/;
 const PH = (s) => [...String(s).matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(',');
 function* flat(o, p) { if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) yield* flat(v, p ? `${p}.${k}` : k); else yield [p, o]; }
@@ -76,8 +76,9 @@ test('他評：HTML 裡的固定文字和中文字典一致', () => {
   assert.deepEqual(bad, []);
 });
 
-test('他評：peer.html 的程式碼裡沒有殘留的中文畫面文字', () => {
-  const code = peerHtml.slice(peerHtml.indexOf('<script>\n') > 0 ? peerHtml.lastIndexOf('<script>') : 0);
+test('他評：js/peer/ 的程式碼裡沒有殘留的中文畫面文字', () => {
+  const code = scriptsOf('peer.html', 'peer');
+  assert.ok(code.length > 40000, '沒有讀到 js/peer/ 的程式');
   const bad = code.split('\n').filter((l) => CJK.test(l) && !/^\s*(\/\/|\/\*|\*|[一二三四五六]、)/.test(l) && !/\/\/.*[一-鿿]/.test(l) && !/\/\*.*\*\//.test(l) && !/'(全部|朋友|家人|老師|同學|同事|其他)'/.test(l));
   assert.deepEqual(bad, []);
 });

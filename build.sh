@@ -7,12 +7,15 @@ APP=animal-colors-disc
 
 rm -rf dist
 mkdir -p "dist/$APP"
-cp -R *.html zh-hans es ja id ms fil th brand js "dist/$APP/"
+cp -R *.html zh-hans es ja id ms fil th brand css js "dist/$APP/"
 rm -f dist/$APP/brand/og-*.html
 
 # lumineerlab.com 首頁與資安標頭放在最上層（資安標頭對整個網域都有效）
 cp -R home/. dist/
 cp _headers dist/
+
+# 合併 js/app/、js/peer/，替程式和樣式檔加上版本（要在產生各語言首頁之前）
+node build-assets.mjs dist
 
 # 產生各語言的首頁（/en/、/zh-hans/、/es/、/ja/…），並補上 hreflang 和網站地圖
 node build-langs.mjs dist

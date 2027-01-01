@@ -37,8 +37,10 @@
 !/_headers
 !/t.html
 !/build.sh
+!/build-assets.mjs
 !/build-langs.mjs
 !/home/
 !/brand/
+!/css/
 !/js/
 !/tests/

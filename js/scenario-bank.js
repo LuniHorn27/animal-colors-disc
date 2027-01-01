@@ -193,7 +193,7 @@
     return max;
   }
 
-  // st：{ seq, answers, times, orders }。回傳的欄位和 index.html 舊題的 score() 相同，多一個 share（分數是比例，平均固定 25）
+  // st：{ seq, answers, times, orders }。回傳的欄位和 js/app/scoring.js 舊題的 score() 相同，多一個 share（分數是比例，平均固定 25）
   function score(st) {
     const ids = st.seq.filter((id) => ID_RE.test(id));
     const s = count(ids, st.answers), mean = toMean(s, ids.length);

@@ -733,8 +733,8 @@
     tplPromise = tplPromise || fetch('js/export-template.xlsx', { cache: 'no-cache' })
       .then((r) => { if (!r.ok) throw new Error('template_failed'); return r.arrayBuffer(); })
       .catch((e) => { tplPromise = null; throw e; });
-    // 題庫在測驗首頁裡；測驗放在子路徑，要從後台所在的資料夾讀，不能讀網域根目錄
-    bankPromise = bankPromise || fetch('./', { cache: 'no-cache' })
+    // 題庫文字從 js/question-bank.js 讀；測驗放在子路徑，要從後台所在的資料夾讀，不能讀網域根目錄
+    bankPromise = bankPromise || fetch('js/question-bank.js', { cache: 'no-cache' })
       .then((r) => { if (!r.ok) throw new Error('template_failed'); return r.text(); })
       .then((t) => X.parseBank(t))
       .catch((e) => { bankPromise = null; throw e; });

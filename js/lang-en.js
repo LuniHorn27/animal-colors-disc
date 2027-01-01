@@ -1,4 +1,4 @@
-/* 英文版文字（What's Your Inner Animal?）。結構和 index.html 的 ZH 字典相同，選英文時才載入。
+/* 英文版文字（What's Your Inner Animal?）。結構和 js/app/i18n.js 的 ZH 字典相同，選英文時才載入。
    改這個檔案時，同時更新 js/lang-en.src.json 裡對應的中文原文（由 翻譯草稿/build_lang_en.py 產生）。 */
 window.DISC_LANG_EN = {
  "code": "en",

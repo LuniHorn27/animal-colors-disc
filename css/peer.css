@@ -1,0 +1,298 @@
+/* 他評「換個角度看自己」：顏色、字型變數來自 brand/tokens.css（和 index.html 共用），版面元件比照 index.html 結果頁。
+   「你自評」和「大家眼中」用形狀區分（實心墨點／空心墨圈），四種動物的顏色只留給動物本身。 */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:16px;line-height:1.75;margin:0}
+h1,h2,h3{font-family:var(--font-round);font-weight:400;font-synthesis:none;line-height:1.35;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,4vw,36px)} h2{font-size:22px} h3{font-size:18px}
+p{margin:0}
+a{color:inherit}
+/* 內容欄寬：頂欄、分頁列、內容共用，和主測驗一樣是 800px */
+:root{--col:800px}
+.wrap{max-width:var(--col);margin-inline:auto;padding-inline:clamp(16px,4vw,48px);padding-block:28px 64px;box-sizing:content-box}
+.stack{display:flex;flex-direction:column;gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.muted{color:var(--muted)} .small{font-size:15px} .note{font-size:14px;color:var(--muted)}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-weight:500;color:var(--ink);text-decoration:none}
+.btn.primary{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.btn.block{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btns{display:flex;gap:8px}
+.btns .btn{flex:1}
+:focus-visible{outline:3px solid var(--btn);outline-offset:2px}
+.warn{background:var(--warn-bg);color:var(--warn-ink);border-radius:12px;padding:12px 16px;font-size:16px}
+.err{color:var(--err);font-size:15px}
+label.f{display:flex;flex-direction:column;gap:6px;font-weight:500}
+.input{min-height:48px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--surface);font:inherit;color:var(--ink);width:100%}
+.input::placeholder{color:var(--faint)}
+/* 按鈕不變灰：還缺東西時按了，提示變紅、標出要填的地方 */
+.input[aria-invalid=true]{border-color:var(--err);box-shadow:0 0 0 1px var(--err)}
+.chips.need .chip{border-color:var(--err)}
+.q-hint.need{color:var(--err);font-weight:500}
+.link-box{font-family:ui-monospace,Menlo,monospace;font-size:14px;background:var(--sunk);border-radius:10px;padding:10px 12px;word-break:break-all;user-select:all}
+.warn .link-box{background:var(--surface);color:var(--ink)}
+.lead{font-size:18px;line-height:1.65}
+/* 產生連結之後 */
+.ready,.saved{display:flex;align-items:center;gap:10px}
+.saved{align-items:flex-start;gap:12px}
+.ready .ok,.saved .ok{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;font-weight:700}
+.ready .ok{background:var(--btn);color:var(--btn-ink)}
+.saved .ok{background:var(--s);color:#fff}
+.url{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.stat b{font-family:var(--font-round);font-weight:400;font-size:26px;font-variant-numeric:tabular-nums}
+.btn.text{border:none;background:none;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:500}
+.btn svg{width:20px;height:20px;flex:none}
+ul.dots{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+/* 自評花色 ⇄ 大家眼中（邀請頁）：單一型一個圓、組合型兩個圓、變色龍四色鱗片；還不知道的一邊是打問號的虛線圓 */
+.peer-pair{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;width:100%;max-width:420px;margin-inline:auto}
+.peer-pair .f{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.peer-pair .lb{font-size:14px;color:var(--muted)}
+.peer-pair .ty{font-family:var(--font-round);font-size:16px;line-height:1.35}
+.peer-pair .arrow{color:var(--faint);font-size:20px}
+.badge{display:flex;align-items:center;justify-content:center;height:64px}
+.badge svg,.badge .ghost{width:56px;height:56px;border-radius:50%;display:block;flex:none}
+.badge svg{box-shadow:0 0 0 3px var(--surface)}
+.badge svg + svg{margin-left:-14px}
+.badge .ghost{border:2.5px dashed var(--faint);background:var(--sunk);display:flex;align-items:center;justify-content:center;font-family:var(--font-round);font-size:28px;color:var(--muted)}
+/* 頁首（同 index.html） */
+.site-bar{background:var(--surface);border-bottom:1px solid var(--line);padding-inline:clamp(16px,4vw,48px);padding-top:env(safe-area-inset-top,0px)}
+.bar-in{max-width:var(--col);margin-inline:auto;min-height:60px;display:flex;align-items:center;gap:16px}
+.bar-brand{display:flex;align-items:center;gap:10px;min-height:44px;min-width:0;font-family:var(--font-round);font-size:18px;line-height:1.3;color:var(--ink);text-decoration:none;flex:0 1 auto}
+.bar-brand svg{width:28px;height:28px;flex:none}
+/* 品牌字太窄要換行時，只在「測出你的｜動物本色」中間斷（字串裡有零寬空格，其他地方不斷） */
+.bar-brand span{word-break:keep-all}
+.bar-actions{display:flex;gap:4px;flex:none;margin-left:auto}
+.bar-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.bar-btn:hover{background:var(--sunk)}
+.bar-btn svg{width:20px;height:20px;flex:none}
+.bar-btn[aria-checked="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar-btn .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* 滑鼠移到按鈕上（或用鍵盤移到按鈕上）時，按鈕下方浮出名稱（同 index.html） */
+@media (hover:hover){.bar-btn:hover .lbl{width:auto;height:auto;overflow:visible;clip:auto;top:calc(100% + 8px);left:50%;transform:translateX(-50%);padding:5px 10px;border-radius:8px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:500;line-height:1.4;z-index:30;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.18)}}
+.bar-btn:focus-visible .lbl{width:auto;height:auto;overflow:visible;clip:auto;top:calc(100% + 8px);left:50%;transform:translateX(-50%);padding:5px 10px;border-radius:8px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:500;line-height:1.4;z-index:30;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.bar-actions .bar-btn:last-child .lbl{left:auto;right:0;transform:none}
+/* 頁首選單按鈕只放圖示（同 index.html）：手機從下方滑出，電腦（768px 以上）在按鈕下方打開；朋友作答的頁面不顯示 */
+.menu{position:fixed;inset:auto 0 0;margin:0;width:100%;max-width:none;max-height:calc(100dvh - 48px);overflow-y:auto;padding:0;border:0;border-radius:20px 20px 0 0;background:var(--surface);color:var(--ink);box-shadow:0 -8px 30px rgba(0,0,0,.18)}
+.menu::backdrop{background:rgba(20,22,26,.45)}
+.menu-in{padding:10px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.menu-in:focus{outline:none}
+.menu-grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 4px}
+.menu-sec{margin:12px 8px 4px;font-family:var(--font-sans);font-size:13px;font-weight:600;line-height:1.4;color:var(--muted)}
+.menu-who{margin:0 8px 4px;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.menu-row{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:6px 8px;border:0;border-radius:12px;background:none;color:var(--ink);font:inherit;font-size:17px;line-height:1.4;text-align:left;text-decoration:none;cursor:pointer}
+.menu-row:hover{background:var(--sunk)}
+.menu-row:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.menu-row>svg{flex:none;width:22px;height:22px;color:var(--muted)}
+.menu-row small{display:block;font-size:13px;color:var(--muted)}
+.menu-row .r{margin-left:auto;padding-left:8px;font-size:15px;color:var(--muted)}
+.menu hr{border:0;border-top:1px solid var(--line);margin:8px 0}
+@media (prefers-reduced-motion:no-preference){.menu[open]{animation:menu-up .22s ease-out}}
+@keyframes menu-up{from{transform:translateY(40px);opacity:0}}
+@media (min-width:768px){
+  .menu{inset:auto;width:290px;max-height:calc(100dvh - 90px);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+  .menu::backdrop{background:rgba(20,22,26,.12)}
+  .menu-in{padding:6px 8px 8px}
+  .menu-grab{display:none}
+  .menu-row{min-height:46px;font-size:16px}
+  @keyframes menu-up{from{transform:translateY(-6px);opacity:0}}
+}
+/* 關係、分組 */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:48px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:0 16px;font-size:16px}
+.chip[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.chip .n{color:var(--faint);margin-left:4px;font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"] .n{color:inherit;opacity:.7}
+.chips.sm{gap:6px;margin-bottom:4px}
+.chips.sm .chip{min-height:44px;padding:0 12px;font-size:15px}
+/* 作答 */
+.top{display:flex;justify-content:space-between;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.progress{height:6px;background:var(--sunk);border-radius:3px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--btn);transition:width .2s}
+.qt{font-family:var(--font-round);font-size:clamp(22px,2.6vw,28px);line-height:1.5}
+.words{display:flex;flex-direction:column;gap:12px}
+.pick-head,.word{display:grid;grid-template-columns:minmax(0,1fr) 64px 64px;gap:8px;align-items:center}
+.pick-head{padding:0 8px 0 16px;font-size:15px;font-weight:700;text-align:center;margin-bottom:-4px}
+.word{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 16px}
+.word span{font-family:var(--font-round);font-size:19px;min-width:0}
+.word.is-most{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+/* 最不像的那一列：虛線框＋灰色底，和「最像」的實線粗框一眼分得出來 */
+.word.is-least{border:2px dashed var(--ink);background:var(--sunk);padding:7px 7px 7px 15px}
+.pick{display:flex;align-items:center;justify-content:center;height:52px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--faint);padding:0}
+.pick svg{width:20px;height:20px}
+.pick.most[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.pick.least[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.q-hint{font-size:15px;color:var(--muted);min-height:1.6em;margin:0}
+/* 結果 */
+/* 落差說明卡片：左邊粗線用那一型的動物色 */
+.gaps{display:flex;flex-direction:column;gap:12px}
+.gap{padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--gc,var(--line))}
+.gap p + p{margin-top:6px}
+.gap .gh{display:flex;align-items:center;gap:8px;font-weight:700}
+.gap .tag{font-size:13px;color:var(--muted)}
+.gap .hl{font-weight:700;margin-top:10px}
+.gap .tip{font-size:15px;color:var(--muted)}
+.gap .ask{font-size:15px;color:var(--muted)}
+/* 對照圖：每一型上下兩條，自評實色在上、他評淡色在下；顏色用各型的品牌色 */
+.sr-sub{font-size:13px;color:var(--muted);margin:0 0 14px}
+.sr-leg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:0 0 18px}
+.sr-leg span{display:inline-flex;align-items:center;gap:6px}
+.sr-lg{width:18px;height:12px;border-radius:4px;background:var(--ink)}
+.sr-lg.lt{opacity:.4}
+.sr-item{margin-bottom:18px}
+.sr-item:last-of-type{margin-bottom:0}
+.sr-name{font-weight:700;font-size:15px;margin-bottom:8px}
+.sr-bl{display:grid;grid-template-columns:52px minmax(0,1fr) 40px;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:6px}
+.sr-bl:last-child{margin-bottom:0}
+.sr-bl b{font-weight:400}
+.sr-bl.sr-you{color:var(--ink);font-weight:700}
+.sr-t{height:12px;border-radius:6px;background:var(--sunk);position:relative;overflow:hidden}
+.sr-f{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.sr-bl.sr-peer .sr-f{opacity:.4}
+.sr-n{text-align:right;font-variant-numeric:tabular-nums}
+.sr-D .sr-f{background:var(--d)}
+.sr-I .sr-f{background:var(--i)}
+.sr-S .sr-f{background:var(--s)}
+.sr-C .sr-f{background:var(--c)}
+.sr-note{font-size:12px;color:var(--muted);margin:14px 0 0;line-height:1.6}
+.sec{padding:24px}
+.sec h3,h3.hl{font-size:22px;margin-bottom:14px;width:fit-content;max-width:100%}
+.sec h3::after,h3.hl::after{content:"";display:block;width:100%;height:4px;border-radius:2px;margin-top:6px;background:var(--main,var(--ink))}
+.sec ul{margin:0;padding-left:20px}
+.sec li{margin:4px 0}
+.tip{margin-top:14px;padding:12px 16px;border-radius:12px;font-size:16px;background:color-mix(in srgb,var(--main,var(--ink)) 16%,var(--surface));border:1px solid color-mix(in srgb,var(--main,var(--ink)) 45%,transparent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tip{background:color-mix(in srgb,var(--main,var(--ink)) 24%,var(--surface))}}
+:root[data-theme="dark"] .tip{background:color-mix(in srgb,var(--main,var(--ink)) 24%,var(--surface))}
+.cham .tip{background:var(--sunk);border-color:transparent}
+.tip b{display:block;font-size:15px}
+.named{display:flex;flex-direction:column;gap:8px}
+.named .row{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:34px}
+.nw{white-space:nowrap}
+.tag{display:inline-block;font-size:13px;border-radius:6px;padding:0 6px;background:var(--sunk);color:var(--muted);margin-left:6px}
+.back-link{align-self:center;display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:var(--ink);text-underline-offset:4px}
+/* 結果頁和換個角度頁面共用的「我的結果｜他人角度」分頁（index.html 有同一份）；評的人看到的畫面不顯示 */
+.ptabs{background:var(--surface);border-bottom:1px solid var(--line);padding-inline:clamp(16px,4vw,48px);position:sticky;top:0;z-index:9}
+/* 往下捲時頁首捲走，只有分頁列留在最上面；捲到某張卡片時留出分頁列的高度 */
+html:has(#ptabs:not([hidden])){scroll-padding-top:56px}
+.ptabs-in{max-width:var(--col);margin-inline:auto;display:flex}
+.ptabs a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;margin-bottom:-1px;border-bottom:3px solid transparent;color:var(--muted);font-size:16px;font-weight:600;text-decoration:none}
+.ptabs a:hover{color:var(--ink)}
+.ptabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--ink)}
+.ptabs a:focus-visible{outline:3px solid var(--ink);outline-offset:-3px;border-radius:6px}
+/* 「他人角度」旁的小標籤：還沒邀請「新」→ 邀請後「已邀請」→ 有人回覆就顯示人數；「新」和人數用墨色實心，「已邀請」用墨色框線（index.html 有同一份） */
+.tab-badge{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 8px;border-radius:999px;background:var(--ink);color:var(--surface);font-size:13px;line-height:1;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tab-badge.inv{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.tab-badge.n{padding:0 6px}
+/* 很窄的手機：兩個分頁平分會把「Others' view」加標籤擠到換行，改成依內容分寬 */
+@media (max-width:359px){.ptabs a{flex:1 1 auto;white-space:nowrap}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.settings{padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:6px}
+.switch{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.switch button{width:52px;height:32px;border-radius:16px;border:1px solid var(--line);background:var(--sunk);position:relative;flex:none}
+.switch button::before{content:"";position:absolute;inset:-7px -1px}
+.switch button::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.3);transition:left .15s}
+.switch button[aria-checked="true"]{background:var(--ink);border-color:var(--ink)}
+.switch button[aria-checked="true"]::after{left:23px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:15px;z-index:60}
+/* 動物標籤、花紋（同 index.html） */
+.ak{display:inline-block;padding:0 7px;border-radius:6px;font-weight:700;color:var(--ink);white-space:nowrap;line-height:1.6}
+.ak-D{background:color-mix(in srgb,var(--d) 20%,transparent)} .ak-I{background:color-mix(in srgb,var(--i) 20%,transparent)}
+.ak-S{background:color-mix(in srgb,var(--s) 22%,transparent)} .ak-C{background:color-mix(in srgb,var(--c) 20%,transparent)}
+/* 開頭頁的四種動物：和主測驗首頁同一種卡片（花紋＋動物名＋代號），一律排成一行四個；放不下橫排時（寬度 540px 以下）改成花紋在上、文字在下置中 */
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:4px 0;container-type:inline-size}
+@container (max-width:540px){.type{flex-direction:column;gap:6px;padding:12px 4px;text-align:center}.type .tx{align-items:center}}
+.type{display:flex;align-items:center;gap:12px;border-radius:12px;padding:12px 14px;background:var(--sunk)}
+.type .pat{width:34px;height:34px;flex:none;border-radius:50% 50% 50% 6px;display:block}
+.type .tx{display:flex;flex-direction:column;line-height:1.35}
+.type b{font-size:16px}
+.type .tx small{font-size:14px;color:var(--muted);font-weight:400}
+/* 英文的類型名稱比較長（Conscientiousness）：寬度 820px 以下就改成花紋在上、文字在下；手機（520px 以下）放不下一行四個，改回橫排、一欄一個（同 index.html） */
+:not(:lang(zh)) .type small{font-size:12px;overflow-wrap:anywhere}
+@container (max-width:820px){:not(:lang(zh)) .type{flex-direction:column;gap:6px;padding:12px 4px;text-align:center}:not(:lang(zh)) .type .tx{align-items:center}}
+@media (max-width:520px){:not(:lang(zh)) .types{grid-template-columns:1fr}:not(:lang(zh)) .types .type{flex-direction:row;gap:12px;padding:12px 14px;text-align:left}:not(:lang(zh)) .types .type .tx{align-items:flex-start}}
+.chips.rel{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+:not(:lang(zh)) .chips.rel{display:flex;flex-wrap:wrap}   /* 其他語言的字比較長，五等分放不下 */
+.chips.rel .chip{padding:0}
+:not(:lang(zh)) .chips.rel .chip{padding:0 14px}
+/* 結果標題（同 index.html 結果頁：組合型的類型代號放在上面那行，雙動物標題維持一行、字級跟著內容欄寬度縮放；一句話用粉圓字） */
+.hero{display:flex;flex-direction:column;gap:6px;container-type:inline-size}
+.hero .eyebrow{font-size:15px;color:var(--muted)}
+.hero h1{font-size:clamp(28px,8vw,44px)}
+.hero h1 .tl{display:block;white-space:nowrap}
+.hero h1.two-t{font-size:min(40px,5cqi)}
+/* 英文的兩個類型名稱比較長，縮小一點才放得進同一行 */
+:not(:lang(zh)) .hero h1.two-t{font-size:min(36px,4.6cqi)}
+.hero .one{font-family:var(--font-round);font-synthesis:none;font-size:clamp(18px,4.2cqi,21px);line-height:1.6;color:var(--main,var(--ink))}
+/* 對照結果頁的兩行對照：左邊灰色小標「你的角度／他人角度」，右邊自評用自己本色的代表色（變色龍用黑字）、他人眼中用大家眼中的主色 */
+.hero .vs{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:baseline}
+.hero .vs .k{font-family:var(--font-sans);font-size:15px;color:var(--muted);white-space:nowrap}
+.hero .vs .v-self{color:var(--self,var(--ink))}
+/* 朋友作答完：底部固定「測出自己的動物本色」（同 index.html 的 .share-dock） */
+.cta-dock{position:fixed;left:0;right:0;bottom:0;z-index:15;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:center;transition:opacity .2s ease,transform .2s ease}
+.cta-dock .btn{width:100%;max-width:480px}
+.cta-dock.away{opacity:0;transform:translateY(16px);pointer-events:none;visibility:hidden;transition:opacity .2s ease,transform .2s ease,visibility 0s .2s}
+#app:has(.cta-dock){padding-bottom:88px}
+/* 朋友作答完的本色組成：和主測驗結果頁一樣，左邊本色花色圓，右邊比例和頭冠（從 index.html 搬過來） */
+.donut-side{display:grid;grid-template-columns:minmax(130px,200px) minmax(150px,1fr);grid-template-areas:"pie legend" "pie notes";column-gap:clamp(16px,4vw,32px);row-gap:8px;align-items:start;margin-top:8px}
+.donut-side .donut{align-self:center}
+/* 手機寬度：灰色說明改成整行放在圓餅圖下面，卡片才不會太高 */
+@media (max-width:767.98px){.donut-side{grid-template-areas:"pie legend" "notes notes"}}
+/* 左邊不畫圓餅圖，只放本色的花色圓（單一型一個、組合型兩個疊在一起、變色龍用變色龍花色），下面寫「你的本色」和動物名稱 */
+.donut{grid-area:pie;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;min-width:0}
+.donut .cs{display:flex;justify-content:center;width:100%}
+.donut .cs svg{width:min(120px,80%);aspect-ratio:1;height:auto;border-radius:50%;display:block;flex:none;box-shadow:0 0 0 4px var(--surface)}
+/* 組合型兩個圓：各占欄寬約六成、疊一點，加起來不超出欄寬 */
+.donut .cs svg:first-child:nth-last-child(2),.donut .cs svg + svg{width:min(100px,58%)}
+.donut .cs svg + svg{margin-left:-14%}
+.donut .ty span{white-space:nowrap}
+.donut .lb{font-size:15px;color:var(--muted)}
+.donut .ty{font-family:var(--font-round);font-size:clamp(16px,4.6vw,20px);font-weight:700;line-height:1.3}
+.donut-legend{grid-area:legend;list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px;font-weight:700;align-self:center}
+.donut-legend li{display:flex;align-items:center;gap:8px;margin:0;min-width:0;white-space:nowrap}
+.donut-legend svg.pat{width:18px;height:18px;border-radius:50%;flex:none}
+.crown{width:24px;height:21px;flex:none;margin-left:-1px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+@media (max-width:767.98px){.crown{width:18px;height:16px}}
+/* 最窄的手機（320px）：四種動物的名稱不拆成兩行 */
+@media (max-width:359px){.types{gap:6px}:lang(zh) .type{padding-inline:2px}:lang(zh) .type b{font-size:15px;white-space:nowrap}:lang(zh) .type .tx small{font-size:12px;white-space:nowrap}}
+/* 最窄的手機（320px）：圓和比例左右放不下，改成上下排 */
+@media (max-width:359px){.donut-side,:lang(en) .donut-side{grid-template-columns:minmax(0,1fr);grid-template-areas:"pie" "legend" "notes"}.donut-legend{align-self:stretch}}
+:root{--crown-gold-edge:#8A5A00;--crown-gold-gem:#C8372D;--crown-silver-edge:#5F6772;--crown-silver-gem:#3E6FB8}
+.donut-legend b{margin-left:auto;font-variant-numeric:tabular-nums}
+@media (max-width:400px){:is(:lang(id),:lang(ms)) .donut-side{grid-template-columns:minmax(86px,1fr) auto;column-gap:10px} :is(:lang(id),:lang(ms)) .donut-legend{font-size:13px} :is(:lang(id),:lang(ms)) .donut-legend li{gap:5px} :is(:lang(id),:lang(ms)) .donut-legend svg.pat{width:14px;height:14px}}
+.donut-side .notes{grid-area:notes;margin:0;padding-left:18px;font-size:15px;color:var(--muted);display:grid;gap:4px}
+@media (min-width:768px){
+  .cta-dock{left:auto;right:max(clamp(16px,4vw,48px), calc((100vw - var(--col)) / 2));bottom:24px;padding:0;background:none;border:0}
+  .cta-dock .btn{width:auto;border-radius:999px;padding:0 22px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+}
+/* 送出後的確認列：小小一條，讓結果標題當主角 */
+.sent{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 16px 6px 6px;font-size:16px;width:fit-content}
+.sent .ok{width:26px;height:26px;border-radius:50%;background:var(--s);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none}
+.flower{width:100%;max-width:280px;display:block;margin:0 auto}
+.flower text{fill:var(--ink);font-weight:700}
+.flower .pt{stroke:var(--surface)}
+.fold-card{--fold-bg:color-mix(in srgb,var(--main,var(--ink)) 12%,var(--surface));display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:20px;border-radius:14px;border:2px solid var(--main,var(--ink));background:var(--fold-bg)}
+:root[data-theme="dark"] .fold-card{--fold-bg:color-mix(in srgb,var(--main,var(--ink)) 18%,var(--surface))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fold-card{--fold-bg:color-mix(in srgb,var(--main,var(--ink)) 18%,var(--surface))}}
+.fold-h{font-family:var(--font-round);font-size:22px;line-height:1.35}
+.fold-peek{position:relative;align-self:stretch;max-height:116px;overflow:hidden;font-size:15px}
+.fold-peek ul{margin:0;padding-left:20px} .fold-peek li{margin:4px 0}
+.fold-peek::after{content:"";position:absolute;left:0;right:0;bottom:0;height:72px;background:linear-gradient(to bottom,transparent,var(--fold-bg));pointer-events:none}
+.fold-card.open .fold-peek{display:none}
+.fold-btn{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 20px;border:0;border-radius:999px;background:var(--main,var(--ink));color:var(--btn-ink);font-size:19px;font-weight:700}
+.fold-btn svg{width:22px;height:22px;flex:none;transition:transform .2s ease}
+.fold-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.fold-body{display:flex;flex-direction:column;gap:16px;align-self:stretch}
+/* 這個測驗像「某某」嗎？（同主測驗結果頁）：五個大方塊排成一列，兩端寫「完全不像／非常像」，選了之後填滿墨色 */
+.rate-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+.rate{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}
+.rate .opt{display:flex;align-items:center;justify-content:center;min-height:56px;padding:0;border-radius:12px;background:var(--surface);font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--btn);border:2px solid var(--btn);transition:background .15s}
+.rate .opt[aria-pressed="true"]{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}
+.rate-ends{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:12px;margin-top:6px;font-size:14px;color:var(--muted)}
+.rate-ends>:last-child{text-align:right}
+#rate-msg{white-space:nowrap}
+/* 作答中要離開時的確認（同 index.html 的「要回到首頁嗎？」） */
+.leave{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px,calc(100% - 32px));z-index:70;display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:14px;background:var(--warn-bg);color:var(--warn-ink);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+svg text{font-family:var(--font-sans)}
+.lang-loading .site-bar,.lang-loading #app{visibility:hidden}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

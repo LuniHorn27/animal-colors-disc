@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { html } from './load.mjs';
+import { bankSource } from './load.mjs';
 
 const api = createRequire(import.meta.url)('../js/admin-export.js');
 
@@ -44,7 +44,7 @@ const row = (over) => ({
 });
 
 test('題庫解析出 70 題，矛盾題有原題', () => {
-  const b = api.parseBank(html);
+  const b = api.parseBank(bankSource);
   assert.equal(Object.keys(b.txt).length, 70);
   assert.equal(Object.keys(b.pair).length, 4);
 });
@@ -54,7 +54,7 @@ test('題庫題數不對時停下來，不產出錯誤檔案', () => {
 });
 
 test('填入作答列、公式範圍依人數調整、說明頁自動產生', () => {
-  const b = api.parseBank(html);
+  const b = api.parseBank(bankSource);
   const wb = fakeBook();
   const data = {
     code: 'demo', name: '示範班', closes_at: '2026-12-12T15:59:00Z',
@@ -98,14 +98,14 @@ test('沒收名字的班級：同一台裝置算同一位，並列出重複的�
   api.fillWorkbook(wb, {
     code: 'demo', name: '示範班', closes_at: null,
     rows: [row({ ...anon, no: 1, dev: 'aaa' }), row({ ...anon, no: 2, dev: 'aaa' }), row({ ...anon, no: 3, dev: 'bbb' }), row({ ...anon, no: 4, dev: null }), row({ ...anon, no: 5, dev: null })],
-  }, api.parseBank(html), new Date('2026-12-25T08:00:00Z'));
+  }, api.parseBank(bankSource), new Date('2026-12-25T08:00:00Z'));
   const text = JSON.stringify(wb.sheets.說明.cells);
   assert.match(text, /共 5 份作答（4 位學生）/);
   assert.match(text, /同一台裝置（1、2）作答超過一次/);
 });
 
 test('情境題：總表公式不讀舊題欄位，答案另外放一張工作表，新舊題可以同一班', () => {
-  const b = api.parseBank(html), wb = fakeBook(), extra = {}, notes = [];
+  const b = api.parseBank(bankSource), wb = fakeBook(), extra = {}, notes = [];
   wb.addWorksheet = (n) => (wb.sheets[n] = extra[n] = fakeSheet());
   wb.sheets.說明.addRow = (v) => { notes.push(v); return { eachCell() {} }; };
   const answers = { L01: 'D', L02: 'D', W01: 'S', W02: 'S', Q03: 'D' };
@@ -125,5 +125,5 @@ test('情境題：總表公式不讀舊題欄位，答案另外放一張工作�
 });
 test('只有舊題的班級，匯出內容和以前一樣，沒有多一張工作表', () => {
   const wb = fakeBook(); wb.addWorksheet = () => assert.fail('不應該新增工作表');
-  api.fillWorkbook(wb, { code: 'demo', name: '示範班', closes_at: null, rows: [row()] }, api.parseBank(html), new Date());
+  api.fillWorkbook(wb, { code: 'demo', name: '示範班', closes_at: null, rows: [row()] }, api.parseBank(bankSource), new Date());
 });

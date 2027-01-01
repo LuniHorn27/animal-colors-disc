@@ -39,12 +39,12 @@
     return Math.round(x);
   }
 
-  /* 從 index.html 取題目文字，題庫改了 Excel 表頭會跟著變 */
-  function parseBank(html) {
+  /* 從 js/question-bank.js 取題目文字，題庫改了 Excel 表頭會跟著變 */
+  function parseBank(src) {
     const txt = {}, pair = {};
-    for (const m of html.matchAll(/\['([DISC]\d\d)',\d,'([^']+)'\]/g)) txt[m[1]] = m[2];
-    for (const m of html.matchAll(/\{id:'(Q\d\d)',text:'([^']+)'/g)) txt[m[1]] = m[2];
-    for (const m of html.matchAll(/\{id:'(R\d\d)',orig:'([A-Z]\d\d)',text:'([^']+)'/g)) { pair[m[1]] = m[2]; txt[m[1]] = m[3]; }
+    for (const m of src.matchAll(/\['([DISC]\d\d)',\d,'([^']+)'\]/g)) txt[m[1]] = m[2];
+    for (const m of src.matchAll(/\{id:'(Q\d\d)',text:'([^']+)'/g)) txt[m[1]] = m[2];
+    for (const m of src.matchAll(/\{id:'(R\d\d)',orig:'([A-Z]\d\d)',text:'([^']+)'/g)) { pair[m[1]] = m[2]; txt[m[1]] = m[3]; }
     if (Object.keys(txt).length !== 70) throw new Error('題庫題數不對');
     return { txt, pair };
   }

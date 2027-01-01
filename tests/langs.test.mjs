@@ -48,7 +48,7 @@ for (const code of NEW) for (const part of ['main', 'peer']) {
 test('建置：每種語言的首頁和文章都有自己的網址、標題，並互相標示', () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'disc-'));
   try {
-    for (const f of ['build.sh', 'build-langs.mjs', '_headers', 'home', 'brand', 'js', ...LANGS.LIST.filter((l) => l.dir && l.code !== 'en').map((l) => l.code)]) fs.cpSync(path.join(root, f), path.join(tmp, f), { recursive: true });
+    for (const f of ['build.sh', 'build-assets.mjs', 'build-langs.mjs', '_headers', 'home', 'brand', 'css', 'js', ...LANGS.LIST.filter((l) => l.dir && l.code !== 'en').map((l) => l.code)]) fs.cpSync(path.join(root, f), path.join(tmp, f), { recursive: true });
     for (const f of fs.readdirSync(root).filter((f) => f.endsWith('.html'))) fs.copyFileSync(path.join(root, f), path.join(tmp, f));
     execFileSync('sh', ['build.sh'], { cwd: tmp });
     const app = path.join(tmp, 'dist/animal-colors-disc'), site = 'https://lumineerlab.com/animal-colors-disc/';
