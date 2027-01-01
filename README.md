@@ -10,7 +10,7 @@
 - `js/question-bank.js`：題庫（出題和後台匯出 Excel 共用）；`js/brand-patterns.js`：動物花紋；`js/backend.js`、`js/peer-backend.js`：後端串接；`js/lang-*.js`：語言字典
 - `brand/`：品牌色彩設定、標誌、連結預覽圖
 - `home/`：lumineerlab.com 首頁（夜晚山徑騎腳踏車的互動首頁，程式在 `home/ride/`，新增工具只改 `home/ride/tools.js`）與 `home/about/`（關於頁）
-- `build.sh`：Cloudflare Pages 建置指令，測驗放在 `/animal-colors-disc/`，首頁放在最上層。`build-assets.mjs` 合併程式、加上版本號；`build-langs.mjs` 產生各語言首頁
+- `build.sh`：Cloudflare Pages 建置指令，測驗放在 `/animal-colors-disc/`，首頁放在最上層。`build-assets.mjs` 合併程式、放入樣式、加上版本號；`build-langs.mjs` 產生各語言首頁
 - `tests/`：`node --test tests/*.test.mjs`；改版前後的畫面比對見 `tests/e2e/snap.mjs`
 
 測驗結果僅供自我了解參考，不能作為招募、考核或任何診斷的依據。

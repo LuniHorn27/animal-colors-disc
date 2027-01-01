@@ -7,7 +7,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { bundle, stamp } from '../build-assets.mjs';
+import { bundle, inlineCss, stamp } from '../build-assets.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const tag = (f) => `<script src="${f}"></script>\n`;
 
@@ -19,6 +19,11 @@ test('合併：連續的 js/app 換成一個 <script>，順序不變', () => {
 });
 test('合併：中間插了別的東西就停下來，不會默默漏掉', () => {
   assert.throws(() => bundle(tag('js/app/a.js') + '<p></p>\n' + tag('js/app/b.js')), /連在一起/);
+});
+test('樣式：放進網頁的內容和原始檔一樣，找不到就停下來', () => {
+  const css = 'a{content:"$&"}\n';
+  assert.equal(inlineCss('<link rel="stylesheet" href="css/x.css">\n', 'css/x.css', () => css), '<style>\na{content:"$&"}\n</style>\n');
+  assert.throws(() => inlineCss('<p></p>', 'css/x.css', () => css), /找不到/);
 });
 test('版本：本站檔案換成內容雜湊，外部網址不動', () => {
   const h = (f) => f.replace(/\W/g, '');
@@ -35,6 +40,7 @@ test('實際建置：合併檔等於原始檔照順序接起來，每個版本�
     const app = path.join(tmp, 'dist/animal-colors-disc');
     for (const [page, name] of [['index.html', 'app'], ['peer.html', 'peer']]) {
       const { files } = bundle(fs.readFileSync(path.join(root, page), 'utf8'));
+      assert.ok(fs.readFileSync(path.join(app, page), 'utf8').includes(fs.readFileSync(path.join(root, 'css', page.replace('.html', '.css')), 'utf8').trimEnd()));
       assert.equal(fs.readFileSync(path.join(app, `js/${name}.js`), 'utf8'), files.map((f) => fs.readFileSync(path.join(root, f), 'utf8')).join('\n'));
     }
     let n = 0;
