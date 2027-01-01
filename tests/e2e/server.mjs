@@ -1,13 +1,14 @@
 // 本機網站伺服器：照正式站（Cloudflare Pages）的規則給檔案——網址可省略 .html、HTML 每次確認、其他檔案快取 4 小時、brotli 壓縮
 import http from 'node:http';
+import http2 from 'node:http2';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 const TYPE = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.mp3': 'audio/mpeg' };
-export function serve(dir) {
+export function serve(dir, tls) {   // tls＝{ key, cert } 時用 HTTP/2（和正式站一樣，可同時下載很多檔案）
   const memo = new Map();
   const csp = (/Content-Security-Policy: (.*)/.exec(fs.readFileSync(path.join(dir, '_headers'), 'utf8')) || [])[1];
-  const srv = http.createServer((q, r) => {
+  const handle = (q, r) => {
     let f = path.join(dir, path.normalize(decodeURIComponent(q.url.split('?')[0])));
     if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
     if (!fs.existsSync(f) && fs.existsSync(f + '.html')) f += '.html';
@@ -19,6 +20,7 @@ export function serve(dir) {
     if (b.br) h['content-encoding'] = 'br';
     h['content-length'] = b.length;
     r.writeHead(200, h); r.end(b);
-  });
-  return new Promise((ok) => srv.listen(+process.env.PORT || 0, '127.0.0.1', () => ok({ url: `http://127.0.0.1:${srv.address().port}/animal-colors-disc/`, close: () => srv.close() })));
+  };
+  const srv = tls ? http2.createSecureServer(tls, handle) : http.createServer(handle);
+  return new Promise((ok) => srv.listen(+process.env.PORT || 0, '127.0.0.1', () => ok({ url: `http${tls ? 's' : ''}://127.0.0.1:${srv.address().port}/animal-colors-disc/`, close: () => srv.close() })));
 }
