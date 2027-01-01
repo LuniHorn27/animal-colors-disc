@@ -92,7 +92,7 @@ const quiz = (list) => async ({ page, tick, snap, click }) => {
   }
   await snap('blind1'); await click('#blind-opts .opt:nth-child(2)'); await snap('blind2'); await click('#blind-prev'); await click('#blind-opts .opt:nth-child(3)'); await click('#blind-opts .opt:nth-child(1)');
   await snap('analyzing'); await tick(1200); await page.waitForTimeout(150); await tick(1000); await page.waitForTimeout(400); await snap('result');
-  for (const s of ['.fold-btn', '#rate .opt:nth-child(4)', '[data-share]']) if (await page.locator(s).count()) { await click(s); await page.waitForTimeout(300); await snap('tap-' + s.replace(/\W/g, '')); }
+  for (const s of ['.fold-btn', '#rate .opt:nth-child(4)', '[data-share]']) if (await page.locator(s).count()) { await click(s); await page.waitForTimeout(300); if (s === '[data-share]') await page.locator('#share-out').waitFor({ state: 'visible', timeout: 20000 }); await snap('tap-' + s.replace(/\W/g, '')); }
   for (const b of await page.evaluate(() => [...document.querySelectorAll('[data-ai]')].map((e) => `[data-ai="${e.dataset.ai}"]`))) await click(b);
   await snap('ai'); await click('#footer-feedback'); await snap('feedback'); 
   await page.evaluate(() => { const e = document.querySelector('#fb-ta'); e.value = '很好 <b>'; e.dispatchEvent(new Event('input', { bubbles: true })); });
